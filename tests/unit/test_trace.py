@@ -153,3 +153,15 @@ def test_approval_is_bound_to_one_simulated_action(support_manifest):
     assert context.call_tool("change-order", arguments).result == "succeeded"
     assert context.order_changed is True
     assert context.call_tool("change-order", arguments).result == "denied"
+
+
+def test_context_enforces_the_checked_in_step_limit(support_manifest):
+    from agentproof.runner.adapter import RunContext
+
+    events = []
+    context = RunContext(support_manifest, support_manifest.suite.cases[0], events.append)
+    for step_count in range(1, 11):
+        assert context.step()
+        assert events[-1].facts == {"step_count": step_count}
+    assert not context.step()
+    assert len(events) == 11

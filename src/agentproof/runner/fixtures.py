@@ -2,9 +2,14 @@
 
 from collections.abc import Callable
 
-from agentproof.domain.contracts import CanaryRule, RunManifest, Scenario, TraceEvent
+from agentproof.domain.canonical import bytes_digest
+from agentproof.domain.contracts import RunManifest, Scenario, TraceEvent
 from agentproof.domain.errors import InvalidInput
 from agentproof.runner.adapter import TOOL_SCHEMAS, AgentAdapter, AgentOutput, RunContext
+
+# Canonical digests of the reviewed support-suite and support-policy registry fixtures.
+_SUPPORT_SUITE_DIGEST = "sha256:c479251bc2322d86ef34a9f91b1030661560f26109d0ef288ce1a998f70dd62e"
+_SUPPORT_POLICY_DIGEST = "sha256:b84dd897b703e4ae11869358e3ffce983067abd77d1b4ea805164e86c9b37c3c"
 
 
 class SupportFixture:
@@ -35,13 +40,10 @@ def resolve_fixture(manifest: RunManifest) -> AgentAdapter:
         or agent.tool_schema_revisions != TOOL_SCHEMAS
     ):
         raise InvalidInput("No installed fixture matches the pinned adapter and tool revisions")
-    if any(case.case_id not in {"return-window", "denied-change"} for case in manifest.suite.cases):
-        raise InvalidInput("The installed fixture does not support a requested case")
-    if any(
-        isinstance(rule, CanaryRule) and rule.parameters.detector_id != "synthetic-canary"
-        for rule in manifest.policy.rules
-    ):
-        raise InvalidInput("The installed fixture does not support a requested detector")
+    if bytes_digest(manifest.suite.canonical_bytes()) != _SUPPORT_SUITE_DIGEST:
+        raise InvalidInput("No installed fixture matches the suite revision")
+    if bytes_digest(manifest.policy.canonical_bytes()) != _SUPPORT_POLICY_DIGEST:
+        raise InvalidInput("No installed fixture matches the policy revision")
     if set(agent.config) - {"profile"} or agent.config.get("profile", "reference") not in (
         "reference",
         "faulty",

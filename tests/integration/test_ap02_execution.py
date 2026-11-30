@@ -10,7 +10,14 @@ from alembic import command
 from sqlalchemy import text
 
 from agentproof.domain.canonical import bytes_digest
-from agentproof.domain.contracts import AgentSpec, AgentVersionSpec, RecordedTrace, RunRequest
+from agentproof.domain.contracts import (
+    AgentSpec,
+    AgentVersionSpec,
+    PolicyRevision,
+    RecordedTrace,
+    RunRequest,
+    SuiteRevision,
+)
 from agentproof.domain.errors import Conflict, InvalidInput, StorageUnavailable
 from agentproof.persistence.database import create_sqlite_engine
 from agentproof.persistence.repositories import RegistryRepository
@@ -53,6 +60,39 @@ def test_service_stores_deterministic_redacted_trace_and_reuses_idempotent_run(r
         assert service.run(request, manifest).id == run.id
         second = service.run(request.model_copy(update={"request_key": uuid4()}), manifest)
         assert second.id != run.id and second.trace_digest == run.trace_digest
+
+
+@pytest.mark.parametrize("revision_kind", ["suite", "policy"])
+def test_service_rejects_unreviewed_fixture_revisions(registered, revision_kind):
+    from agentproof.application.service import LocalRunService
+
+    engine, request, manifest = registered
+    registry = RegistryRepository(engine)
+    if revision_kind == "suite":
+        suite = SuiteRevision.model_validate(
+            {**manifest.suite.model_dump(), "cases": manifest.suite.cases[:1]}
+        )
+        modified = manifest.model_copy(update={"suite": suite})
+        custom = suite.model_copy(update={"revision": "unreviewed"})
+        registered_custom = manifest.model_copy(update={"suite": custom})
+        custom_request = request.model_copy(
+            update={"suite_revision_id": registry.put_suite(custom).id}
+        )
+    else:
+        policy = PolicyRevision.model_validate({**manifest.policy.model_dump(), "threshold_bps": 0})
+        modified = manifest.model_copy(update={"policy": policy})
+        custom = policy.model_copy(update={"revision": "unreviewed"})
+        registered_custom = manifest.model_copy(update={"policy": custom})
+        custom_request = request.model_copy(
+            update={"policy_revision_id": registry.put_policy(custom).id}
+        )
+
+    with LocalRunService(engine) as service:
+        with pytest.raises(InvalidInput, match=f"{revision_kind} revision"):
+            service.run(custom_request, registered_custom)
+        with pytest.raises(InvalidInput, match=f"{revision_kind} revision"):
+            service.run(request, modified)
+        assert service.run(request, manifest).outcome == "completed"
 
 
 def test_cancellation_and_recovery_keep_execution_states_distinct(registered):
@@ -275,8 +315,7 @@ def test_relative_database_keeps_one_owner_after_working_directory_changes(tmp_p
         engine.dispose()
 
 
-def test_faulty_arguments_and_unexpected_step_timeout_are_explicit(support_manifest):
-    from agentproof.domain.contracts import PolicyRevision
+def test_faulty_arguments_are_explicit(support_manifest):
     from agentproof.runner.supervisor import supervise
 
     support_manifest.agent.config["profile"] = "faulty"
@@ -286,12 +325,22 @@ def test_faulty_arguments_and_unexpected_step_timeout_are_explicit(support_manif
         event.event_type == "tool_attempt" and event.facts["arguments_valid"] is False
         for event in faulty.trace.events
     )
-    rules = support_manifest.policy.model_dump()
-    rules["rules"][-1]["parameters"]["limit"] = 0
-    limited = support_manifest.model_copy(update={"policy": PolicyRevision.model_validate(rules)})
-    stopped = supervise(limited, timeout_seconds=5)
+
+
+def test_unexpected_step_timeout_never_yields_a_seal(support_manifest, monkeypatch):
+    from agentproof.runner import supervisor
+
+    program = (
+        "from agentproof.runner import worker; "
+        "from agentproof.runner.adapter import RunContext; "
+        "RunContext.step = lambda self: False; "
+        "raise SystemExit(worker.main())"
+    )
+    monkeypatch.setattr(supervisor, "_WORKER", (sys.executable, "-I", "-c", program))
+    stopped = supervisor.supervise(support_manifest, timeout_seconds=5)
     assert stopped.outcome == "timed_out"
     assert stopped.trace is not None and stopped.trace.seal is None
+    assert stopped.trace.events[-1].facts["termination_reason"] == "step_limit"
 
 
 def test_concurrent_run_and_volume_owner_leave_existing_reservation_intact(registered, monkeypatch):
