@@ -23,9 +23,12 @@ def test_fresh_migration_matches_models_and_repeated_upgrade_keeps_rows(database
         "agent",
         "agent_version",
         "alembic_version",
+        "eval_run",
         "policy_revision",
+        "run_slot",
         "scenario",
         "suite_revision",
+        "trace_event",
     }
     engine.dispose()
 
@@ -71,6 +74,22 @@ def test_initial_revision_can_downgrade_and_upgrade_on_disposable_database(datab
     assert set(inspect(engine).get_table_names()) == {"alembic_version"}
     command.upgrade(config, "head")
     assert "agent_version" in inspect(engine).get_table_names()
+    engine.dispose()
+
+
+def test_run_migration_upgrades_registry_in_place(database):
+    from agentproof.domain.contracts import AgentSpec
+    from agentproof.persistence.database import create_sqlite_engine
+    from agentproof.persistence.repositories import RegistryRepository
+
+    config, url = database
+    command.upgrade(config, "0001_registry")
+    engine = create_sqlite_engine(url)
+    registry = RegistryRepository(engine)
+    agent = registry.register_agent(AgentSpec(key="support", display_name="Synthetic support"))
+    command.upgrade(config, "head")
+    assert registry.get_agent(agent.id) == agent
+    assert "trace_event" in inspect(engine).get_table_names()
     engine.dispose()
 
 
