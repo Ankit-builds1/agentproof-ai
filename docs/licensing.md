@@ -1,0 +1,25 @@
+# Licensing
+
+The owner approved Apache-2.0 for AgentProof AI's original work. The root [LICENSE](../LICENSE) is the Apache Software Foundation's published text. Licenses for third-party code, container layers, data and model weights remain with those components. [Apache licensing FAQ](https://www.apache.org/foundation/license-faq.html)
+
+## Planned dependency review
+
+This is a first-party source review of planned direct dependencies. There is no application lockfile or software bill of materials yet. The licenses below present no identified conflict with licensing original AgentProof code under Apache-2.0, subject to the notices and distribution obligations for the exact shipped artifacts.
+
+| Planned component | Upstream license at review |
+| --- | --- |
+| FastAPI, Pydantic, SQLAlchemy and Alembic | MIT. [FastAPI](https://github.com/fastapi/fastapi/blob/master/LICENSE) · [Pydantic](https://github.com/pydantic/pydantic/blob/main/LICENSE) · [SQLAlchemy](https://github.com/sqlalchemy/sqlalchemy/blob/main/LICENSE) · [Alembic](https://github.com/sqlalchemy/alembic/blob/main/LICENSE) |
+| SQLite core | Public domain. Check the terms for bundled extensions. [SQLite](https://sqlite.org/copyright.html) |
+| Next.js, React and Tailwind CSS | MIT. [Next.js](https://github.com/vercel/next.js/blob/canary/license.md) · [React](https://github.com/facebook/react/blob/main/LICENSE) · [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE) |
+| pytest | MIT. [pytest](https://github.com/pytest-dev/pytest/blob/main/LICENSE) |
+| Development toolchain | Ruff and mypy publish MIT terms for their project code. uv offers MIT or Apache-2.0. Keep any bundled third-party notices. [Ruff](https://github.com/astral-sh/ruff#license) · [mypy](https://github.com/python/mypy/blob/master/LICENSE) · [uv](https://github.com/astral-sh/uv#license) |
+| TypeScript, Playwright and Compose | Apache-2.0. Review Playwright browser binaries and desktop tooling separately. [TypeScript](https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt) · [Playwright](https://github.com/microsoft/playwright/blob/main/LICENSE) · [Compose](https://github.com/docker/compose/blob/main/LICENSE) |
+| LangGraph and Z3 candidates | MIT. Review hosted offerings independently. [LangGraph](https://github.com/langchain-ai/langgraph/blob/main/LICENSE) · [Z3](https://github.com/Z3Prover/z3/blob/master/LICENSE.txt) |
+| Qdrant and Transformers candidates | Apache-2.0. A library license does not grant redistribution rights for weights. [Qdrant](https://github.com/qdrant/qdrant/blob/master/LICENSE) · [Transformers](https://github.com/huggingface/transformers/blob/main/LICENSE) |
+| scikit-learn and PyTorch candidates | BSD-3-Clause for project code. Check bundled PyTorch components and their notices. [scikit-learn](https://github.com/scikit-learn/scikit-learn/blob/main/COPYING) · [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE) |
+
+Pin versions and image digests when implementing. Before release, inventory direct and transitive packages, base images and OS packages, fonts, browser binaries and redistributed assets. Verify actual packaged licenses and preserve required license texts, attribution and applicable NOTICE entries. Escalate unknown or conflicting terms to the owner before inclusion.
+
+## Dataset and model acceptance
+
+Use project-authored synthetic fixtures for P0. Before adding any other dataset, embedding or pretrained weight, record the exact artifact revision, origin, license text, upstream data terms where relevant, permitted uses and redistribution rights. Keep data cards or model cards with the approved inventory. Review whether cached embeddings, derived artifacts and public benchmark disclosures are permitted. If redistribution is prohibited but local use is permitted, keep the asset out of source, images and release bundles and use an owner-supplied path only after review. Exclude assets with unclear rights. Provider API access and credit eligibility are separate from permission to publish data or outputs. [Hugging Face repository license guidance](https://huggingface.co/docs/hub/repositories-licenses)

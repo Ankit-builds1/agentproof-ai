@@ -8,7 +8,7 @@ AgentProof AI helps an agent developer answer whether a change should pass a rel
 
 ## First demonstration
 
-Register two versions of a support agent using a versioned synthetic knowledge base and simulated tools. Run the same suite and policy version against both. The reference version passes. The deliberately faulty version triggers expected findings such as invalid arguments, an unauthorized simulated action, missing evidence and budget exhaustion. Open the failed run, follow the finding to its trace event or evidence span, compare the two scorecards and inspect the CI gate outcome.
+Register two versions of a support agent using a versioned synthetic knowledge base and simulated tools. Run the same suite and policy version against both. The complete reference run passes. The complete faulty run blocks on planted policy or task failures. Run a separate incomplete trace to show missing critical evidence cannot pass. Open the blocked run, follow a finding to its evidence, compare scorecards and inspect the CI gate outcome.
 
 ## Priorities
 

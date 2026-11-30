@@ -14,3 +14,5 @@
 | Replay changes across parser or evaluator versions | Medium / High | Version the format, trace and engine independently. Pin JCS vectors and negative cases. Ship a runnable matching version for unsupported reports. |
 | Database lock, retries or crash produce ambiguous run state | Medium / High | Reserve a single slot, finalize atomically, recover abandoned runs and test idempotency during finalization. Revisit PostgreSQL with measured concurrency need. |
 | Public planning repository precedes application delivery | Medium / Medium | Publish a clear project status, keep setup commands identified as planned, and mark tests and release evidence pending until exercised. |
+| Worker isolation or cancellation varies across hosts | Medium / High | Require bounded IPC and parent termination tests on supported hosts. Keep P0 limited to trusted fixtures. |
+| Artifact terms restrict benchmark sharing or release distribution | Medium / High | Review exact weights, source data, image layers and lockfile inventories before use or redistribution. |
