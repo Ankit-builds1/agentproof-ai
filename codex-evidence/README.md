@@ -5,7 +5,7 @@ This index tracks verifiable Codex contributions to AgentProof AI across the eig
 | Stage | Evidence |
 | --- | --- |
 | Understand | [Stage 1 entry](01-understand/2026-11-30.md) |
-| Plan | Detailed design drafted for owner review |
+| Plan | [Stage 2 entry](02-plan/2026-11-30.md), awaiting owner approval |
 | Build | Pending |
 | Test | Pending |
 | Review | Pending |

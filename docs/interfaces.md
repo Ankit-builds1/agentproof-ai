@@ -1,0 +1,40 @@
+# HTTP, SDK and CLI contracts
+
+## HTTP API
+
+The [OpenAPI contract](openapi.yaml) defines the v1 release surface. All request and response bodies use JSON. Use the configured owner bearer on every `/v1` route. Next.js proxies protected reads with a server-side credential. A summary's `decision_status` mirrors the stored decision status or is null if no decision exists.
+
+| Route | Contract |
+| --- | --- |
+| `GET /healthz`, `GET /readyz` | Liveness is process health. Readiness verifies database schema and policy/adapter fixture loading. Responses expose no configuration values. |
+| `POST /v1/agents`, `POST /v1/agents/{agent_id}/versions` | Register metadata and an immutable revision. Reject duplicate keys and differing versions with 409. Adapters must already exist in the trusted registry. |
+| `GET /v1/catalog` | List known agent versions, suite revisions and policy revisions. Built-in P0 revisions load from checked-in fixtures or an owner-supplied validated local file at startup. |
+| `POST /v1/runs` | Reserve a bounded local run from immutable revision UUIDs. Return 202 with `Location` for an accepted request or an in-progress duplicate, 200 for a terminal duplicate, 409 for conflicting key reuse, and 503 for runner or storage unavailability. GET the location for the terminal result and decision. |
+| `GET /v1/runs`, `GET /v1/runs/{run_id}` | Cursor-based summaries sorted by creation and ID, plus a detailed run with the decision and evidence references. A run in progress has no decision. |
+| `GET /v1/runs/{run_id}/context` | Bounded, projected agent configuration, pinned manifest revisions and stable source IDs with approved excerpts. Clients link findings to those excerpts and show the diagnostic for missing evidence. |
+| `GET /v1/runs/{run_id}/events` | Cursor-page the redacted trace in stable case order and sequence. |
+| `GET /v1/runs/{run_id}/report` | Download a finalized block or incomplete result as a portable JSON report, including available evidence. Reject export for non-finalized runs or findings that cannot be exported safely. |
+
+The error envelope contains `code`, a safe human-readable `message` and a server-generated `request_id`. Stable codes include `invalid_input`, `unauthorized`, `not_found`, `request_conflict`, `runner_busy`, `report_unavailable` and `storage_unavailable`. Do not include raw request bodies or traceback excerpts. A blocked evaluation returns a successful HTTP run resource with a blocking decision. Reserve 4xx and 5xx for transport and service errors.
+
+## Python SDK
+
+The first public API wraps typed metadata and trusted adapter execution.
+
+- `AgentProofClient(base_url: str, token: str, *, timeout_seconds: float = 70.0)` accepts the owner-configured local API base and credential. Registration methods are `register_agent(spec: AgentSpec) -> AgentRef` and `register_version(agent_id: UUID, spec: AgentVersionSpec) -> AgentVersionRef`.
+- `start_run(request: RunRequest) -> RunRecord`, `get_run(run_id: UUID) -> RunRecord`, `get_context(run_id: UUID) -> RunContextView`, `list_events(run_id: UUID, *, cursor: str | None = None) -> EventPage` and `download_report(run_id: UUID) -> bytes` retain typed API semantics.
+- `AgentAdapter` provides `invoke(case: Scenario, context: RunContext) -> AgentOutput`. `RunContext.call_tool(tool_id: str, arguments: dict[str, JsonValue]) -> ToolOutcome` is the trusted path for fixture tools. The wrapper handles event recording and policy checks. The caller owns the adapter's storage and safe execution environment.
+- `evaluate(manifest: RunManifest, trace: RecordedTrace) -> Decision` and `replay_report(raw: bytes) -> ReplayResult` are pure domain entry points. Limits, versions and approved inputs come from validated contracts.
+
+The client distinguishes transport errors, API errors and evaluated blocks. It retries safe reads within a capped budget and retries submissions only with the original request key. `start_run` returns the current record without polling. Callers may poll the run location within the configured client deadline. A 503 can occur before reservation or after an ambiguous commit. Retry with the same key after the service is ready. Adapter examples use synthetic identifiers and mock tools.
+
+## CLI
+
+| Command | Purpose |
+| --- | --- |
+| `agentproof run --fixture reference --json` | Run the baked-in suite in the local fixture process and return the canonical decision. `faulty` selects the companion fixture. |
+| `agentproof export --run <uuid> --out failure.agentproof.json` | Download a report for an API run. The fixture run also accepts `--report-out` to write a local failed report. |
+| `agentproof replay failure.agentproof.json --json` | Validate the bundle and reproduce the original gate offline. |
+| `agentproof regress <approved-fixture-directory> --json` | Check a reviewed set of pinned reports and expected findings. |
+
+Exit 0 means a passing run for `run` or matching expectations for `regress`. Exit 1 means an evaluated block or incomplete result for `run`, the reproduced blocking result for `replay`, or a changed expectation for `regress`. Exit 2 means invalid input, unsupported bundle/evaluator version, replay mismatch or execution errors. A matched replay of a passing decision would exit 0, though P0 exports only block and incomplete bundles. Successful export exits 0. Machine output goes to stdout and diagnostics to stderr.

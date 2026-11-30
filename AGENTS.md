@@ -2,9 +2,11 @@
 
 ## Project and approvals
 
-AgentProof AI evaluates trusted tool-using agents and produces reproducible release decisions for versioned suites, policies and traces. Stage 1 is approved. Review the Stage 2 design with the owner before writing application code.
+AgentProof AI evaluates trusted tool-using agents and produces reproducible release decisions for versioned suites, policies and traces. Begin Stage 3 only after explicit owner authorization.
 
 Stay in this project directory. Obtain owner approval before consequential external actions, paid services, permission changes, significant merges, production releases or submission. Use synthetic or licensed data and trusted adapters. Keep private data, credentials, private reasoning and raw traces out of commits, logs and artifacts.
+
+Keep Apache-2.0 for original work. Verify third-party permissions and record pinned dependencies, dataset provenance and model-weight terms before distribution. See [licensing](docs/licensing.md).
 
 ## Structure and conventions
 
