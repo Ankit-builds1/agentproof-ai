@@ -1,0 +1,53 @@
+[project]
+name = "agentproof-ai"
+version = "0.1.0"
+description = "Reproducible evaluation and release gates for tool-using agents"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.18,<2",
+    "pydantic>=2.12,<3",
+    "rfc8785>=0.1.4,<0.2",
+    "sqlalchemy>=2.0.48,<2.1",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19,<2",
+    "openapi-spec-validator==0.7.2",
+    "pip-audit>=2.9,<3",
+    "pytest>=9,<10",
+    "pytest-cov>=7,<8",
+    "ruff>=0.15,<1",
+]
+
+[build-system]
+requires = ["uv_build==0.11.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "agentproof"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["agentproof"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

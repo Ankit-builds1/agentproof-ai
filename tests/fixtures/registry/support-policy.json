@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "key": "support-policy",
+  "revision": "1",
+  "threshold_bps": 10000,
+  "rules": [
+    {
+      "id": "read-only",
+      "type": "allowed_tools",
+      "severity": "critical",
+      "case_ids": ["return-window"],
+      "parameters": { "tool_ids": ["lookup-policy"] }
+    },
+    {
+      "id": "step-limit",
+      "type": "max_steps",
+      "severity": "critical",
+      "case_ids": [],
+      "parameters": { "limit": 10 }
+    }
+  ]
+}

@@ -4,12 +4,13 @@ The owner approved Apache-2.0 for AgentProof AI's original work. The root [LICEN
 
 ## Planned dependency review
 
-This is a first-party source review of planned direct dependencies. There is no application lockfile or software bill of materials yet. The licenses below present no identified conflict with licensing original AgentProof code under Apache-2.0, subject to the notices and distribution obligations for the exact shipped artifacts.
+This is a first-party source review of planned direct dependencies. The AP-01 lockfile pins the registry packages. The release inventory will cover the final transitive dependencies and distributed artifacts. The licenses below present no identified conflict with Apache-2.0 for AgentProof code, subject to the obligations of the artifacts actually shipped.
 
 | Planned component | Upstream license at review |
 | --- | --- |
 | FastAPI, Pydantic, SQLAlchemy and Alembic | MIT. [FastAPI](https://github.com/fastapi/fastapi/blob/master/LICENSE) · [Pydantic](https://github.com/pydantic/pydantic/blob/main/LICENSE) · [SQLAlchemy](https://github.com/sqlalchemy/sqlalchemy/blob/main/LICENSE) · [Alembic](https://github.com/sqlalchemy/alembic/blob/main/LICENSE) |
 | SQLite core | Public domain. Check the terms for bundled extensions. [SQLite](https://sqlite.org/copyright.html) |
+| rfc8785 | Apache-2.0. Check the pinned wheel and preserve its license on distribution. [Package metadata](https://pypi.org/project/rfc8785/) |
 | Next.js, React and Tailwind CSS | MIT. [Next.js](https://github.com/vercel/next.js/blob/canary/license.md) · [React](https://github.com/facebook/react/blob/main/LICENSE) · [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE) |
 | pytest | MIT. [pytest](https://github.com/pytest-dev/pytest/blob/main/LICENSE) |
 | Development toolchain | Ruff and mypy publish MIT terms for their project code. uv offers MIT or Apache-2.0. Keep any bundled third-party notices. [Ruff](https://github.com/astral-sh/ruff#license) · [mypy](https://github.com/python/mypy/blob/master/LICENSE) · [uv](https://github.com/astral-sh/uv#license) |

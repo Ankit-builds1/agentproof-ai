@@ -2,7 +2,7 @@
 
 ## Project and approvals
 
-AgentProof AI evaluates trusted tool-using agents and produces reproducible release decisions for versioned suites, policies and traces. Begin Stage 3 only after explicit owner authorization.
+AgentProof AI evaluates trusted tool-using agents and produces reproducible release decisions for versioned suites, policies and traces. Stage 3 is authorized for AP-01. Obtain owner approval before merging a feature PR.
 
 Stay in this project directory. Obtain owner approval before consequential external actions, paid services, permission changes, significant merges, production releases or submission. Use synthetic or licensed data and trusted adapters. Keep private data, credentials, private reasoning and raw traces out of commits, logs and artifacts.
 
@@ -18,7 +18,7 @@ Keep Apache-2.0 for original work. Verify third-party permissions and record pin
 
 ## Development checks
 
-The planning checkout contains Markdown and design contracts. After the runtime is added, the intended commands are `uv sync --locked`, `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src/agentproof` and `uv run pytest`. Frontend checks will use the locked npm install, the project lint and typecheck scripts, and Playwright. Update this section when those entry points are runnable.
+Use `uv sync --locked`, `uv run --locked python -m ruff check .`, `uv run --locked python -m ruff format --check .`, `uv run --locked python -m mypy src/agentproof` and `uv run --locked python -m pytest`. Use Alembic to initialize and check the schema. Exercise downgrade paths only on disposable test databases. [AP-01 guide](docs/ap-01-registry.md)
 
 ## Definition of done
 
