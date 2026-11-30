@@ -30,4 +30,6 @@ Use service-level validation for invariants that span tables. Preserve data type
 
 ## Migrations and PostgreSQL path
 
+AP-01 migration `0001_registry` creates the agent, agent version, suite revision, scenario and policy revision tables. The run and trace tables remain part of the approved API and execution design. SQLite triggers protect revision rows and the agent key against updates. Repository reads verify canonical digests and check that ordered scenario rows match their suite snapshot. [Implementation guide](ap-01-registry.md)
+
 Alembic owns the schema. Run migrations before serving traffic, use batch mode for SQLite table changes, and test upgrades from the preceding schema revision. Use repository contracts without SQLite-specific SQL in domain or service logic. A future PostgreSQL pilot must pass the same repository, migration and concurrency tests. Export versioned application records, import in FK order, compare record counts and canonical digests, then cut over during a maintenance window. Keep the previous SQLite copy for a verified rollback.
