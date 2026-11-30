@@ -1,4 +1,6 @@
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 from uuid import uuid4
 
 import pytest
@@ -123,4 +125,59 @@ def test_repeated_suite_import_detects_missing_case_projection(database):
         registry.get_suite(stored.id)
     with pytest.raises(StorageUnavailable):
         registry.put_suite(spec)
+    engine.dispose()
+
+
+def test_concurrent_policy_imports_return_one_revision(database):
+    from agentproof.domain.contracts import PolicyRevision
+    from agentproof.persistence.database import create_sqlite_engine
+    from agentproof.persistence.repositories import RegistryRepository
+
+    config, url = database
+    command.upgrade(config, "head")
+    engine = create_sqlite_engine(url)
+    registry = RegistryRepository(engine)
+    fixture = Path(__file__).resolve().parents[1] / "fixtures" / "registry" / "support-policy.json"
+    spec = PolicyRevision.from_json(fixture.read_bytes())
+    ready = Barrier(2)
+
+    def put_policy():
+        ready.wait(timeout=5)
+        return registry.put_policy(spec)
+
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        imports = [workers.submit(put_policy) for _ in range(2)]
+        results = [result.result(timeout=10) for result in imports]
+    assert results[0] == results[1] == registry.get_policy(results[0].id)
+    with engine.connect() as connection:
+        assert connection.scalar(text("SELECT count(*) FROM policy_revision")) == 1
+    engine.dispose()
+
+
+def test_registry_does_not_return_an_agent_version_with_a_mismatched_digest(database):
+    from agentproof.domain.contracts import AgentSpec
+    from agentproof.domain.errors import StorageUnavailable
+    from agentproof.persistence.database import create_sqlite_engine
+    from agentproof.persistence.models import AgentVersionRow
+    from agentproof.persistence.repositories import RegistryRepository
+
+    config, url = database
+    command.upgrade(config, "head")
+    engine = create_sqlite_engine(url)
+    registry = RegistryRepository(engine)
+    agent = registry.register_agent(AgentSpec(key="support", display_name="Synthetic support"))
+    version_id = uuid4()
+    with engine.begin() as connection:
+        connection.execute(
+            AgentVersionRow.__table__.insert().values(
+                id=version_id,
+                agent_id=agent.id,
+                version="1",
+                adapter_id="support",
+                config_json="{}",
+                digest="sha256:" + "0" * 64,
+            )
+        )
+    with pytest.raises(StorageUnavailable, match="digest"):
+        registry.get_version(version_id)
     engine.dispose()

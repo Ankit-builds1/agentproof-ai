@@ -72,3 +72,12 @@ def test_initial_revision_can_downgrade_and_upgrade_on_disposable_database(datab
     command.upgrade(config, "head")
     assert "agent_version" in inspect(engine).get_table_names()
     engine.dispose()
+
+
+@pytest.mark.parametrize("url", ["invalid", "postgresql:///demo", "sqlite:///test?uri=true"])
+def test_registry_rejects_unsupported_database_locations(url):
+    from agentproof.domain.errors import InvalidInput
+    from agentproof.persistence.database import create_sqlite_engine
+
+    with pytest.raises(InvalidInput):
+        create_sqlite_engine(url)
