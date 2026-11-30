@@ -28,6 +28,8 @@ The first public API wraps typed metadata and trusted adapter execution.
 
 The client distinguishes transport errors, API errors and evaluated blocks. It retries safe reads within a capped budget and retries submissions only with the original request key. `start_run` returns the current record without polling. Callers may poll the run location within the configured client deadline. A 503 can occur before reservation or after an ambiguous commit. Retry with the same key after the service is ready. Adapter examples use synthetic identifiers and mock tools.
 
+Validate the entire adapter config against the same v1 value profile at SDK and HTTP registration and during replay. Reject decimals, exponent-form numeric tokens, out-of-range integers and duplicate object keys before storing an immutable version. Return 422 with `invalid_input` for registration violations. Decimal settings use an adapter-defined fixed-scale integer or a validated decimal string with a documented unit. [Replay profile](failure-report.md)
+
 ## CLI
 
 | Command | Purpose |

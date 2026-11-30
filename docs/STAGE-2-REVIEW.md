@@ -40,7 +40,7 @@ flowchart LR
 
 FastAPI reserves one durable run and returns HTTP 202. A lifespan-owned supervisor runs a trusted, synthetic adapter subprocess with a hard parent deadline and bounded JSON event stream. The recorder captures only approved, observable facts. The same Python domain evaluates CLI, API and CI inputs. The UI reads the persisted decision and never computes its own verdict. One same-host process owns the SQLite volume. A transaction conditions completion and slot release on the same reservation token. On ambiguous persistence, reread the authoritative record and stop accepting work if ownership cannot be safely resolved.
 
-The domain holds typed contracts, trace validation, policy evaluation, aggregation and report decoding. Runner, persistence and transport depend on these contracts. P1 retrieval, model providers and orchestration sit on the other side of a versioned evidence interface. Keep OpenTelemetry export optional. Map run/case/event identifiers and supported latency metadata to spans without exporting raw payloads. Python 3.12 and Node 24 are the planned baseline. Pin `uv.lock`, the npm lockfile and container image digests during implementation. [HLD](HLD.md) · [LLD](LLD.md) · [OpenTelemetry GenAI conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
+The domain holds typed contracts, trace validation, policy evaluation, aggregation and report decoding. Runner, persistence and transport depend on these contracts. P1 retrieval, model providers and orchestration consume evidence through a versioned interface. Keep OpenTelemetry export optional. Map run, case and event IDs and supported latency metadata to spans. Exclude raw payloads. Python 3.12 and Node 24 are the planned baseline. Pin `uv.lock`, the npm lockfile and container image digests during implementation. [HLD](HLD.md) · [LLD](LLD.md) · [OpenTelemetry GenAI conventions](https://github.com/open-telemetry/semantic-conventions-genai)
 
 ### Database
 
@@ -109,6 +109,7 @@ Risks include incorrect trace completeness, trusted subprocess portability, SQLi
 | CI exit 1 hid the difference between block and incomplete. | Assert JSON outcomes and findings on separate complete, incomplete and malformed fixtures. Verify the release against exact candidate digests. |
 | API evidence references lacked source context. | Add a redacted run context endpoint with pinned revisions and approved excerpts. |
 | Replay across versions needed a retained baseline. | Pin the historical artifact and independently compare the current evaluator with the same expected findings. |
+| Codex found that registration could admit decimal config which offline replay rejects. | Share a recursively enforced v1 value profile across registration, capture, export and replay. Use scaled integers or validated strings for decimal parameters. [Codex finding](https://github.com/Ankit-builds1/agentproof-ai/pull/1#discussion_r4739064594) |
 
 These changes specify behavior and tests. Runtime verification belongs to Stage 3 and later milestones.
 

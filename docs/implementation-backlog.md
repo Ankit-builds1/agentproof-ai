@@ -32,7 +32,7 @@ Paths under `domain/`, `runner/`, `persistence/`, `cli/`, `application/`, `api/`
 
 | Task | First check to automate |
 | --- | --- |
-| AP-01 | In `tests/integration/test_revisions.py`, persist an initial version through a fresh migration, then assert that repeat reads preserve the digest and a conflicting version fails. |
+| AP-01 | In `tests/integration/test_revisions.py`, persist an initial version through a fresh migration, then assert stable digests and rejection of conflicting versions and non-replayable nested numeric config. |
 | AP-02 | In `tests/unit/test_trace.py`, deny a mock action, assert that its projectable attempt and outcome are retained, and assert that synthetic private arguments never enter the snapshot. |
 | AP-03 | In `tests/unit/test_gate.py`, combine a critical violation and a score at or above threshold, then assert `block`. Remove required evidence and assert `incomplete` with a null score. |
 | AP-04 | In `tests/integration/test_replay_cli.py`, invoke the packaged CLI without credentials or a database, assert the expected exit 1 and equal normalized reasons, then check a corrupted digest returns exit 2. |

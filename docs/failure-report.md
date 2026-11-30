@@ -4,6 +4,8 @@
 
 A UTF-8 JSON object with suffix `.agentproof.json` carries the entire replay input. Use a single bounded file with no archive extraction, remote URI resolution or plugin loading. Reject files over 16 MiB before decoding. Reject duplicate keys, unsupported versions, non-integer numeric values, integers outside the JCS exact range, invalid UTF-8, more than 32 structural levels, more than 20 cases or 1,000 events per case, and malformed digest or shape. A 16 MiB report can hold fewer than the theoretical maximum event count when payloads are large.
 
+Use the same recursive value domain at admission, ingestion, export and replay. Values may be strings, booleans, null, safe integers, arrays or string-keyed objects. Reject JSON fractional and exponent-form number tokens even if the value would round to an integer. Bound integers to ±9,007,199,254,740,991. Check the original HTTP JSON tokens and Python SDK values before type coercion. Apply the contract to configuration, source facts and trace facts before hashing. If an adapter needs a decimal setting, define a scaled integer or validated decimal string and document its unit in the adapter schema.
+
 | Field | Contents |
 | --- | --- |
 | `schema_version` | Integer `1`. Selects the format and parser. |

@@ -15,6 +15,8 @@ Keep generated artifacts out of source control except approved synthetic fixture
 
 Assert JSON outcomes as well as exit codes. The complete reference and faulty fixtures share the suite and policy and must return `pass` and `block` respectively with expected findings. A separate truncated or missing-evidence fixture must return `incomplete`. A malformed input must fail with exit 2. Exercise a timed-out case that otherwise scores 10,000, an expected denial, inconsistent tool outcomes, a stalled child, an overlapping API startup, an ambiguous DB commit and a trace size-cap failure. Verify the original and candidate against the same pinned regression expectation.
 
+Test registration with a nested config containing a fraction, `1.0`, an exponent-form number and an integer outside the safe range. Each must fail before creating a version. Round-trip a valid fixed-scale integer and decimal string, and verify offline replay reproduces the decision and digests.
+
 ## Evaluation benchmark
 
 P0 uses a declared suite of at least eight scenario families. Pin corpus, adapters, rule revision, schema, evaluator and seeds. Keep development and holdout manifests separate.

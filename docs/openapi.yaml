@@ -62,6 +62,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RevisionRef' }
+        '422': { $ref: '#/components/responses/Error' }
         default: { $ref: '#/components/responses/Error' }
   /v1/runs:
     post:
@@ -183,7 +184,19 @@ components:
         adapter_id: { type: string, pattern: '^[a-z][a-z0-9-]{0,63}$' }
         config:
           type: object
-          description: Parameters allowlisted by the registered adapter. Limit canonical JSON bytes to 16 KiB.
+          description: Parameters allowlisted by the registered adapter. Apply the strict replay-safe JSON profile at registration and cap canonical bytes at 16 KiB.
+          additionalProperties: { $ref: '#/components/schemas/ReplaySafeValue' }
+    ReplaySafeValue:
+      description: Integer-valued numbers must use integer JSON tokens. Schema validation alone does not enforce the lexical rule.
+      oneOf:
+        - { type: string }
+        - { type: boolean }
+        - { type: 'null' }
+        - { type: integer, minimum: -9007199254740991, maximum: 9007199254740991 }
+        - type: array
+          items: { $ref: '#/components/schemas/ReplaySafeValue' }
+        - type: object
+          additionalProperties: { $ref: '#/components/schemas/ReplaySafeValue' }
     RevisionRef:
       type: object
       required: [id, key]
@@ -267,12 +280,15 @@ components:
         next_cursor: { type: [string, 'null'] }
     RunContextView:
       type: object
-      required: [agent, suite, policy, engine_version, trace_schema_version, sources]
+      required: [agent, suite, policy, config, engine_version, trace_schema_version, sources]
       properties:
         agent: { $ref: '#/components/schemas/RevisionRef' }
         suite: { $ref: '#/components/schemas/RevisionRef' }
         policy: { $ref: '#/components/schemas/RevisionRef' }
-        config: { type: object, description: Adapter-approved projection capped at 16 KiB }
+        config:
+          type: object
+          description: Adapter-approved projection capped at 16 KiB
+          additionalProperties: { $ref: '#/components/schemas/ReplaySafeValue' }
         engine_version: { type: string }
         trace_schema_version: { type: integer }
         sources:
