@@ -5,7 +5,7 @@ import os
 from alembic import context
 
 from agentproof.persistence.database import create_sqlite_engine
-from agentproof.persistence.models import Base
+from agentproof.persistence.run_models import RunRow
 
 
 def run_migrations() -> None:
@@ -17,7 +17,7 @@ def run_migrations() -> None:
     if context.is_offline_mode():
         context.configure(
             url=url,
-            target_metadata=Base.metadata,
+            target_metadata=RunRow.metadata,
             render_as_batch=True,
             literal_binds=True,
             transactional_ddl=True,
@@ -31,7 +31,7 @@ def run_migrations() -> None:
         with engine.connect() as connection:
             context.configure(
                 connection=connection,
-                target_metadata=Base.metadata,
+                target_metadata=RunRow.metadata,
                 render_as_batch=True,
                 transactional_ddl=True,
             )

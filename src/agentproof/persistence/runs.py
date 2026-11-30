@@ -1,0 +1,356 @@
+"""Atomically reserve runs, publish verified trace snapshots and recover orphans."""
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from typing import Literal, cast
+from uuid import UUID, uuid4
+
+from pydantic import ValidationError
+from sqlalchemy import Engine, select, update
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session, sessionmaker
+
+from agentproof.domain.canonical import bytes_digest, canonical_bytes, parse_json
+from agentproof.domain.contracts import (
+    MAX_CASES,
+    MAX_EVENTS_PER_CASE,
+    AgentVersionSpec,
+    RecordedTrace,
+    RunManifest,
+    RunRequest,
+    TraceEvent,
+)
+from agentproof.domain.errors import (
+    AgentProofError,
+    Conflict,
+    InvalidInput,
+    NotFound,
+    StorageUnavailable,
+)
+from agentproof.domain.trace import ExecutionOutcome, validate_trace
+from agentproof.persistence.database import SQLITE_SNAPSHOT_OPTION
+from agentproof.persistence.models import AgentVersionRow
+from agentproof.persistence.ownership import VolumeLock
+from agentproof.persistence.repositories import RegistryRepository
+from agentproof.persistence.run_models import RunRow, RunSlotRow, TraceEventRow
+
+type RunState = Literal["running", "finalized", "execution_error", "abandoned"]
+
+
+class RunnerBusy(AgentProofError):
+    code = "runner_busy"
+
+
+@dataclass(frozen=True, slots=True)
+class RunRecord:
+    id: UUID
+    request_key: UUID
+    state: RunState
+    manifest: RunManifest
+    manifest_digest: str
+    trace: RecordedTrace | None
+    trace_digest: str | None
+    outcome: ExecutionOutcome | None
+    created_at: datetime
+    finished_at: datetime | None
+
+
+@dataclass(frozen=True, slots=True)
+class Admission:
+    record: RunRecord
+    token: UUID | None
+
+
+def _slot_for_write(session: Session) -> RunSlotRow:
+    # The first statement takes SQLite's writer lock before any read/modify/write sequence.
+    session.execute(update(RunSlotRow).where(RunSlotRow.id == 1).values(id=1))
+    slot = session.get(RunSlotRow, 1)
+    if slot is None:
+        raise StorageUnavailable("Runner slot is unavailable")
+    return slot
+
+
+def _manifest(row: RunRow) -> RunManifest:
+    try:
+        if not isinstance(row.manifest_json, str):
+            raise InvalidInput("Stored manifest is not text")
+        data = row.manifest_json.encode("utf-8")
+        if bytes_digest(data) != row.manifest_digest:
+            raise InvalidInput("Manifest digest mismatch")
+        manifest = RunManifest.from_json(data)
+        if manifest.canonical_bytes() != data:
+            raise InvalidInput("Manifest is not canonical")
+        return manifest
+    except (InvalidInput, UnicodeError):
+        raise StorageUnavailable("Stored run manifest failed integrity verification") from None
+
+
+def _read_trace(session: Session, row: RunRow, manifest: RunManifest) -> RecordedTrace | None:
+    query = (
+        select(TraceEventRow)
+        .where(TraceEventRow.run_id == row.id)
+        .order_by(TraceEventRow.position)
+        .limit(MAX_CASES * MAX_EVENTS_PER_CASE + 1)
+        .execution_options(yield_per=16)
+    )
+    events: list[TraceEvent] = []
+    used = 0
+    try:
+        for position, stored in enumerate(session.scalars(query)):
+            if not isinstance(stored.event_json, str):
+                raise InvalidInput("Stored trace event is not text")
+            raw = stored.event_json.encode("utf-8")
+            used += len(raw) + 1
+            if (
+                used > RecordedTrace.byte_limit
+                or len(raw) > 65536
+                or position >= MAX_CASES * MAX_EVENTS_PER_CASE
+                or position != stored.position
+            ):
+                raise InvalidInput("Stored trace exceeds its bounds or contains a position gap")
+            event = TraceEvent.from_json(raw)
+            if (
+                event.case_id != stored.case_id
+                or event.seq != stored.seq
+                or event.canonical_bytes() != raw
+            ):
+                raise InvalidInput("Stored trace event does not match its index")
+            events.append(event)
+        if row.trace_digest is None:
+            if events or row.seal_json is not None:
+                raise InvalidInput("Run without trace digest contains trace material")
+            return None
+        if not isinstance(row.seal_json, str) or not events:
+            raise InvalidInput("Stored trace is missing its envelope")
+        trace = RecordedTrace.model_validate(
+            {"events": events, "seal": parse_json(row.seal_json, max_bytes=4096)}
+        )
+        if (trace.seal is not None) != (row.outcome == "completed"):
+            raise InvalidInput("Stored trace seal is inconsistent with execution outcome")
+        validate_trace(manifest, trace)
+        if bytes_digest(trace.canonical_bytes()) != row.trace_digest:
+            raise InvalidInput("Trace digest mismatch")
+        return trace
+    except (InvalidInput, UnicodeError, ValidationError):
+        raise StorageUnavailable("Stored execution trace failed integrity verification") from None
+
+
+def _record(session: Session, row: RunRow) -> RunRecord:
+    manifest = _manifest(row)
+    return RunRecord(
+        id=row.id,
+        request_key=row.request_key,
+        state=cast(RunState, row.state),
+        manifest=manifest,
+        manifest_digest=row.manifest_digest,
+        trace=_read_trace(session, row, manifest),
+        trace_digest=row.trace_digest,
+        outcome=cast(ExecutionOutcome | None, row.outcome),
+        created_at=row.created_at.replace(tzinfo=UTC),
+        finished_at=row.finished_at.replace(tzinfo=UTC) if row.finished_at is not None else None,
+    )
+
+
+def _assert_registry_match(session: Session, request: RunRequest, manifest: RunManifest) -> None:
+    registry = RegistryRepository(session.connection())
+    agent_row = session.get(AgentVersionRow, request.agent_version_id)
+    if agent_row is None:
+        raise NotFound("Agent version was not found")
+    agent = registry.get_agent(agent_row.agent_id)
+    revision = registry.get_version(request.agent_version_id)
+    suite = registry.get_suite(request.suite_revision_id)
+    policy = registry.get_policy(request.policy_revision_id)
+    candidate = AgentVersionSpec.model_validate(
+        manifest.agent.model_dump(include={"version", "adapter_id", "config"})
+    )
+    if (
+        manifest.agent.key != agent.key
+        or bytes_digest(candidate.canonical_bytes()) != revision.digest
+        or bytes_digest(manifest.suite.canonical_bytes()) != suite.digest
+        or bytes_digest(manifest.policy.canonical_bytes()) != policy.digest
+    ):
+        raise InvalidInput("Run manifest does not match the registered revisions")
+
+
+class RunStore:
+    def __init__(self, engine: Engine) -> None:
+        if not engine.get_execution_options().get(SQLITE_SNAPSHOT_OPTION):
+            raise InvalidInput("Execution storage requires an AgentProof SQLite engine")
+        self._engine = engine
+        self._sessions = sessionmaker(engine, expire_on_commit=False)
+
+    @contextmanager
+    def _storage(self) -> Iterator[None]:
+        try:
+            yield
+        except SQLAlchemyError:
+            raise StorageUnavailable("The runner store could not complete the operation") from None
+
+    def reserve(self, request: RunRequest, manifest: RunManifest) -> Admission:
+        raw = manifest.canonical_bytes()
+        manifest = RunManifest.from_json(raw)
+        request_hash = bytes_digest(request.canonical_bytes())
+        manifest_hash = bytes_digest(raw)
+        with self._storage(), self._sessions.begin() as session:
+            slot = _slot_for_write(session)
+            existing = session.scalar(
+                select(RunRow).where(RunRow.request_key == request.request_key)
+            )
+            if existing is not None:
+                if (existing.request_digest, existing.manifest_digest) != (
+                    request_hash,
+                    manifest_hash,
+                ):
+                    raise Conflict("The request key is already bound to different inputs")
+                return Admission(_record(session, existing), None)
+            if slot.run_id is not None:
+                raise RunnerBusy("A fixture run is already active")
+            _assert_registry_match(session, request, manifest)
+            row = RunRow(
+                id=uuid4(),
+                request_key=request.request_key,
+                request_digest=request_hash,
+                agent_version_id=request.agent_version_id,
+                suite_revision_id=request.suite_revision_id,
+                policy_revision_id=request.policy_revision_id,
+                manifest_json=raw.decode("utf-8"),
+                manifest_digest=manifest_hash,
+                ownership_token=uuid4(),
+                state="running",
+                created_at=datetime.now(UTC),
+            )
+            session.add(row)
+            session.flush()
+            slot.run_id = row.id
+            slot.ownership_token = row.ownership_token
+            return Admission(_record(session, row), row.ownership_token)
+
+    def get(self, run_id: UUID) -> RunRecord:
+        with self._storage(), self._sessions() as session:
+            row = session.get(RunRow, run_id)
+            if row is None:
+                raise NotFound("Execution was not found")
+            return _record(session, row)
+
+    def finish(
+        self, run_id: UUID, token: UUID, outcome: ExecutionOutcome, trace: RecordedTrace | None
+    ) -> RunRecord:
+        if (trace is not None and trace.seal is not None) != (outcome == "completed"):
+            raise InvalidInput("Execution outcome does not agree with the supplied trace seal")
+        if trace is not None:
+            data = trace.canonical_bytes()
+            trace = RecordedTrace.from_json(data)
+            if not trace.events:
+                raise InvalidInput("Empty execution evidence has no trace snapshot")
+            digest = bytes_digest(data)
+        else:
+            digest = None
+        for attempt in range(2):
+            try:
+                self._finish(run_id, token, outcome, trace, digest)
+            except SQLAlchemyError:
+                # The driver may report failure before or after committing the transaction.
+                with self._storage(), self._sessions() as session:
+                    previous = session.get(RunRow, run_id)
+                    if previous is not None and self._matches(previous, token, outcome, digest):
+                        return _record(session, previous)
+                    slot = session.get(RunSlotRow, 1)
+                    if (
+                        attempt != 0
+                        or previous is None
+                        or previous.state != "running"
+                        or previous.ownership_token != token
+                        or slot is None
+                        or (slot.run_id, slot.ownership_token) != (run_id, token)
+                    ):
+                        raise StorageUnavailable(
+                            "The runner store could not finalize execution"
+                        ) from None
+            else:
+                break
+        return self.get(run_id)
+
+    @staticmethod
+    def _matches(row: RunRow, token: UUID, outcome: ExecutionOutcome, digest: str | None) -> bool:
+        return (
+            row.state in {"finalized", "execution_error"}
+            and row.ownership_token == token
+            and row.outcome == outcome
+            and row.trace_digest == digest
+        )
+
+    def _finish(
+        self,
+        run_id: UUID,
+        token: UUID,
+        outcome: ExecutionOutcome,
+        trace: RecordedTrace | None,
+        digest: str | None,
+    ) -> None:
+        with self._sessions.begin() as session:
+            slot = _slot_for_write(session)
+            row = session.get(RunRow, run_id)
+            if row is None:
+                raise NotFound("Execution was not found")
+            if self._matches(row, token, outcome, digest):
+                return
+            if (
+                row.state != "running"
+                or row.ownership_token != token
+                or slot.run_id != run_id
+                or slot.ownership_token != token
+            ):
+                raise Conflict("Execution reservation is not owned by this worker")
+            if trace is not None:
+                validate_trace(_manifest(row), trace)
+                session.add_all(
+                    [
+                        TraceEventRow(
+                            run_id=run_id,
+                            case_id=event.case_id,
+                            seq=event.seq,
+                            position=position,
+                            event_json=canonical_bytes(
+                                event.model_dump(mode="python"),
+                                max_bytes=65536,
+                            ).decode("utf-8"),
+                        )
+                        for position, event in enumerate(trace.events)
+                    ]
+                )
+                row.seal_json = canonical_bytes(
+                    [count.model_dump() for count in trace.seal]
+                    if trace.seal is not None
+                    else None,
+                    max_bytes=4096,
+                ).decode("utf-8")
+            row.trace_digest = digest
+            row.outcome = outcome
+            row.state = "finalized" if trace is not None else "execution_error"
+            row.finished_at = datetime.now(UTC)
+            slot.run_id = None
+            slot.ownership_token = None
+
+    def recover_interrupted(self, owner: VolumeLock) -> int:
+        if not owner.holds(self._engine):
+            raise StorageUnavailable("Recovery requires exclusive runner volume ownership")
+        with self._storage(), self._sessions.begin() as session:
+            slot = _slot_for_write(session)
+            running = list(
+                session.scalars(select(RunRow).where(RunRow.state == "running").limit(2))
+            )
+            if not running and slot.run_id is None:
+                return 0
+            if len(running) != 1 or (slot.run_id, slot.ownership_token) != (
+                running[0].id,
+                running[0].ownership_token,
+            ):
+                raise StorageUnavailable("Interrupted run and slot ownership are inconsistent")
+            row = running[0]
+            row.state = "abandoned"
+            row.finished_at = datetime.now(UTC)
+            slot.run_id = None
+            slot.ownership_token = None
+            return 1

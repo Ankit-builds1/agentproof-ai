@@ -1,0 +1,1 @@
+"""Trusted synthetic fixture execution."""

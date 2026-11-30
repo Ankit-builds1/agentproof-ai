@@ -103,6 +103,30 @@ jobs:
             ${{ runner.temp }}/quality-reports/coverage.xml
           retention-days: 7
 
+  windows-runner:
+    name: Windows fixture lifecycle
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.11.12"
+          require-checksums: true
+          enable-cache: false
+
+      - name: Install the locked environment
+        run: uv sync --locked
+
+      - name: Verify Windows subprocess, trace and migration behavior
+        run: >-
+          uv run --locked python -m pytest
+          tests/unit/test_trace.py tests/integration/test_ap02_execution.py
+          tests/integration/test_migrations.py --tb=no --show-capture=no -rN
+
   dependency-audit:
     name: Dependency audit
     runs-on: ubuntu-24.04

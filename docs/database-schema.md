@@ -20,9 +20,9 @@ erDiagram
 | `suite_revision` | UUID PK, suite key, revision, canonical suite JSON including approved reference facts, digest | Unique key/revision. Revisions immutable. |
 | `scenario` | Composite PK of suite revision FK and case ID, position | Unique suite/position. Case content is held once in the canonical suite JSON. |
 | `policy_revision` | UUID PK, policy key, revision, canonical policy JSON, digest | Unique key/revision. Revisions immutable. |
-| `eval_run` | UUID PK, unique request key, request digest, agent/suite/policy FKs, canonical manifest JSON and digest, lifecycle state, created/finished UTC timestamps | Index created time and agent version/created time. State is running, finalized, execution_error or abandoned. A finalized run has one decision. |
-| `run_slot` | Singleton integer PK fixed to 1, nullable active run FK and matching nullable ownership token | Acquire by conditional update on a null FK. Clear with an ID/token match in finalization, or under the exclusive service owner lock at startup. |
-| `trace_event` | PK of run FK, case ID and seq, event type, relative elapsed ms, projected facts JSON | Non-negative sequence uniqueness per run/case. Validate scenario membership in finalization against the pinned suite. |
+| `eval_run` | UUID PK, unique request key, request digest, agent/suite/policy FKs, canonical manifest JSON and digest, ownership token, state, outcome, timestamps, trace digest and seal JSON | Index created time and agent version/created time. State is running, finalized, execution_error or abandoned. AP-02 finalizes an execution snapshot. The separate release decision is added later. |
+| `run_slot` | Singleton integer PK fixed to 1, nullable active run FK and matching nullable ownership token | Stamp a reservation in the same writer transaction that inserts it. Clear with a matching run and token, or under the exclusive service owner lock during startup recovery. |
+| `trace_event` | PK of run FK, case ID and seq, ordinal and canonical event JSON containing type, elapsed time and projected facts | Unique run/ordinal. Verify sequence, bounds, membership, seal and trace digest on read and finalization. |
 | `finding` | PK of run FK and position, rule/check ID, case ID nullable, evaluation status, evidence refs JSON | Validate event references against the snapshot. Report missing observations through stable diagnostic codes and whatever valid references remain. |
 | `run_decision` | Run FK as PK, trace digest, trace seal JSON, normalized decision JSON, score basis points nullable, release state | Terminal decision status pass, block or incomplete. Score constrained to 0–10,000. |
 
@@ -30,6 +30,6 @@ Use service-level validation for invariants that span tables. Preserve data type
 
 ## Migrations and PostgreSQL path
 
-AP-01 migration `0001_registry` creates the agent, agent version, suite revision, scenario and policy revision tables. The run and trace tables remain part of the approved API and execution design. SQLite triggers protect revision rows and the agent key against updates. Repository reads verify canonical digests and check that ordered scenario rows match their suite snapshot. [Implementation guide](ap-01-registry.md)
+Migration `0001_registry` creates the immutable registry. Migration `0002_runs` adds the execution record, single slot and projected trace rows without rewriting registry records. SQLite triggers protect registry revisions and the agent key against updates. Repository reads verify canonical digests and ordered case indexes. [Registry guide](ap-01-registry.md) · [Execution guide](ap-02-trace-runner.md)
 
 Alembic owns the schema. Run migrations before serving traffic, use batch mode for SQLite table changes, and test upgrades from the preceding schema revision. Use repository contracts without SQLite-specific SQL in domain or service logic. A future PostgreSQL pilot must pass the same repository, migration and concurrency tests. Export versioned application records, import in FK order, compare record counts and canonical digests, then cut over during a maintenance window. Keep the previous SQLite copy for a verified rollback.
