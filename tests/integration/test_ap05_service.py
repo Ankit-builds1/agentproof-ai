@@ -98,15 +98,25 @@ def test_recovery_preserves_abandoned_request_and_keyset_pages(registered):
         assert service.list_runs(1, (following[0].created_at, following[0].id)) == []
 
 
-def test_corrupted_decision_cannot_be_read_as_finalized(registered):
+@pytest.mark.parametrize(
+    "corruption",
+    [
+        "UPDATE run_decision SET decision_json = '{}'",
+        "UPDATE run_decision SET status = 'block'",
+        "UPDATE trace_event SET event_json = '{}'",
+    ],
+)
+def test_corrupted_evidence_cannot_be_listed_as_finalized(registered, corruption):
     engine, request, manifest = registered
     with lifecycle.LocalRunService(engine) as service:
         record = _wait(service, service.submit(request, manifest).id)
         assert record.decision is not None
         with engine.begin() as connection:
-            connection.execute(text("UPDATE run_decision SET decision_json = '{}'"))
-        with pytest.raises(StorageUnavailable, match="decision failed integrity"):
+            connection.execute(text(corruption))
+        with pytest.raises(StorageUnavailable):
             service.get(record.id)
+        with pytest.raises(StorageUnavailable):
+            service.list_runs(1)
 
 
 def test_failed_decision_write_cannot_publish_partial_evidence(registered):

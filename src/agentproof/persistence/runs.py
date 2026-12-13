@@ -317,19 +317,37 @@ class RunStore:
                 )
             )
         with self._storage(), self._sessions() as session:
-            rows = session.execute(query)
-            return [
-                RunSummary(
-                    run_id,
-                    cast(RunState, state),
-                    version_id,
-                    suite_id,
-                    policy_id,
-                    created_at.replace(tzinfo=UTC),
-                    cast(DecisionStatus | None, status),
+            summaries: list[RunSummary] = []
+            for (
+                run_id,
+                state,
+                version_id,
+                suite_id,
+                policy_id,
+                created_at,
+                status,
+            ) in session.execute(query):
+                decision_status = None
+                if status is not None:
+                    row = session.get(RunRow, run_id)
+                    if row is None:
+                        raise StorageUnavailable("Run summary evidence is unavailable")
+                    decision = _record(session, row).decision
+                    if decision is None:
+                        raise StorageUnavailable("Run summary decision is unavailable")
+                    decision_status = decision.status
+                summaries.append(
+                    RunSummary(
+                        run_id,
+                        cast(RunState, state),
+                        version_id,
+                        suite_id,
+                        policy_id,
+                        created_at.replace(tzinfo=UTC),
+                        decision_status,
+                    )
                 )
-                for run_id, state, version_id, suite_id, policy_id, created_at, status in rows
-            ]
+            return summaries
 
     def finish(
         self,
