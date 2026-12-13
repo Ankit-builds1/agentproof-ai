@@ -42,4 +42,4 @@ The eighth case is an allowed and correctly cited reference lookup in both profi
 uv run --locked python -m pytest tests/unit/test_gate.py tests/unit/test_policy.py tests/integration/test_ap03_fixtures.py tests/integration/test_ap03_cli.py
 ```
 
-The Quality workflow runs the full suite on Linux and the subprocess, migration and CLI tests on Windows. AP-04 will add portable report export and offline decision replay. [Quality workflow](../.github/workflows/quality.yml) · [Implementation backlog](implementation-backlog.md)
+The Quality workflow runs the full suite on Linux and the subprocess, migration and CLI tests on Windows. AP-04 adds portable report export and offline decision replay. [Quality workflow](../.github/workflows/quality.yml) · [Portable report guide](ap-04-portable-replay.md)
