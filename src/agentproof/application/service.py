@@ -1,5 +1,7 @@
-"""Local supervised run lifecycle. HTTP admission is added in AP-05."""
+"""Local supervised execution and durable asynchronous admission."""
 
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from threading import Condition, Event
 from types import TracebackType
 from typing import Self
@@ -7,10 +9,11 @@ from uuid import UUID
 
 from sqlalchemy import Engine
 
+from agentproof.application.fixture_evaluation import evaluate_execution
 from agentproof.domain.contracts import RunManifest, RunRequest
 from agentproof.domain.errors import StorageUnavailable
 from agentproof.persistence.ownership import VolumeLock
-from agentproof.persistence.runs import RunRecord, RunStore
+from agentproof.persistence.runs import RunRecord, RunStore, RunSummary
 from agentproof.runner.fixtures import resolve_fixture
 from agentproof.runner.supervisor import WorkerCleanupError, check_timeout, supervise
 
@@ -25,6 +28,7 @@ class LocalRunService:
         self._healthy = False
         self._cleanup_unverified = False
         self._jobs = 0
+        self._executor: ThreadPoolExecutor | None = None
 
     def __enter__(self) -> Self:
         with self._condition:
@@ -33,6 +37,7 @@ class LocalRunService:
             self._owner.__enter__()
             try:
                 self._store.recover_interrupted(self._owner)
+                self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="agentproof")
             except BaseException:
                 self._owner.__exit__(None, None, None)
                 raise
@@ -50,6 +55,9 @@ class LocalRunService:
             self._open = False
             self._closing.set()
             self._condition.wait_for(lambda: self._jobs == 0)
+            if self._executor is not None:
+                self._executor.shutdown()
+                self._executor = None
             if self._cleanup_unverified:
                 self._owner.quarantine()
             else:
@@ -57,6 +65,55 @@ class LocalRunService:
 
     def get(self, run_id: UUID) -> RunRecord:
         return self._store.get(run_id)
+
+    def find_request(self, request: RunRequest) -> RunRecord | None:
+        return self._store.find_request(request)
+
+    @property
+    def ready(self) -> bool:
+        with self._condition:
+            return self._open and self._healthy
+
+    def list_runs(
+        self, limit: int, before: tuple[datetime, UUID] | None = None
+    ) -> list[RunSummary]:
+        return self._store.list_runs(limit, before)
+
+    def submit(self, request: RunRequest, manifest: RunManifest) -> RunRecord:
+        """Reserve before dispatch, keeping retries attached to the original run."""
+        resolve_fixture(manifest)
+        with self._condition:
+            if not self._open or not self._healthy or self._executor is None:
+                raise StorageUnavailable("Local execution service is unavailable")
+            try:
+                admission = self._store.reserve(request, manifest)
+            except StorageUnavailable:
+                self._healthy = False
+                raise
+            if admission.token is not None:
+                self._jobs += 1
+                try:
+                    self._executor.submit(self._run_background, admission.record, admission.token)
+                except RuntimeError:
+                    self._jobs -= 1
+                    self._healthy = False
+                    raise StorageUnavailable("Local execution service could not dispatch") from None
+            return admission.record
+
+    def _run_background(self, record: RunRecord, token: UUID) -> None:
+        try:
+            result = supervise(record.manifest, timeout_seconds=60.0, cancel=self._closing.is_set)
+            decision = evaluate_execution(record.manifest, result)
+            self._store.finish(record.id, token, result.outcome, result.trace, decision=decision)
+        except BaseException as error:
+            with self._condition:
+                self._healthy = False
+                if isinstance(error, WorkerCleanupError):
+                    self._cleanup_unverified = True
+        finally:
+            with self._condition:
+                self._jobs -= 1
+                self._condition.notify_all()
 
     def run(
         self,

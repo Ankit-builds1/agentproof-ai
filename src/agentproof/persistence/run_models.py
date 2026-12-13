@@ -73,6 +73,21 @@ class RunSlotRow(Base):
     ownership_token: Mapped[UUID | None]
 
 
+class RunDecisionRow(Base):
+    __tablename__ = "run_decision"
+    __table_args__ = (
+        CheckConstraint("status IN ('pass','block','incomplete')", name="ck_run_decision_status"),
+        CheckConstraint("length(decision_json) <= 4194304", name="ck_run_decision_size"),
+    )
+
+    run_id: Mapped[UUID] = mapped_column(
+        ForeignKey("eval_run.id", ondelete="CASCADE"), primary_key=True
+    )
+    status: Mapped[str] = mapped_column(String(12))
+    decision_digest: Mapped[str] = mapped_column(String(71))
+    decision_json: Mapped[str] = mapped_column(Text)
+
+
 class TraceEventRow(Base):
     __tablename__ = "trace_event"
     __table_args__ = (

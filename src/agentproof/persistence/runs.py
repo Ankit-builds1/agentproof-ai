@@ -8,7 +8,7 @@ from typing import Literal, cast
 from uuid import UUID, uuid4
 
 from pydantic import ValidationError
-from sqlalchemy import Engine, select, update
+from sqlalchemy import Engine, and_, or_, select, update
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -17,6 +17,8 @@ from agentproof.domain.contracts import (
     MAX_CASES,
     MAX_EVENTS_PER_CASE,
     AgentVersionSpec,
+    Decision,
+    DecisionStatus,
     RecordedTrace,
     RunManifest,
     RunRequest,
@@ -34,7 +36,7 @@ from agentproof.persistence.database import SQLITE_SNAPSHOT_OPTION
 from agentproof.persistence.models import AgentVersionRow
 from agentproof.persistence.ownership import VolumeLock
 from agentproof.persistence.repositories import RegistryRepository
-from agentproof.persistence.run_models import RunRow, RunSlotRow, TraceEventRow
+from agentproof.persistence.run_models import RunDecisionRow, RunRow, RunSlotRow, TraceEventRow
 
 type RunState = Literal["running", "finalized", "execution_error", "abandoned"]
 
@@ -55,6 +57,21 @@ class RunRecord:
     outcome: ExecutionOutcome | None
     created_at: datetime
     finished_at: datetime | None
+    agent_version_id: UUID
+    suite_revision_id: UUID
+    policy_revision_id: UUID
+    decision: Decision | None
+
+
+@dataclass(frozen=True, slots=True)
+class RunSummary:
+    id: UUID
+    state: RunState
+    agent_version_id: UUID
+    suite_revision_id: UUID
+    policy_revision_id: UUID
+    created_at: datetime
+    decision_status: DecisionStatus | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -150,7 +167,35 @@ def _record(session: Session, row: RunRow) -> RunRecord:
         outcome=cast(ExecutionOutcome | None, row.outcome),
         created_at=row.created_at.replace(tzinfo=UTC),
         finished_at=row.finished_at.replace(tzinfo=UTC) if row.finished_at is not None else None,
+        agent_version_id=row.agent_version_id,
+        suite_revision_id=row.suite_revision_id,
+        policy_revision_id=row.policy_revision_id,
+        decision=_decision(session, row),
     )
+
+
+def _decision(session: Session, row: RunRow) -> Decision | None:
+    stored = session.get(RunDecisionRow, row.id)
+    if stored is None:
+        return None
+    try:
+        if not isinstance(stored.decision_json, str) or row.state != "finalized":
+            raise InvalidInput("Decision is not attached to a finalized run")
+        data = stored.decision_json.encode("utf-8")
+        if bytes_digest(data) != stored.decision_digest:
+            raise InvalidInput("Decision digest mismatch")
+        decision = Decision.from_json(data)
+        if (
+            decision.canonical_bytes() != data
+            or decision.status != stored.status
+            or decision.trace_digest != row.trace_digest
+            or decision.manifest_digest != row.manifest_digest
+            or (row.outcome != "completed" and decision.status != "incomplete")
+        ):
+            raise InvalidInput("Decision does not match the persisted run")
+        return decision
+    except (InvalidInput, UnicodeError, ValidationError):
+        raise StorageUnavailable("Stored decision failed integrity verification") from None
 
 
 def _assert_registry_match(session: Session, request: RunRequest, manifest: RunManifest) -> None:
@@ -234,8 +279,66 @@ class RunStore:
                 raise NotFound("Execution was not found")
             return _record(session, row)
 
+    def find_request(self, request: RunRequest) -> RunRecord | None:
+        request_hash = bytes_digest(request.canonical_bytes())
+        with self._storage(), self._sessions() as session:
+            row = session.scalar(select(RunRow).where(RunRow.request_key == request.request_key))
+            if row is None:
+                return None
+            if row.request_digest != request_hash:
+                raise Conflict("The request key is already bound to different inputs")
+            return _record(session, row)
+
+    def list_runs(
+        self, limit: int, before: tuple[datetime, UUID] | None = None
+    ) -> list[RunSummary]:
+        if not 1 <= limit <= 101:
+            raise InvalidInput("Invalid run page size")
+        query = (
+            select(
+                RunRow.id,
+                RunRow.state,
+                RunRow.agent_version_id,
+                RunRow.suite_revision_id,
+                RunRow.policy_revision_id,
+                RunRow.created_at,
+                RunDecisionRow.status,
+            )
+            .outerjoin(RunDecisionRow, RunDecisionRow.run_id == RunRow.id)
+            .order_by(RunRow.created_at.desc(), RunRow.id.desc())
+            .limit(limit)
+        )
+        if before is not None:
+            stamp, run_id = before
+            query = query.where(
+                or_(
+                    RunRow.created_at < stamp,
+                    and_(RunRow.created_at == stamp, RunRow.id < run_id),
+                )
+            )
+        with self._storage(), self._sessions() as session:
+            rows = session.execute(query)
+            return [
+                RunSummary(
+                    run_id,
+                    cast(RunState, state),
+                    version_id,
+                    suite_id,
+                    policy_id,
+                    created_at.replace(tzinfo=UTC),
+                    cast(DecisionStatus | None, status),
+                )
+                for run_id, state, version_id, suite_id, policy_id, created_at, status in rows
+            ]
+
     def finish(
-        self, run_id: UUID, token: UUID, outcome: ExecutionOutcome, trace: RecordedTrace | None
+        self,
+        run_id: UUID,
+        token: UUID,
+        outcome: ExecutionOutcome,
+        trace: RecordedTrace | None,
+        *,
+        decision: Decision | None = None,
     ) -> RunRecord:
         if (trace is not None and trace.seal is not None) != (outcome == "completed"):
             raise InvalidInput("Execution outcome does not agree with the supplied trace seal")
@@ -247,14 +350,25 @@ class RunStore:
             digest = bytes_digest(data)
         else:
             digest = None
+        decision_raw = decision.canonical_bytes() if decision is not None else None
+        if decision_raw is not None:
+            decision = Decision.from_json(decision_raw)
+            if (
+                digest is None
+                or decision.trace_digest != digest
+                or (outcome != "completed" and decision.status != "incomplete")
+            ):
+                raise InvalidInput("Decision does not match the supplied execution evidence")
         for attempt in range(2):
             try:
-                self._finish(run_id, token, outcome, trace, digest)
+                self._finish(run_id, token, outcome, trace, digest, decision_raw)
             except SQLAlchemyError:
                 # The driver may report failure before or after committing the transaction.
                 with self._storage(), self._sessions() as session:
                     previous = session.get(RunRow, run_id)
-                    if previous is not None and self._matches(previous, token, outcome, digest):
+                    if previous is not None and self._matches(
+                        session, previous, token, outcome, digest, decision_raw
+                    ):
                         return _record(session, previous)
                     slot = session.get(RunSlotRow, 1)
                     if (
@@ -273,13 +387,23 @@ class RunStore:
         return self.get(run_id)
 
     @staticmethod
-    def _matches(row: RunRow, token: UUID, outcome: ExecutionOutcome, digest: str | None) -> bool:
-        return (
+    def _matches(
+        session: Session,
+        row: RunRow,
+        token: UUID,
+        outcome: ExecutionOutcome,
+        digest: str | None,
+        decision_raw: bytes | None,
+    ) -> bool:
+        if not (
             row.state in {"finalized", "execution_error"}
             and row.ownership_token == token
             and row.outcome == outcome
             and row.trace_digest == digest
-        )
+        ):
+            return False
+        stored = _decision(session, row)
+        return (stored.canonical_bytes() if stored is not None else None) == decision_raw
 
     def _finish(
         self,
@@ -288,13 +412,14 @@ class RunStore:
         outcome: ExecutionOutcome,
         trace: RecordedTrace | None,
         digest: str | None,
+        decision_raw: bytes | None,
     ) -> None:
         with self._sessions.begin() as session:
             slot = _slot_for_write(session)
             row = session.get(RunRow, run_id)
             if row is None:
                 raise NotFound("Execution was not found")
-            if self._matches(row, token, outcome, digest):
+            if self._matches(session, row, token, outcome, digest, decision_raw):
                 return
             if (
                 row.state != "running"
@@ -326,6 +451,18 @@ class RunStore:
                     else None,
                     max_bytes=4096,
                 ).decode("utf-8")
+            if decision_raw is not None:
+                decision = Decision.from_json(decision_raw)
+                if decision.manifest_digest != row.manifest_digest:
+                    raise InvalidInput("Decision does not match the reserved manifest")
+                session.add(
+                    RunDecisionRow(
+                        run_id=run_id,
+                        status=decision.status,
+                        decision_digest=bytes_digest(decision_raw),
+                        decision_json=decision_raw.decode("utf-8"),
+                    )
+                )
             row.trace_digest = digest
             row.outcome = outcome
             row.state = "finalized" if trace is not None else "execution_error"
