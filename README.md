@@ -1,10 +1,18 @@
 # AgentProof AI
 
-AgentProof AI is an open-source project in planning for evaluating tool-using AI agents. It is designed to connect a release decision to the policy, dataset and recorded events that produced it. The core demonstration will compare two controlled support-agent versions and reproduce a failed gate from a portable report without provider credentials.
+AgentProof AI evaluates tool-using agents and connects each release decision to the policy, dataset and recorded events that produced it. The local CLI compares two synthetic support-agent versions under the same release gate.
 
 ## Project status
 
-AP-02 adds supervised synthetic fixture execution and persistent, redacted traces to the Python registry. The tests and local runner use SQLite and require no provider credentials.
+AP-03 adds the deterministic release gate and the `agentproof run` command. AP-02 supplies supervised synthetic execution and a SQLite-backed service for persistent redacted traces. [Release gate guide](docs/ap-03-release-gate.md)
+
+```text
+uv sync --locked
+uv run --locked agentproof run --fixture reference --json
+uv run --locked agentproof run --fixture faulty --json
+```
+
+The reference fixture exits 0. The faulty fixture exits 1 and returns findings linked to the recorded events and reference sources.
 
 AgentProof AI's original code and documentation are licensed under [Apache-2.0](LICENSE). See the [licensing review](docs/licensing.md) for third-party components and assets.
 
@@ -32,6 +40,6 @@ uv run --locked python -m ruff format --check .
 uv run --locked python -m mypy src/agentproof
 ```
 
-The migration creates the ignored `data/agentproof.sqlite3` by default. Set `AGENTPROOF_DATABASE_URL` in your shell to use a different SQLite file. Use `uv run --locked python -m alembic current` to inspect its migration revision. The first migration covers agents, immutable agent versions, suite revisions, case order and policy revisions. API serving, fixture execution and report replay are later milestones.
+The migration creates the ignored `data/agentproof.sqlite3` by default. Set `AGENTPROOF_DATABASE_URL` in your shell to use a different SQLite file. Use `uv run --locked python -m alembic current` to inspect its migration revision. The first migration covers agents, immutable agent versions, suite revisions, case order and policy revisions. The release gate CLI uses the built-in revisions directly. Portable report replay and API serving follow in later milestones.
 
 For versioned JSON input, use the contract's `from_json` method. It checks the original JSON tokens, including decimals and duplicate keys, before Pydantic validation. Use the repository interfaces for writes so reads can verify the stored digests. The [AP-01 guide](docs/ap-01-registry.md) describes the entry points and local checks.

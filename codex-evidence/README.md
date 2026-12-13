@@ -5,12 +5,12 @@ This index tracks verifiable Codex contributions to AgentProof AI across the eig
 | Stage | Evidence |
 | --- | --- |
 | Understand | [Stage 1 entry](01-understand/2026-11-30.md) |
-| Plan | [Stage 2 entry](02-plan/2026-11-30.md), awaiting owner approval |
-| Build | [AP-01 registry and migration](03-build/ap-01.md) · [AP-02 runner and trace capture](03-build/ap-02.md) |
-| Test | Pending |
-| Review | Pending |
-| Document | Pending |
+| Plan | [Stage 2 entry](02-plan/2026-11-30.md) · [Approved architecture review](../docs/STAGE-2-REVIEW.md) |
+| Build | [AP-01 registry and migration](03-build/ap-01.md) · [AP-02 runner and trace capture](03-build/ap-02.md) · [AP-03 release gate](03-build/ap-03.md) |
+| Test | [AP-03 regression checks and fixture measurements](03-build/ap-03.md) |
+| Review | [AP-02 review findings](03-build/ap-02.md) · [AP-03 review findings](03-build/ap-03.md) |
+| Document | [AP-03 release gate guide](../docs/ap-03-release-gate.md) |
 | Ship | Pending |
-| Automate | Pending |
+| Automate | [Required Quality workflow](../.github/workflows/quality.yml) · [Observed AP-03 CI](03-build/ap-03.md) |
 
 Capture short, reproducible artifacts as work happens. Prefer public commit, pull request, Actions job and release links after privacy review. Record unavailable metadata explicitly and distinguish local checks from independent CI results. Do not include private correspondence, private session links, credential output, private model reasoning or raw application traces. Use the observed results even when an experiment fails.
