@@ -172,6 +172,7 @@ jobs:
           tests/unit/test_trace.py tests/integration/test_ap02_execution.py
           tests/integration/test_migrations.py tests/integration/test_ap03_fixtures.py
           tests/integration/test_ap03_cli.py tests/integration/test_replay_cli.py
+          tests/integration/test_ap05_service.py tests/integration/test_run_api.py
           --tb=no --show-capture=no -rN
 
   dependency-audit:

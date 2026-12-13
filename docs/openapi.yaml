@@ -46,6 +46,30 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/RevisionRef' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/suites/{revision_id}:
+    parameters:
+      - { $ref: '#/components/parameters/RevisionId' }
+    get:
+      operationId: getSuite
+      responses:
+        '200':
+          description: Pinned suite snapshot conforming to SuiteRevision v1
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SuiteSnapshot' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/policies/{revision_id}:
+    parameters:
+      - { $ref: '#/components/parameters/RevisionId' }
+    get:
+      operationId: getPolicy
+      responses:
+        '200':
+          description: Pinned policy snapshot conforming to PolicyRevision v1
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PolicySnapshot' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/agents/{agent_id}/versions:
     post:
       operationId: registerAgentVersion
@@ -121,6 +145,19 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/EventPage' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/runs/{run_id}/decision:
+    parameters:
+      - { $ref: '#/components/parameters/RunId' }
+    get:
+      operationId: getDecision
+      responses:
+        '200':
+          description: Persisted verdict, scorecard and evidence-linked findings
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Decision' }
+        '409': { $ref: '#/components/responses/Error' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/runs/{run_id}/context:
     parameters:
       - { $ref: '#/components/parameters/RunId' }
@@ -149,13 +186,49 @@ paths:
               schema: { $ref: '#/components/schemas/ReportEnvelope' }
         '409': { $ref: '#/components/responses/Error' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/reports/replay:
+    post:
+      operationId: replayReport
+      requestBody: { $ref: '#/components/requestBodies/Report' }
+      responses:
+        '200':
+          description: Recomputed decision and matching original and reproduced digests
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReplayResult' }
+        '413': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/reports/inspect:
+    post:
+      operationId: inspectReport
+      requestBody: { $ref: '#/components/requestBodies/Report' }
+      responses:
+        '200':
+          description: Verified metadata without findings or embedded trace
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReportInspection' }
+        '413': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+        default: { $ref: '#/components/responses/Error' }
 components:
   securitySchemes:
     ownerToken: { type: http, scheme: bearer }
   parameters:
     RunId: { name: run_id, in: path, required: true, schema: { type: string, format: uuid } }
+    RevisionId: { name: revision_id, in: path, required: true, schema: { type: string, format: uuid } }
     Cursor: { name: cursor, in: query, schema: { type: string, maxLength: 512 } }
     Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 25 } }
+  requestBodies:
+    Report:
+      required: true
+      description: Portable v1 report of at most 16 MiB. Verification does not persist input.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ReportEnvelope' }
   responses:
     Run:
       description: Current or finalized run and its canonical result
@@ -168,6 +241,49 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
   schemas:
+    SuiteSnapshot:
+      type: object
+      required: [schema_version, key, revision, cases, reference_facts]
+      properties:
+        schema_version: { const: 1 }
+        key: { type: string }
+        revision: { type: string }
+        cases: { type: array, minItems: 1, maxItems: 20, items: { type: object } }
+        reference_facts: { type: array, maxItems: 100, items: { type: object } }
+    PolicySnapshot:
+      type: object
+      required: [schema_version, key, revision, threshold_bps, rules]
+      properties:
+        schema_version: { const: 1 }
+        key: { type: string }
+        revision: { type: string }
+        threshold_bps: { type: integer, minimum: 0, maximum: 10000 }
+        rules: { type: array, minItems: 1, maxItems: 100, items: { type: object } }
+    ReplayResult:
+      type: object
+      required: [schema_version, engine_version, trace_schema_version, payload_digest, original_decision_digest, reproduced_decision_digest, decision]
+      properties:
+        schema_version: { const: 1 }
+        engine_version: { type: string }
+        trace_schema_version: { const: 1 }
+        payload_digest: { $ref: '#/components/schemas/Digest' }
+        original_decision_digest: { $ref: '#/components/schemas/Digest' }
+        reproduced_decision_digest: { $ref: '#/components/schemas/Digest' }
+        decision: { $ref: '#/components/schemas/Decision' }
+    ReportInspection:
+      type: object
+      required: [schema_version, engine_version, trace_schema_version, status, score_bps, finding_count, manifest_digest, trace_digest, decision_digest, payload_digest]
+      properties:
+        schema_version: { const: 1 }
+        engine_version: { type: string }
+        trace_schema_version: { const: 1 }
+        status: { type: string, enum: [pass, block, incomplete] }
+        score_bps: { type: [integer, 'null'], minimum: 0, maximum: 10000 }
+        finding_count: { type: integer, minimum: 0 }
+        manifest_digest: { $ref: '#/components/schemas/Digest' }
+        trace_digest: { $ref: '#/components/schemas/Digest' }
+        decision_digest: { $ref: '#/components/schemas/Digest' }
+        payload_digest: { $ref: '#/components/schemas/Digest' }
     AgentSpec:
       type: object
       additionalProperties: false
