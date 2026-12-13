@@ -70,12 +70,13 @@ def test_invalid_fixture_is_exit_two_without_echoing_input(tmp_path):
 
 def test_retained_timeout_prefix_returns_incomplete(monkeypatch, capsysbinary):
     from agentproof.cli import run
+    from agentproof.runner import supervisor
 
     trace = RecordedTrace(
         events=[TraceEvent(case_id="return-window", seq=0, event_type="case_started", facts={})],
         seal=None,
     )
-    monkeypatch.setattr(run, "supervise", lambda _: FixtureResult(trace, "timed_out"))
+    monkeypatch.setattr(supervisor, "supervise", lambda _: FixtureResult(trace, "timed_out"))
 
     assert run.main(["run", "--fixture", "reference", "--json"]) == 1
     output = capsysbinary.readouterr()
@@ -87,11 +88,12 @@ def test_retained_timeout_prefix_returns_incomplete(monkeypatch, capsysbinary):
 
 def test_execution_error_emits_only_a_safe_diagnostic(monkeypatch, capsysbinary):
     from agentproof.cli import run
+    from agentproof.runner import supervisor
 
     def fail(_):
         raise InvalidInput("private-fixture-diagnostic")
 
-    monkeypatch.setattr(run, "supervise", fail)
+    monkeypatch.setattr(supervisor, "supervise", fail)
 
     assert run.main(["run", "--fixture", "reference", "--json"]) == 2
     output = capsysbinary.readouterr()
@@ -115,11 +117,12 @@ def test_execution_error_emits_only_a_safe_diagnostic(monkeypatch, capsysbinary)
 )
 def test_fixture_without_reliable_evidence_is_an_execution_error(monkeypatch, capsysbinary, result):
     from agentproof.cli import run
+    from agentproof.runner import supervisor
 
     def grading_is_forbidden(*args):
         pytest.fail("Execution errors must be rejected before evaluation")
 
-    monkeypatch.setattr(run, "supervise", lambda _: result)
+    monkeypatch.setattr(supervisor, "supervise", lambda _: result)
     monkeypatch.setattr(run, "evaluate", grading_is_forbidden)
 
     assert run.main(["run", "--fixture", "reference", "--json"]) == 2

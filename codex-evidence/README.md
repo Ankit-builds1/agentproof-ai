@@ -6,11 +6,11 @@ This index tracks verifiable Codex contributions to AgentProof AI across the eig
 | --- | --- |
 | Understand | [Stage 1 entry](01-understand/2026-11-30.md) |
 | Plan | [Stage 2 entry](02-plan/2026-11-30.md) · [Approved architecture review](../docs/STAGE-2-REVIEW.md) |
-| Build | [AP-01 registry and migration](03-build/ap-01.md) · [AP-02 runner and trace capture](03-build/ap-02.md) · [AP-03 release gate](03-build/ap-03.md) |
-| Test | [AP-03 regression checks and fixture measurements](03-build/ap-03.md) |
-| Review | [AP-02 review findings](03-build/ap-02.md) · [AP-03 review findings](03-build/ap-03.md) |
-| Document | [AP-03 release gate guide](../docs/ap-03-release-gate.md) |
+| Build | [AP-01 registry and migration](03-build/ap-01.md) · [AP-02 runner and trace capture](03-build/ap-02.md) · [AP-03 release gate](03-build/ap-03.md) · [AP-04 portable replay](03-build/ap-04.md) |
+| Test | [AP-03 fixture measurements](03-build/ap-03.md) · [AP-04 offline replay and regression](03-build/ap-04.md) |
+| Review | [AP-02 review findings](03-build/ap-02.md) · [AP-03 review findings](03-build/ap-03.md) · [AP-04 review findings](03-build/ap-04.md) |
+| Document | [AP-03 release gate guide](../docs/ap-03-release-gate.md) · [AP-04 portable report guide](../docs/ap-04-portable-replay.md) |
 | Ship | Pending |
-| Automate | [Required Quality workflow](../.github/workflows/quality.yml) · [Observed AP-03 CI](03-build/ap-03.md) |
+| Automate | [Required Quality workflow](../.github/workflows/quality.yml) · [AP-04 offline verification](03-build/ap-04.md) |
 
 Capture short, reproducible artifacts as work happens. Prefer public commit, pull request, Actions job and release links after privacy review. Record unavailable metadata explicitly and distinguish local checks from independent CI results. Do not include private correspondence, private session links, credential output, private model reasoning or raw application traces. Use the observed results even when an experiment fails.

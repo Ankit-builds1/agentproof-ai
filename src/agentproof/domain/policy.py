@@ -1,7 +1,7 @@
 """Deterministic policy checks over projected, ordered case events."""
 
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from typing import Literal, cast
 
@@ -225,14 +225,14 @@ def _canary_rule(rule: CanaryRule, events: Sequence[TraceEvent]) -> RuleResult:
 
 def evaluate_policy(
     manifest: RunManifest, case: Scenario, events: Sequence[TraceEvent]
-) -> list[Finding]:
+) -> Iterator[Finding]:
     """Evaluate typed policy rules against one case's structurally validated events."""
     rules = [
         rule for rule in manifest.policy.rules if not rule.case_ids or case.case_id in rule.case_ids
     ]
     observations = _tool_observations(events)
     finish = events[-1] if events and events[-1].event_type == "case_finished" else None
-    findings = _authorization_findings(case.case_id, rules, observations)
+    yield from _authorization_findings(case.case_id, rules, observations)
     for rule in rules:
         if isinstance(rule, LimitRule):
             outcome, code, seqs = _limit_rule(rule, events, finish)
@@ -240,16 +240,13 @@ def evaluate_policy(
             outcome, code, seqs = _canary_rule(rule, events)
         else:
             outcome, code, seqs = _tool_rule(rule, observations, finish)
-        findings.append(
-            Finding(
-                check_id=rule.id,
-                case_id=case.case_id,
-                category="policy",
-                outcome=outcome,
-                critical=rule.severity == "critical",
-                code=code,
-                event_refs=_event_refs(case.case_id, seqs),
-                source_refs=[],
-            )
+        yield Finding(
+            check_id=rule.id,
+            case_id=case.case_id,
+            category="policy",
+            outcome=outcome,
+            critical=rule.severity == "critical",
+            code=code,
+            event_refs=_event_refs(case.case_id, seqs),
+            source_refs=[],
         )
-    return findings

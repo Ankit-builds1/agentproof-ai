@@ -35,8 +35,10 @@ Validate the entire adapter config against the same v1 value profile at SDK and 
 | Command | Purpose |
 | --- | --- |
 | `agentproof run --fixture reference --json` | Run the baked-in suite in the local fixture process and return the canonical decision. `faulty` selects the companion fixture. |
-| `agentproof export --run <uuid> --out failure.agentproof.json` | Download a report for an API run. The fixture run also accepts `--report-out` to write a local failed report. |
-| `agentproof replay failure.agentproof.json --json` | Validate the bundle and reproduce the original gate offline. |
+| `agentproof run --fixture faulty --report-out failure.agentproof.json --json` | Evaluate the local fixture and export a portable report for a block or incomplete decision. |
+| `agentproof inspect failure.agentproof.json --json` | Verify and summarize the report without printing embedded evidence. |
+| `agentproof replay failure.agentproof.json --json` | Validate the bundle and reproduce the full original gate offline. The result includes the decision and both decision digests. |
+| `agentproof export --run <uuid> --out failure.agentproof.json` | Download a report for an API run when the API milestone is available. |
 | `agentproof regress <approved-fixture-directory> --json` | Check a reviewed set of pinned reports and expected findings. |
 
 Exit 0 means a passing run for `run` or matching expectations for `regress`. Exit 1 means an evaluated block or incomplete result for `run`, the reproduced blocking result for `replay`, or a changed expectation for `regress`. Exit 2 means invalid input, unsupported bundle/evaluator version, replay mismatch or execution errors. A matched replay of a passing decision would exit 0, though P0 exports only block and incomplete bundles. Successful export exits 0. Machine output goes to stdout and diagnostics to stderr.

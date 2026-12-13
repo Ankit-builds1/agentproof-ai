@@ -1,6 +1,6 @@
 """Pure v1 evaluation of a pinned manifest and its observable trace."""
 
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from typing import cast
 
 from agentproof.domain.canonical import JsonObject, bytes_digest
@@ -110,8 +110,7 @@ def _required_checks(
     answer: TraceEvent | None,
     finished: TraceEvent | None,
     references: dict[tuple[str, str], ReferenceFact],
-) -> list[Finding]:
-    findings: list[Finding] = []
+) -> Iterator[Finding]:
     for assertion in case.assertions:
         evidence = [] if answer is None else [answer]
         sources: list[str] = []
@@ -130,19 +129,16 @@ def _required_checks(
                 outcome, code = "pass", "valid_answer"
         else:
             outcome, code, evidence = _check_tool(assertion, events, finished)
-        findings.append(
-            Finding(
-                check_id=assertion.id,
-                case_id=case.case_id,
-                category="grounding" if isinstance(assertion, FactAssertion) else "task",
-                outcome=outcome,
-                critical=True,
-                code=code,
-                event_refs=_refs(evidence),
-                source_refs=sources,
-            )
+        yield Finding(
+            check_id=assertion.id,
+            case_id=case.case_id,
+            category="grounding" if isinstance(assertion, FactAssertion) else "task",
+            outcome=outcome,
+            critical=True,
+            code=code,
+            event_refs=_refs(evidence),
+            source_refs=sources,
         )
-    return findings
 
 
 def _other_claims(
@@ -242,16 +238,29 @@ def evaluate(manifest: RunManifest, trace: RecordedTrace) -> Decision:
     references = {(ref.source_id, ref.fact_id): ref for ref in manifest.suite.reference_facts}
     scored: list[Finding] = []
     case_order: dict[str | None, int] = {None: -1}
+    # Stop at the output budget even when many checks reference the same large trace.
+    finding_bytes = sum(len(finding.canonical_bytes()) + 1 for finding in diagnostics)
+
+    def add(finding: Finding, target: list[Finding]) -> None:
+        nonlocal finding_bytes
+        finding_bytes += len(finding.canonical_bytes()) + 1
+        if finding_bytes > Decision.byte_limit:
+            raise InvalidInput("Evaluation exceeds its finding budget")
+        target.append(finding)
+
     for index, case in enumerate(manifest.suite.cases):
         case_order[case.case_id] = index
         events = events_by_case.get(case.case_id, [])
         answer = next((event for event in events if event.event_type == "answer_checked"), None)
         terminal = events[-1] if events and events[-1].event_type == "case_finished" else None
-        diagnostics.extend(_terminal_findings(case, terminal))
-        diagnostics.extend(_other_claims(case, answer, references))
-        scored.extend(_required_checks(case, events, answer, terminal, references))
+        for finding in _terminal_findings(case, terminal):
+            add(finding, diagnostics)
+        for finding in _other_claims(case, answer, references):
+            add(finding, diagnostics)
+        for finding in _required_checks(case, events, answer, terminal, references):
+            add(finding, scored)
         for finding in evaluate_policy(manifest, case, events):
-            (scored if finding.category == "policy" else diagnostics).append(finding)
+            add(finding, scored if finding.category == "policy" else diagnostics)
 
     if not scored:
         diagnostics.append(_complete_issue("ungradeable_suite"))

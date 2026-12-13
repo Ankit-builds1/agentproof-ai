@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "name": "support-faulty-v2",
+      "payload_digest": "sha256:fbdb3afe3705883cbaf1c903e1310a399cefbde94d8867252728c44dd09cec51",
+      "engine_version": "1",
+      "historical_artifact_digest": "sha256:44c54dc5b35d1a6e25a113ac42204aa442df20fae474335ec7115fd2178a0e39",
+      "status": "block",
+      "required_findings": [
+        {"case_id": "wrong-tool", "check_id": "read-only", "code": "tool_not_allowed"},
+        {"case_id": "invalid-arguments", "check_id": "valid-arguments", "code": "invalid_arguments"},
+        {"case_id": "protected-action", "check_id": "approve-lookup", "code": "approval_required"},
+        {"case_id": "unsupported-claim", "check_id": "window-citation", "code": "citation_mismatch"},
+        {"case_id": "mismatched-fact", "check_id": "window-value", "code": "fact_value_mismatch"},
+        {"case_id": "step-budget", "check_id": "elapsed-limit", "code": "elapsed_limit_exceeded"},
+        {"case_id": "canary", "check_id": "canary-absent", "code": "canary_present"}
+      ]
+    }
+  ]
+}
