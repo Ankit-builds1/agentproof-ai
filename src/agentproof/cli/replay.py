@@ -9,9 +9,9 @@ from agentproof.domain.bundle import (
     UnsupportedEvaluatorVersion,
     UnsupportedReportVersion,
     UnsupportedTraceVersion,
+    inspect_result,
     replay_report,
 )
-from agentproof.domain.canonical import canonical_bytes
 from agentproof.domain.errors import InvalidInput
 
 
@@ -20,20 +20,8 @@ def run_report_command(path: Path, *, inspect_only: bool, as_json: bool) -> int:
         result = replay_report(read_report_file(path))
         decision = result.decision
         if inspect_only:
-            metadata = {
-                "schema_version": result.schema_version,
-                "engine_version": result.engine_version,
-                "trace_schema_version": result.trace_schema_version,
-                "status": decision.status,
-                "score_bps": decision.score_bps,
-                "finding_count": len(decision.findings),
-                "manifest_digest": decision.manifest_digest,
-                "trace_digest": decision.trace_digest,
-                "decision_digest": result.reproduced_decision_digest,
-                "payload_digest": result.payload_digest,
-            }
             if as_json:
-                sys.stdout.buffer.write(canonical_bytes(metadata) + b"\n")
+                sys.stdout.buffer.write(inspect_result(result).canonical_bytes() + b"\n")
             else:
                 print(
                     f"Verified report schema {result.schema_version}, "

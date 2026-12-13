@@ -15,10 +15,12 @@ from agentproof.domain.canonical import (
 from agentproof.domain.contracts import (
     Contract,
     Decision,
+    DecisionStatus,
     Digest,
     Identifier,
     RecordedTrace,
     RunManifest,
+    ScoreBps,
     VersionV1,
 )
 from agentproof.domain.errors import InvalidInput
@@ -57,6 +59,35 @@ class ReplayResult(Contract):
     original_decision_digest: Digest
     reproduced_decision_digest: Digest
     decision: Decision
+
+
+class ReportInspection(Contract):
+    schema_version: VersionV1
+    engine_version: Identifier
+    trace_schema_version: VersionV1
+    status: DecisionStatus
+    score_bps: ScoreBps | None
+    finding_count: int
+    manifest_digest: Digest
+    trace_digest: Digest
+    decision_digest: Digest
+    payload_digest: Digest
+
+
+def inspect_result(result: ReplayResult) -> ReportInspection:
+    decision = result.decision
+    return ReportInspection(
+        schema_version=result.schema_version,
+        engine_version=result.engine_version,
+        trace_schema_version=result.trace_schema_version,
+        status=decision.status,
+        score_bps=decision.score_bps,
+        finding_count=len(decision.findings),
+        manifest_digest=decision.manifest_digest,
+        trace_digest=decision.trace_digest,
+        decision_digest=result.reproduced_decision_digest,
+        payload_digest=result.payload_digest,
+    )
 
 
 def _object(value: JsonValue, name: str) -> JsonObject:
