@@ -6,7 +6,7 @@ This index tracks verifiable Codex contributions to AgentProof AI across the eig
 | --- | --- |
 | Understand | [Stage 1 entry](01-understand/2026-11-30.md) |
 | Plan | [Stage 2 entry](02-plan/2026-11-30.md), awaiting owner approval |
-| Build | [AP-01 registry and migration](03-build/ap-01.md) |
+| Build | [AP-01 registry and migration](03-build/ap-01.md) · [AP-02 runner and trace capture](03-build/ap-02.md) |
 | Test | Pending |
 | Review | Pending |
 | Document | Pending |

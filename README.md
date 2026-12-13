@@ -4,7 +4,7 @@ AgentProof AI is an open-source project in planning for evaluating tool-using AI
 
 ## Project status
 
-AP-01 adds the Python registry and its SQLite migration. The contract and migration checks run without Docker or provider credentials.
+AP-02 adds supervised synthetic fixture execution and persistent, redacted traces to the Python registry. The tests and local runner use SQLite and require no provider credentials.
 
 AgentProof AI's original code and documentation are licensed under [Apache-2.0](LICENSE). See the [licensing review](docs/licensing.md) for third-party components and assets.
 
@@ -14,6 +14,7 @@ AgentProof AI's original code and documentation are licensed under [Apache-2.0](
 - [Competitor analysis](docs/competitor-analysis.md)
 - [Codex evidence pack](codex-evidence/README.md)
 - [Stage 2 architecture review](docs/STAGE-2-REVIEW.md)
+- [AP-02 runner and trace guide](docs/ap-02-trace-runner.md)
 
 The initial implementation targets CPU-only local execution and synthetic fixtures. Findings describe the scenarios, policies and evidence used for that run.
 

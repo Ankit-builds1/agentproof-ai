@@ -10,6 +10,8 @@ from sqlalchemy.pool import ConnectionPoolEntry
 
 from agentproof.domain.errors import InvalidInput
 
+SQLITE_SNAPSHOT_OPTION = "agentproof_sqlite_snapshot"
+
 
 def create_sqlite_engine(database_url: str) -> Engine:
     try:
@@ -23,9 +25,16 @@ def create_sqlite_engine(database_url: str) -> Engine:
     if not url.database or url.database.startswith("file:"):
         raise InvalidInput("Expected a SQLite file path or :memory:")
     if url.database != ":memory:":
-        Path(url.database).parent.mkdir(parents=True, exist_ok=True)
+        database = Path(url.database).resolve()
+        database.parent.mkdir(parents=True, exist_ok=True)
+        url = url.set(database=str(database))
 
-    engine = create_engine(url, connect_args={"autocommit": False}, hide_parameters=True)
+    engine = create_engine(
+        url,
+        connect_args={"autocommit": False},
+        execution_options={SQLITE_SNAPSHOT_OPTION: True},
+        hide_parameters=True,
+    )
 
     @event.listens_for(engine, "connect")
     def configure_connection(connection: sqlite3.Connection, _record: ConnectionPoolEntry) -> None:

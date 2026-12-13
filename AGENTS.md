@@ -2,7 +2,7 @@
 
 ## Project and approvals
 
-AgentProof AI evaluates trusted tool-using agents and produces reproducible release decisions for versioned suites, policies and traces. Stage 3 is authorized for AP-01. Obtain owner approval before merging a feature PR.
+AgentProof AI evaluates trusted tool-using agents and produces reproducible release decisions for versioned suites, policies and traces. Stage 3 is authorized through AP-02. Obtain owner approval before merging a feature PR.
 
 Stay in this project directory. Obtain owner approval before consequential external actions, paid services, permission changes, significant merges, production releases or submission. Use synthetic or licensed data and trusted adapters. Keep private data, credentials, private reasoning and raw traces out of commits, logs and artifacts.
 
@@ -19,6 +19,8 @@ Keep Apache-2.0 for original work. Verify third-party permissions and record pin
 ## Development checks
 
 Use `uv sync --locked`, `uv run --locked python -m ruff check .`, `uv run --locked python -m ruff format --check .`, `uv run --locked python -m mypy src/agentproof` and `uv run --locked python -m pytest`. Use Alembic to initialize and check the schema. Exercise downgrade paths only on disposable test databases. [AP-01 guide](docs/ap-01-registry.md)
+
+AP-02 runs only the checked-in synthetic fixture registry. Use the local service's ownership context for any run that writes to SQLite. Treat timeout, cancellation, interrupted state, unsealed evidence and storage errors as nonpassing inputs for later release gates. [AP-02 guide](docs/ap-02-trace-runner.md)
 
 ## Definition of done
 
