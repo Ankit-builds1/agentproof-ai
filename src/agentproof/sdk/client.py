@@ -4,6 +4,9 @@ import http.client
 import ipaddress
 import math
 import re
+import socket
+from contextlib import suppress
+from threading import Timer
 from time import monotonic
 from urllib.parse import urlencode, urlsplit
 from uuid import UUID
@@ -119,20 +122,43 @@ class AgentProofClient:
         self._timeout = timeout_seconds
 
     def _send(
-        self, method: str, path: str, payload: bytes | None, timeout: float
+        self, method: str, path: str, payload: bytes | None, deadline: float
     ) -> tuple[int, bytes]:
-        connection = http.client.HTTPConnection(self._host, self._port, timeout=timeout)
+        remaining = deadline - monotonic()
+        if remaining <= 0:
+            raise TimeoutError
+        connection = http.client.HTTPConnection(self._host, self._port, timeout=remaining)
         headers = {"Authorization": f"Bearer {self._token}", "Accept": "application/json"}
         if payload is not None:
             headers["Content-Type"] = "application/json"
+        watchdog = None
         try:
+            connection.connect()
+            peer = connection.sock
+            assert peer is not None
+
+            def interrupt() -> None:
+                with suppress(OSError):
+                    peer.shutdown(socket.SHUT_RDWR)
+
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise TimeoutError
+            # Socket inactivity timeouts alone cannot bound a slowly streamed reply.
+            watchdog = Timer(remaining, interrupt)
+            watchdog.daemon = True
+            watchdog.start()
             connection.request(method, path, body=payload, headers=headers)
             with connection.getresponse() as response:
                 data = response.read(MAX_REPORT_BYTES + 1)
+                if monotonic() >= deadline:
+                    raise TimeoutError
                 if len(data) > MAX_REPORT_BYTES:
                     raise TransportError("The local response exceeded its byte limit.")
                 return response.status, data
         finally:
+            if watchdog is not None:
+                watchdog.cancel()
             connection.close()
 
     def _request(
@@ -147,14 +173,15 @@ class AgentProofClient:
         deadline = monotonic() + self._timeout
         attempts = 2 if method == "GET" or idempotent else 1
         for attempt in range(attempts):
-            remaining = deadline - monotonic()
+            now = monotonic()
+            remaining = deadline - now
             if remaining <= 0:
                 break
             last = attempt == attempts - 1
             try:
                 # Leave part of the deadline available for a safe retry.
                 status, data = self._send(
-                    method, path, payload, remaining if last else remaining / 2
+                    method, path, payload, deadline if last else now + remaining / 2
                 )
             except (OSError, http.client.HTTPException):
                 continue

@@ -1,4 +1,8 @@
 import json
+from contextlib import suppress
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+from time import monotonic, sleep
 from uuid import uuid4
 
 import pytest
@@ -91,6 +95,36 @@ def test_inspection_rejects_negative_finding_count(monkeypatch):
     sdk = client.AgentProofClient("http://127.0.0.1:8000", "synthetic-token")
     with pytest.raises(client.TransportError, match="invalid response"):
         sdk.inspect_report(b"{}")
+
+
+def test_sdk_enforces_deadline_during_a_slow_response():
+    from agentproof.sdk import client
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.send_response(200)
+            self.send_header("Content-Length", "40")
+            self.end_headers()
+            with suppress(OSError):
+                for _ in range(40):
+                    self.wfile.write(b"x")
+                    self.wfile.flush()
+                    sleep(0.025)
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            sdk = client.AgentProofClient(
+                f"http://127.0.0.1:{server.server_port}", "synthetic-token", timeout_seconds=0.2
+            )
+            started = monotonic()
+            with pytest.raises(client.TransportError):
+                sdk._request("POST", "/test", (200,))
+            assert monotonic() - started < 0.8
+        finally:
+            server.shutdown()
+            worker.join()
 
 
 def test_register_is_not_retried_and_error_messages_are_not_exposed(monkeypatch):
