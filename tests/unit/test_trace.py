@@ -165,3 +165,25 @@ def test_context_enforces_the_checked_in_step_limit(support_manifest):
         assert events[-1].facts == {"step_count": step_count}
     assert not context.step()
     assert len(events) == 11
+
+
+def test_installed_tool_attempt_requires_its_projected_resource_class(support_manifest):
+    from agentproof.domain.trace import TraceRecorder
+
+    trace = TraceRecorder(support_manifest)
+    trace.accept(TraceEvent(case_id="return-window", seq=0, event_type="case_started", facts={}))
+    with pytest.raises(InvalidInput, match="resource class"):
+        trace.accept(
+            TraceEvent(
+                case_id="return-window",
+                seq=1,
+                event_type="tool_attempt",
+                facts={
+                    "action_id": "action-1",
+                    "tool_id": "lookup-policy",
+                    "resource_class": "order",
+                    "argument_schema_id": "lookup-policy-v1",
+                    "arguments_valid": True,
+                },
+            )
+        )

@@ -33,6 +33,10 @@ class TraceLimitExceeded(InvalidInput):
     """The recorder cannot accept another event within its capture budget."""
 
 
+class IncompleteTrace(InvalidInput):
+    """The observations cannot form a complete, sealed trace."""
+
+
 class _Started(Contract):
     pass
 
@@ -112,6 +116,7 @@ _TERMINAL_STATUS = {
 _SUPPORT_FACT = "return-window-days"
 _SUPPORT_SOURCE = "synthetic-returns"
 _SUPPORT_VALUES = frozenset({30, 45})
+_SUPPORT_TOOL_RESOURCES = {"lookup-policy": "policy", "change-order": "order"}
 
 
 @dataclass(slots=True)
@@ -197,6 +202,10 @@ class TraceRecorder:
                 or schemas.get(facts.tool_id) != facts.argument_schema_id
             ):
                 raise InvalidInput("Trace attempt is duplicate or has an unpinned tool schema")
+            if self._support_projection and (
+                _SUPPORT_TOOL_RESOURCES.get(facts.tool_id) != facts.resource_class
+            ):
+                raise InvalidInput("Trace attempt has an unpinned resource class")
             case.actions[facts.action_id] = "attempt"
         elif isinstance(facts, _Decision):
             if case.actions.get(facts.action_id) != "attempt":
@@ -250,7 +259,7 @@ class TraceRecorder:
 
     def snapshot(self, *, sealed: bool) -> RecordedTrace:
         if sealed and (not self._complete or len(self._counts) != len(self._manifest.suite.cases)):
-            raise InvalidInput("Trace is missing critical observations")
+            raise IncompleteTrace("Trace is missing critical observations")
         return RecordedTrace(
             events=[event.model_copy(deep=True) for event in self._events],
             seal=[count.model_copy() for count in self._counts] if sealed else None,

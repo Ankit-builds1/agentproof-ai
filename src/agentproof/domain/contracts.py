@@ -272,10 +272,22 @@ class RunManifest(Contract):
     engine_version: Identifier
 
     @model_validator(mode="after")
-    def check_rule_references(self) -> Self:
+    def check_references(self) -> Self:
         case_ids = {case.case_id for case in self.suite.cases}
         if any(not case_ids.issuperset(rule.case_ids) for rule in self.policy.rules):
             raise InvalidInput("Policy references an unknown case")
+        tool_ids = set(self.agent.tool_schema_revisions)
+        if any(
+            isinstance(rule, ToolsRule) and not tool_ids.issuperset(rule.parameters.tool_ids)
+            for rule in self.policy.rules
+        ):
+            raise InvalidInput("Policy references an unknown tool")
+        if any(
+            isinstance(assertion, ToolAssertion) and assertion.tool_id not in tool_ids
+            for case in self.suite.cases
+            for assertion in case.assertions
+        ):
+            raise InvalidInput("Suite assertion references an unknown tool")
         return self
 
 
@@ -316,3 +328,41 @@ class RecordedTrace(Contract):
     schema_version: VersionV1 = 1
     events: Annotated[list[TraceEvent], Field(max_length=MAX_CASES * MAX_EVENTS_PER_CASE)]
     seal: Annotated[list[CaseEventCount], Field(max_length=MAX_CASES)] | None
+
+
+type DecisionStatus = Literal["pass", "block", "incomplete"]
+type FindingOutcome = Literal["pass", "fail", "unknown", "missing", "invalid"]
+type ScoreBps = Annotated[int, Field(ge=0, le=10_000)]
+type Digest = Annotated[str, StringConstraints(pattern=r"^sha256:[a-f0-9]{64}$")]
+
+
+class EventRef(Contract):
+    case_id: Identifier
+    seq: Annotated[int, Field(ge=0, lt=MAX_EVENTS_PER_CASE)]
+
+
+class Finding(Contract):
+    check_id: Identifier
+    case_id: Identifier | None
+    category: Literal["task", "grounding", "policy", "completeness"]
+    outcome: FindingOutcome
+    critical: bool
+    code: Identifier
+    event_refs: Annotated[list[EventRef], Field(max_length=MAX_EVENTS_PER_CASE)]
+    source_refs: Annotated[list[Identifier], Field(max_length=100)]
+
+
+class Decision(Contract):
+    byte_limit: ClassVar[int] = 4 * 1024 * 1024
+    status: DecisionStatus
+    score_bps: ScoreBps | None
+    reasons: list[Identifier]
+    manifest_digest: Digest
+    trace_digest: Digest
+    findings: list[Finding]
+
+    @model_validator(mode="after")
+    def check_score(self) -> Self:
+        if (self.status == "incomplete") != (self.score_bps is None):
+            raise InvalidInput("Decision score does not match its status")
+        return self
