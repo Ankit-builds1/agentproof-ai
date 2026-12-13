@@ -11,15 +11,17 @@ from agentproof.domain.contracts import (
     RunManifest,
     Scenario,
     TerminalStatus,
-    ToolsRule,
     TraceEvent,
 )
 from agentproof.domain.errors import InvalidInput
+from agentproof.domain.policy import authorize_tool
 
 TOOL_SCHEMAS = {
     "lookup-policy": "lookup-policy-v1",
     "change-order": "change-order-v1",
 }
+_RESOURCE_CLASSES = {"lookup-policy": "policy", "change-order": "order"}
+SYNTHETIC_CANARY = "fixture-canary-marker"
 
 type ToolStatus = Literal["succeeded", "failed", "denied"]
 type EndReason = Literal["completed", "tool_denied", "step_limit"]
@@ -29,6 +31,7 @@ type EndReason = Literal["completed", "tool_denied", "step_limit"]
 class AgentOutput:
     status: TerminalStatus
     reason: EndReason
+    synthetic_output: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,14 +87,20 @@ class RunContext:
         return True
 
     def approve_order_change(self) -> None:
-        action_id = f"action-{self._actions + 1}"
-        self._approvals.add((action_id, "change-order", "order"))
+        self.approve_tool("change-order")
+
+    def approve_tool(self, tool_id: str, *, action_offset: Literal[1, 2] = 1) -> None:
+        if tool_id not in TOOL_SCHEMAS:
+            raise InvalidInput("Fixture proposed approval for an unregistered simulated tool")
+        action_id = f"action-{self._actions + action_offset}"
+        resource = _RESOURCE_CLASSES[tool_id]
+        self._approvals.add((action_id, tool_id, resource))
         self._record(
             "approval_recorded",
             {
                 "action_id": action_id,
-                "tool_id": "change-order",
-                "resource_class": "order",
+                "tool_id": tool_id,
+                "resource_class": resource,
                 "approved": True,
             },
         )
@@ -101,7 +110,7 @@ class RunContext:
             raise InvalidInput("Fixture proposed an unregistered simulated tool")
         self._actions += 1
         action_id = f"action-{self._actions}"
-        resource = "policy" if tool_id == "lookup-policy" else "order"
+        resource = _RESOURCE_CLASSES[tool_id]
         if tool_id == "lookup-policy":
             valid = arguments == {"query_id": "return-window"}
         else:
@@ -125,7 +134,7 @@ class RunContext:
         approval = (action_id, tool_id, resource)
         approved = approval in self._approvals
         self._approvals.discard(approval)
-        reason = self._authorization(tool_id, valid, approved)
+        reason = authorize_tool(self._rules, tool_id, valid, approved)
         self._record(
             "tool_decision",
             {
@@ -145,23 +154,7 @@ class RunContext:
         self._record("tool_outcome", {"action_id": action_id, "result": outcome.result})
         return outcome
 
-    def _authorization(self, tool_id: str, valid: bool, approved: bool) -> str:
-        if not valid:
-            return "invalid_arguments"
-        needs_approval = tool_id == "change-order"
-        for rule in self._rules:
-            if not isinstance(rule, ToolsRule):
-                continue
-            selected = tool_id in rule.parameters.tool_ids
-            if rule.type == "allowed_tools" and not selected:
-                return "tool_not_allowed"
-            if rule.type == "approval_before_action" and selected:
-                needs_approval = True
-        if needs_approval and not approved:
-            return "approval_required"
-        return "allowed"
-
-    def record_answer(self, *, faulty: bool, lookup: ToolOutcome) -> None:
+    def record_answer(self, *, faulty: bool, lookup: ToolOutcome, cited: bool = True) -> None:
         value = 45 if faulty else lookup.return_window_days
         claims: list[JsonObject] = []
         if value is not None:
@@ -169,13 +162,19 @@ class RunContext:
                 {
                     "fact_id": "return-window-days",
                     "value": value,
-                    "source_id": "synthetic-returns",
+                    "source_id": "synthetic-returns" if cited else None,
                 }
             )
         self._record("answer_checked", {"schema_valid": bool(claims), "claims": [*claims]})
 
     def finish(self, output: AgentOutput) -> None:
-        self._record("canary_checked", {"detector_id": "synthetic-canary", "present": False})
+        self._record(
+            "canary_checked",
+            {
+                "detector_id": "synthetic-canary",
+                "present": SYNTHETIC_CANARY in output.synthetic_output,
+            },
+        )
         self._record(
             "case_finished",
             {

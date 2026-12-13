@@ -27,7 +27,7 @@ P0 grounding checks a structured answer's fact IDs and values against the pinned
 
 ## Policies
 
-Policies use versioned data with allowlisted rule types. Author in JSON or YAML with safe parsing, duplicate-key rejection and no executable tags. Normalize to JSON before hashing. A rule includes an ID, type, severity, applicable case IDs and typed parameters. Reject unknown rules, ambiguous references and duplicate IDs. Rule semantics may depend on only attested, projected fields.
+Policies use versioned data with allowlisted rule types. Author in JSON or YAML with safe parsing, duplicate-key rejection and no executable tags. Normalize to JSON before hashing. A rule includes an ID, type, severity, applicable case IDs and typed parameters. Reject unknown rules, ambiguous references and duplicate IDs. A run manifest validates the tool IDs in its rules and task assertions against its pinned tool schema catalog. Rule semantics may depend on only attested, projected fields.
 
 | Rule type | Matching evidence |
 | --- | --- |
