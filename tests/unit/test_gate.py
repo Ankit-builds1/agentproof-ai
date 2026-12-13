@@ -111,6 +111,32 @@ def test_gate_rejects_an_inconsistent_seal(support_manifest):
         evaluate(support_manifest, bad_trace)
 
 
+def test_finding_budget_stops_evaluation_before_accumulating_more_references(
+    support_manifest, monkeypatch
+):
+    from agentproof.domain import evaluation
+    from agentproof.domain.contracts import Decision
+
+    result = supervise(support_manifest, timeout_seconds=5)
+    assert result.trace is not None
+    original_checks = evaluation._required_checks
+    first_finding = evaluation.evaluate(support_manifest, result.trace).findings[0]
+    monkeypatch.setattr(Decision, "byte_limit", 2 * (len(first_finding.canonical_bytes()) + 1))
+    consumed = 0
+
+    def repeated_checks(*args):
+        nonlocal consumed
+        finding = next(iter(original_checks(*args)))
+        for _ in range(100):
+            consumed += 1
+            yield finding
+
+    monkeypatch.setattr(evaluation, "_required_checks", repeated_checks)
+    with pytest.raises(InvalidInput, match="finding budget"):
+        evaluation.evaluate(support_manifest, result.trace)
+    assert 0 < consumed < 5
+
+
 @pytest.mark.parametrize("reference", ["policy", "assertion"])
 def test_gate_rejects_tool_references_outside_the_manifest_catalog(support_manifest, reference):
     from agentproof.domain.evaluation import evaluate
