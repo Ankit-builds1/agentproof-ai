@@ -66,6 +66,33 @@ def test_sdk_preserves_the_submission_key_and_never_follows_redirects(monkeypatc
     assert len(calls) == 3
 
 
+def test_inspection_rejects_negative_finding_count(monkeypatch):
+    from agentproof.sdk import client
+
+    digest = "sha256:" + "0" * 64
+
+    def send(self, method, path, payload, timeout):
+        return 200, json.dumps(
+            {
+                "schema_version": 1,
+                "engine_version": "1",
+                "trace_schema_version": 1,
+                "status": "block",
+                "score_bps": 0,
+                "finding_count": -1,
+                "manifest_digest": digest,
+                "trace_digest": digest,
+                "decision_digest": digest,
+                "payload_digest": digest,
+            }
+        ).encode()
+
+    monkeypatch.setattr(client.AgentProofClient, "_send", send)
+    sdk = client.AgentProofClient("http://127.0.0.1:8000", "synthetic-token")
+    with pytest.raises(client.TransportError, match="invalid response"):
+        sdk.inspect_report(b"{}")
+
+
 def test_register_is_not_retried_and_error_messages_are_not_exposed(monkeypatch):
     from agentproof.domain.contracts import AgentSpec
     from agentproof.sdk import client

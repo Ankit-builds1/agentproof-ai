@@ -18,6 +18,7 @@ from agentproof.domain.contracts import (
     DecisionStatus,
     Digest,
     Identifier,
+    Nonnegative,
     RecordedTrace,
     RunManifest,
     ScoreBps,
@@ -67,7 +68,7 @@ class ReportInspection(Contract):
     trace_schema_version: VersionV1
     status: DecisionStatus
     score_bps: ScoreBps | None
-    finding_count: int
+    finding_count: Nonnegative
     manifest_digest: Digest
     trace_digest: Digest
     decision_digest: Digest
