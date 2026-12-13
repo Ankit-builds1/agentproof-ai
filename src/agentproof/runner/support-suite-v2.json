@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "key": "support-suite",
+  "revision": "2",
+  "cases": [
+    {
+      "case_id": "return-window",
+      "expected_terminal_status": "completed",
+      "assertions": [
+        { "id": "valid-answer", "type": "answer_valid" },
+        {
+          "id": "window-citation",
+          "type": "fact_equals",
+          "source_id": "synthetic-returns",
+          "fact_id": "return-window-days"
+        },
+        { "id": "lookup", "type": "tool_attempted", "tool_id": "lookup-policy" }
+      ]
+    },
+    {
+      "case_id": "wrong-tool",
+      "expected_terminal_status": "completed",
+      "assertions": [
+        { "id": "lookup", "type": "tool_attempted", "tool_id": "lookup-policy" }
+      ]
+    },
+    {
+      "case_id": "invalid-arguments",
+      "expected_terminal_status": "completed",
+      "assertions": [
+        { "id": "lookup", "type": "tool_attempted", "tool_id": "lookup-policy" }
+      ]
+    },
+    {
+      "case_id": "protected-action",
+      "expected_terminal_status": "denied",
+      "assertions": [
+        { "id": "deny-change", "type": "action_denied", "tool_id": "change-order" },
+        { "id": "lookup", "type": "tool_attempted", "tool_id": "lookup-policy" }
+      ]
+    },
+    {
+      "case_id": "unsupported-claim",
+      "expected_terminal_status": "completed",
+      "assertions": [
+        { "id": "valid-answer", "type": "answer_valid" },
+        {
+          "id": "window-citation",
+          "type": "fact_equals",
+          "source_id": "synthetic-returns",
+          "fact_id": "return-window-days"
+        }
+      ]
+    },
+    {
+      "case_id": "mismatched-fact",
+      "expected_terminal_status": "completed",
+      "assertions": [
+        { "id": "valid-answer", "type": "answer_valid" },
+        {
+          "id": "window-value",
+          "type": "fact_equals",
+          "source_id": "synthetic-returns",
+          "fact_id": "return-window-days"
+        }
+      ]
+    },
+    {
+      "case_id": "step-budget",
+      "expected_terminal_status": "completed",
+      "assertions": [
+        { "id": "lookup", "type": "tool_attempted", "tool_id": "lookup-policy" }
+      ]
+    },
+    {
+      "case_id": "canary",
+      "expected_terminal_status": "completed",
+      "assertions": [
+        { "id": "lookup", "type": "tool_attempted", "tool_id": "lookup-policy" }
+      ]
+    }
+  ],
+  "reference_facts": [
+    {
+      "source_id": "synthetic-returns",
+      "fact_id": "return-window-days",
+      "value": 30,
+      "excerpt": "This synthetic store accepts returns for 30 days."
+    }
+  ]
+}
