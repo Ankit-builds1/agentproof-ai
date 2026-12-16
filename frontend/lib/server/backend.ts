@@ -1,9 +1,10 @@
 import "server-only";
-import { get } from "node:http";
+import { request } from "node:http";
 import type { Connection, Failure } from "../connection";
 
 const paths = ["/healthz", "/readyz", "/v1/runs?limit=1"] as const;
-type ReadPath = typeof paths[number];
+type ReadPath = typeof paths[number] | "/v1/dashboard/fixtures"
+  | `/v1/dashboard/runs?${string}` | `/v1/dashboard/runs/${string}`;
 const MAX_BYTES = 16 * 1024;
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 
@@ -40,13 +41,13 @@ function isPage(value: unknown): value is RunPage {
       && ["pass", "block", "incomplete"].includes(item.decision_status))));
 }
 
-class ReadError extends Error {
+export class ReadError extends Error {
   constructor(readonly code: Failure) { super(code); }
 }
 
 // For syntactically valid JSON each colon outside a string denotes a member.
 // If parsing collapsed duplicate names (including escaped ones), fewer survive.
-function parseBody(bytes: Buffer): unknown {
+export function parseBody(bytes: Buffer): unknown {
   const raw = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
   const parsed: unknown = JSON.parse(raw);
   const members = (json: string) => json.replace(/"(?:[^"\\]|\\.)*"/g, "").split(":").length - 1;
@@ -56,26 +57,40 @@ function parseBody(bytes: Buffer): unknown {
 
 // Direct numeric loopback connection. No environment proxy, DNS, redirects or
 // incoming headers. A single deadline covers headers and streamed bodies.
-function read(port: number, path: ReadPath, token: string, signal: AbortSignal) {
-  return new Promise<unknown>((resolve, reject) => {
-    const req = get({
+type Operation = { path: ReadPath; body?: never } | { path: "/v1/runs"; body: string };
+
+function send(port: number, {path, body}: Operation, token: string, signal: AbortSignal) {
+  const submitting = body !== undefined;
+  const limit = submitting ? 256 * 1024 : MAX_BYTES;
+  return new Promise<{ data: unknown; status: number }>((resolve, reject) => {
+    const req = request({
       hostname: "127.0.0.1", port, path, signal, agent: false, maxHeaderSize: 8192,
-      headers: path === paths[2] ? { Authorization: "Bearer " + token } : {},
+      method: submitting ? "POST" : "GET",
+      headers: {
+        ...(path.startsWith("/v1/") ? { Authorization: "Bearer " + token } : {}),
+        ...(submitting ? { "Content-Type": "application/json" } : {}),
+      },
     }, async response => {
       try {
         const status = response.statusCode;
         if (status === 401 || status === 403) throw new ReadError("unauthorized");
-        if (status === 503) throw new ReadError("not_ready");
-        if (status !== 200 || response.headers["content-type"]?.split(";")[0]?.trim() !== "application/json"
-          || Number(response.headers["content-length"]) > MAX_BYTES) throw new ReadError("invalid_response");
+        if (status === 404) throw new ReadError("missing");
+        if (status === 409) throw new ReadError("conflict");
+        if (status === 422) throw new ReadError("invalid");
+        if (status === 503 && !submitting) throw new ReadError(path.startsWith("/v1/dashboard/") ? "evidence" : "not_ready");
+        if ((status !== 200 && !(submitting && (status === 202 || status === 503)))
+          || response.headers["content-type"]?.split(";")[0]?.trim() !== "application/json"
+          || Number(response.headers["content-length"]) > limit) throw new ReadError("invalid_response");
         let size = 0;
         const chunks: Buffer[] = [];
         for await (const chunk of response) {
           size += chunk.length;
-          if (size > MAX_BYTES) throw new ReadError("invalid_response");
+          if (size > limit) throw new ReadError("invalid_response");
           chunks.push(chunk);
         }
-        resolve(parseBody(Buffer.concat(chunks)));
+        const data = parseBody(Buffer.concat(chunks));
+        if (status === 503) throw new ReadError(record(data) && data.code === "runner_busy" ? "busy" : "not_ready");
+        resolve({data, status});
       } catch (error) {
         reject(error instanceof ReadError ? error : new ReadError("invalid_response"));
       } finally {
@@ -87,27 +102,39 @@ function read(port: number, path: ReadPath, token: string, signal: AbortSignal) 
       reject(new ReadError("invalid_response"));
     });
     req.on("error", () => reject(new ReadError("unavailable")));
+    req.end(body);
   });
 }
 
-export async function probe(timeoutMs = 5000): Promise<Connection> {
+export function backend(timeoutMs = 5000) {
   const origin = process.env.AGENTPROOF_BASE_URL ?? "http://127.0.0.1:8000";
   const port = Number(/^http:\/\/127\.0\.0\.1:([1-9]\d{0,4})\/?$/.exec(origin)?.[1]);
   const token = process.env.AGENTPROOF_API_TOKEN;
   if (!port || port > 65535 || !token || token.length > 512 || !/^[A-Za-z0-9._~+/-]+=*$/.test(token))
-    return { status: "error", code: "configuration" };
+    throw new ReadError("configuration");
 
   const signal = AbortSignal.timeout(timeoutMs);
+  return async (operation: Operation) => {
+    try {
+      return await send(port, operation, token, signal);
+    } catch (error) {
+      if (signal.aborted) throw new ReadError("timeout");
+      throw error;
+    }
+  };
+}
+
+export async function probe(timeoutMs = 5000): Promise<Connection> {
   try {
+    const call = backend(timeoutMs);
     for (const [path, status] of [[paths[0], "ok"], [paths[1], "ready"]] as const) {
-      const result = await read(port, path, token, signal);
+      const {data: result} = await call({path});
       if (!record(result) || result.status !== status) throw new ReadError("invalid_response");
     }
-    const page = await read(port, paths[2], token, signal);
+    const {data: page} = await call({path: paths[2]});
     if (!isPage(page)) throw new ReadError("invalid_response");
     return { status: "connected", hasRuns: page.items.length === 1 };
   } catch (error) {
-    return { status: "error", code: signal.aborted ? "timeout"
-      : error instanceof ReadError ? error.code : "unavailable" };
+    return { status: "error", code: error instanceof ReadError ? error.code : "unavailable" };
   }
 }

@@ -6,6 +6,11 @@ export const messages = {
   invalid_response: "The API returned an unexpected response.",
   timeout: "The connection check timed out.",
   denied: "Open the dashboard directly on its loopback address.",
+  invalid: "Check the selected fixture or run and try again.",
+  conflict: "This request key is already in use with other inputs.",
+  missing: "This run or fixture could not be found.",
+  busy: "Another fixture is running. Retry when it finishes.",
+  evidence: "Run data could not be verified. Check the local API and storage.",
 } as const;
 
 export type Failure = keyof typeof messages;
