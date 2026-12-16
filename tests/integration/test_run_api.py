@@ -275,6 +275,11 @@ def test_in_progress_retry_reuses_reservation_and_conflicting_retry_is_rejected(
         location = _start(api, original)
         assert waiting.wait(10)
         assert _start(api, original) == location
+        pending = api.get("/v1/dashboard/runs", headers=AUTH).json()
+        assert pending["total"] == pending["verdicts"]["undecided"] == 1
+        assert pending["items"][0]["state"] == "running"
+        assert pending["items"][0]["finished_at"] is None
+        assert pending["items"][0]["score_bps"] is None
         conflict = _request(catalog, "faulty")
         conflict["request_key"] = original["request_key"]
         error = api.post("/v1/runs", headers=AUTH, json=conflict)
@@ -476,3 +481,113 @@ def test_execution_timeout_and_failure_cannot_pass_http_gate(api, monkeypatch):
     assert failure_record["decision_status"] is None
     assert api.get(f"{failed}/decision", headers=AUTH).status_code == 409
     assert api.get(f"{failed}/report", headers=AUTH).status_code == 409
+    page = api.get("/v1/dashboard/runs", headers=AUTH).json()
+    assert page["verdicts"] == {"pass": 0, "block": 0, "incomplete": 1, "undecided": 1}
+    assert [(item["decision_status"], item["score_bps"]) for item in page["items"]] == [
+        (None, None),
+        ("incomplete", None),
+    ]
+
+
+def test_dashboard_read_boundaries_and_empty_history(api):
+    path = "/v1/dashboard/runs"
+    for route in (path, f"{path}/{uuid4()}", "/v1/dashboard/fixtures"):
+        assert api.get(route).status_code == 401
+        assert api.get(route, headers={**AUTH, "Origin": "http://other.invalid"}).status_code == 403
+    assert api.get(path, headers=AUTH).json() == {
+        "items": [],
+        "total": 0,
+        "next_cursor": None,
+        "verdicts": {"pass": 0, "block": 0, "incomplete": 0, "undecided": 0},
+    }
+    for params in ({"cursor": "bad"}, {"limit": 26}, {"limit": 0}, {"totals": "unknown"}):
+        assert api.get(path, params=params, headers=AUTH).status_code == 422
+    assert api.get(f"{path}/{uuid4()}", headers=AUTH).status_code == 404
+
+
+def test_dashboard_pins_ignore_custom_profiles_and_reject_replaced_fixture(api, monkeypatch):
+    from agentproof.api import catalog
+    from agentproof.domain.contracts import AgentVersionSpec
+    from agentproof.runner.fixtures import build_support_manifest
+
+    path = "/v1/dashboard/fixtures"
+    expected = api.get(path, headers=AUTH).json()
+    other = api.post(
+        "/v1/agents", headers=AUTH, json={"key": "another", "display_name": "Synthetic"}
+    ).json()
+    changed = AgentVersionSpec(
+        version="reference-2", adapter_id="support", config={"profile": "faulty"}
+    )
+    registration = api.post(
+        f"/v1/agents/{other['id']}/versions", headers=AUTH, json=changed.model_dump()
+    )
+    assert registration.status_code == 201
+    assert api.get(path, headers=AUTH).json() == expected
+
+    # Simulate a registry resolving the wrong manifest for a valid ID.
+    monkeypatch.setattr(catalog, "manifest_for", lambda *_: build_support_manifest("faulty"))
+    result = api.get(path, headers=AUTH)
+    assert result.status_code == 503
+    assert result.json()["code"] == "storage_unavailable"
+
+
+def test_dashboard_pages_and_fixture_pins_match_stored_runs(api, monkeypatch):
+    from agentproof.persistence import runs
+
+    path = "/v1/dashboard/runs"
+    catalog = _catalog(api)
+    pins = api.get("/v1/dashboard/fixtures", headers=AUTH).json()
+    assert set(pins) == {"reference", "faulty"}
+    records = []
+    for profile, ids in pins.items():
+        request = _request(catalog, profile)
+        assert ids == {key: value for key, value in request.items() if key != "request_key"}
+        record = _finished(api, _start(api, request))
+        result = api.get(f"{path}/{record['id']}", headers=AUTH).json()
+        assert result["id"] == record["id"]
+        assert result["agent"] == {"key": "support", "revision": f"{profile}-2"}
+        assert result["suite"] == {"key": "support-suite", "revision": "2"}
+        assert result["policy"] == {"key": "support-policy", "revision": "2"}
+        assert result["state"] == "finalized" and result["finished_at"]
+        assert result["created_at"] == record["created_at"]
+        assert result["decision_status"] == record["decision"]["status"]
+        assert result["score_bps"] == record["decision"]["score_bps"]
+        records.append(result)
+
+    expected = {"pass": 1, "block": 1, "incomplete": 0, "undecided": 0}
+    first = api.get(path, params={"limit": 1}, headers=AUTH).json()
+    assert first["items"] == [records[-1]]
+    assert first["total"] == 2 and first["verdicts"] == expected
+    params = {"cursor": first["next_cursor"], "limit": 1}
+    following = api.get(path, params=params, headers=AUTH).json()
+    assert following == {
+        "items": [records[0]],
+        "next_cursor": None,
+        "total": 2,
+        "verdicts": expected,
+    }
+    skipped = api.get(path, params={**params, "totals": "false"}, headers=AUTH).json()
+    assert skipped == {**following, "verdicts": None}
+    monkeypatch.setattr(runs, "MAX_VERDICT_RUNS", 1)
+    assert api.get(path, params=params, headers=AUTH).json() == skipped
+
+
+def test_dashboard_corruption_outside_visible_page_cannot_create_a_passing_total(api, database):
+    from sqlalchemy import text
+
+    from agentproof.persistence.database import create_sqlite_engine
+
+    catalog = _catalog(api)
+    faulty = _finished(api, _start(api, _request(catalog, "faulty")))
+    _finished(api, _start(api, _request(catalog, "reference")))
+    engine = create_sqlite_engine(database[1])
+    with engine.begin() as db:
+        db.execute(text("UPDATE run_decision SET status='pass' WHERE status='block'"))
+    engine.dispose()
+    path = "/v1/dashboard/runs"
+    for route in (f"{path}?limit=1", f"{path}/{faulty['id']}", f"{path}?totals=false"):
+        result = api.get(route, headers=AUTH)
+        assert result.status_code == 503
+        assert result.json()["code"] == "storage_unavailable"
+    page = api.get(f"{path}?limit=1&totals=false", headers=AUTH).json()
+    assert page["verdicts"] is None and page["total"] == 2

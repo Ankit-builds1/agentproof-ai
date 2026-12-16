@@ -9,6 +9,9 @@ The [OpenAPI contract](openapi.yaml) defines the v1 release surface. All request
 | `GET /healthz`, `GET /readyz` | Liveness is process health. Readiness verifies database schema and policy/adapter fixture loading. Responses expose no configuration values. |
 | `POST /v1/agents`, `POST /v1/agents/{agent_id}/versions` | Register metadata and an immutable revision. Reject duplicate keys and differing versions with 409. Adapters must already exist in the trusted registry. |
 | `GET /v1/catalog` | List known agent versions, suite revisions and policy revisions. Built-in P0 revisions load from checked-in fixtures or an owner-supplied validated local file at startup. |
+| `GET /v1/dashboard/fixtures` | Return the three immutable revision IDs for each packaged profile after checking the registered manifest against the package. Combine one set with a fresh request key for the existing run submission API. |
+| `GET /v1/dashboard/runs` | Read a compact newest-first page and global execution count in one SQLite snapshot. The opaque cursor uses creation time and ID. The default page size is 5 and the maximum is 25. |
+| `GET /v1/dashboard/runs/{run_id}` | Poll one compact run. Includes creation and finish timestamps, pinned agent, suite and policy labels, state, verified verdict and score in basis points. A missing decision or incomplete result has no score. |
 | `GET /v1/suites/{revision_id}`, `GET /v1/policies/{revision_id}` | Read a pinned suite or policy snapshot by immutable revision UUID. |
 | `POST /v1/runs` | Reserve a bounded local run from immutable revision UUIDs. Return 202 with `Location` for an accepted request or an in-progress duplicate, 200 for a terminal duplicate, 409 for conflicting key reuse, and 503 for runner or storage unavailability. GET the location for the terminal result and decision. |
 | `GET /v1/runs`, `GET /v1/runs/{run_id}` | Cursor-based summaries sorted by creation and ID, plus a detailed run with the decision and evidence references. A run in progress has no decision. |
@@ -19,6 +22,12 @@ The [OpenAPI contract](openapi.yaml) defines the v1 release surface. All request
 | `POST /v1/reports/replay`, `POST /v1/reports/inspect` | Import one portable report for offline validation and recomputation. Replay returns the full decision and comparison digests. Inspect returns verified metadata. The endpoints do not write a run or launch a fixture. |
 
 The error envelope contains `code`, a safe human-readable `message` and a server-generated `request_id`. Stable codes include `invalid_input`, `unauthorized`, `not_found`, `request_conflict`, `runner_busy`, `report_unavailable` and `storage_unavailable`. Do not include raw request bodies or traceback excerpts. A blocked evaluation returns a successful HTTP run resource with a blocking decision. Reserve 4xx and 5xx for transport and service errors.
+
+### Dashboard totals
+
+The dashboard page returns the exact number of executions in `total`, independent of page size and cursor. For up to 200 runs the service verifies stored manifests, traces and decision records before counting all verdicts in the same snapshot. A missing decision counts as `undecided`, including running, abandoned and execution-error records. An explicit incomplete decision counts as `incomplete`. Integrity failures abort the affected read with a service error.
+
+For more than 200 runs, or when the caller requests `totals=false`, the service checks only the displayed records and returns `verdicts: null`. This bounds the cost of evidence verification. Clients must show unavailable verdict totals in that case. Each subsequent page uses a fresh snapshot. The browser receives no configuration, events, request keys or decision payloads from these routes.
 
 ## Python SDK
 

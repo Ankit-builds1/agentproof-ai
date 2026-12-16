@@ -1,5 +1,6 @@
 """Local supervised execution and durable asynchronous admission."""
 
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from threading import Condition, Event
@@ -13,7 +14,7 @@ from agentproof.application.fixture_evaluation import evaluate_execution
 from agentproof.domain.contracts import RunManifest, RunRequest
 from agentproof.domain.errors import StorageUnavailable
 from agentproof.persistence.ownership import VolumeLock
-from agentproof.persistence.runs import RunRecord, RunStore, RunSummary
+from agentproof.persistence.runs import HistoryPage, RunRecord, RunStore, RunSummary
 from agentproof.runner.fixtures import resolve_fixture
 from agentproof.runner.supervisor import WorkerCleanupError, check_timeout, supervise
 
@@ -78,6 +79,15 @@ class LocalRunService:
         self, limit: int, before: tuple[datetime, UUID] | None = None
     ) -> list[RunSummary]:
         return self._store.list_runs(limit, before)
+
+    def history[T](
+        self,
+        limit: int,
+        before: tuple[datetime, UUID] | None,
+        totals: bool,
+        project: Callable[[RunRecord], T],
+    ) -> HistoryPage[T]:
+        return self._store.history(limit, before, totals, project)
 
     def submit(self, request: RunRequest, manifest: RunManifest) -> RunRecord:
         """Reserve before dispatch, keeping retries attached to the original run."""

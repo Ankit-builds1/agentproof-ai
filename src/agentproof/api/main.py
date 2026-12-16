@@ -20,7 +20,15 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
 
-from agentproof.api.catalog import check_version, get_catalog, manifest_for, seed
+from agentproof.api.catalog import (
+    PackagedFixtures,
+    check_version,
+    get_catalog,
+    manifest_for,
+    packaged_fixtures,
+    seed,
+)
+from agentproof.api.dashboard import DashboardPage, DashboardRun, dashboard_run
 from agentproof.application.service import LocalRunService
 from agentproof.domain.bundle import (
     ReplayResult,
@@ -269,6 +277,37 @@ def create_app(database_url: str, token: str) -> FastAPI:
     @api.get("/catalog")
     def catalog() -> Catalog:
         return get_catalog(engine)
+
+    @api.get("/dashboard/fixtures")
+    def dashboard_fixtures() -> PackagedFixtures:
+        return packaged_fixtures(engine, registry)
+
+    @api.get("/dashboard/runs")
+    def dashboard_runs(
+        limit: Annotated[int, Query(ge=1, le=25)] = 5,
+        cursor: Annotated[str | None, Query(max_length=512)] = None,
+        totals: bool = True,
+    ) -> DashboardPage:
+        page = runner.history(limit, _before(cursor), totals, dashboard_run)
+        anchor = page.items[-1] if page.more else None
+        counts = page.verdicts
+        return DashboardPage(
+            items=page.items,
+            next_cursor=f"{anchor.created_at.isoformat()}|{anchor.id}" if anchor else None,
+            total=page.total,
+            verdicts=None
+            if counts is None
+            else {
+                "pass": counts["pass"],
+                "block": counts["block"],
+                "incomplete": counts["incomplete"],
+                "undecided": counts["undecided"],
+            },
+        )
+
+    @api.get("/dashboard/runs/{run_id}")
+    def dashboard_detail(run_id: UUID) -> DashboardRun:
+        return dashboard_run(runner.get(run_id))
 
     @api.get("/suites/{revision_id}")
     def get_suite(revision_id: UUID) -> SuiteRevision:
