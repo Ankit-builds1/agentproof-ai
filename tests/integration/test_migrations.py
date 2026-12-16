@@ -25,6 +25,7 @@ def test_fresh_migration_matches_models_and_repeated_upgrade_keeps_rows(database
         "alembic_version",
         "eval_run",
         "policy_revision",
+        "run_decision",
         "run_slot",
         "scenario",
         "suite_revision",

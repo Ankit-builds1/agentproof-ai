@@ -123,7 +123,9 @@ def test_fixture_without_reliable_evidence_is_an_execution_error(monkeypatch, ca
         pytest.fail("Execution errors must be rejected before evaluation")
 
     monkeypatch.setattr(supervisor, "supervise", lambda _: result)
-    monkeypatch.setattr(run, "evaluate", grading_is_forbidden)
+    from agentproof.application import fixture_evaluation
+
+    monkeypatch.setattr(fixture_evaluation, "evaluate", grading_is_forbidden)
 
     assert run.main(["run", "--fixture", "reference", "--json"]) == 2
     output = capsysbinary.readouterr()

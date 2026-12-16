@@ -15,6 +15,8 @@ uv run --locked agentproof replay failure.agentproof.json --json
 
 The reference fixture exits 0. The faulty fixture exits 1 and returns findings linked to recorded events and reference sources. Replay returns the same blocking verdict and matching decision digests.
 
+The local API provides durable run admission and stores decisions with their traces. Use the Python SDK to register versions, submit runs, page through evidence and download failure reports. [Local API and SDK guide](docs/ap-05-local-api.md)
+
 AgentProof AI's original code and documentation are licensed under [Apache-2.0](LICENSE). See the [licensing review](docs/licensing.md) for third-party components and assets.
 
 - [Stage 1 brief](docs/understand.md)

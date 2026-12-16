@@ -5,12 +5,12 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Literal, NoReturn, cast
+from uuid import UUID
 
 from agentproof.cli.report_files import LocalFileError
 from agentproof.domain.bundle import UnsupportedEvaluatorVersion
 from agentproof.domain.contracts import Decision
 from agentproof.domain.errors import InvalidInput
-from agentproof.domain.evaluation import evaluate
 
 
 class _ArgumentParser(argparse.ArgumentParser):
@@ -39,6 +39,12 @@ def _parser() -> argparse.ArgumentParser:
     )
     regress.add_argument("directory", type=Path)
     regress.add_argument("--json", action="store_true", help="Write canonical JSON")
+    export = commands.add_parser(
+        "export", help="Download a portable report from the local API", allow_abbrev=False
+    )
+    export.add_argument("--run", required=True, type=UUID)
+    export.add_argument("--out", required=True, type=Path)
+    export.add_argument("--base-url", help="Local API origin")
     return parser
 
 
@@ -55,6 +61,7 @@ def _write_decision(decision: Decision, *, as_json: bool) -> None:
 def _run_fixture(
     profile: Literal["reference", "faulty"], *, as_json: bool, report_out: Path | None
 ) -> int:
+    from agentproof.application.fixture_evaluation import evaluate_execution
     from agentproof.runner.fixtures import build_support_manifest
     from agentproof.runner.supervisor import supervise
 
@@ -62,12 +69,10 @@ def _run_fixture(
         manifest = build_support_manifest(profile)
         result = supervise(manifest)
         trace = result.trace
-        if trace is None or result.outcome in {"fixture_error", "invalid_stream"}:
+        decision = evaluate_execution(manifest, result)
+        if trace is None or decision is None:
             print(f"Fixture execution failed ({result.outcome}).", file=sys.stderr)
             return 2
-        if result.outcome != "completed" and trace.seal is not None:
-            raise InvalidInput("Interrupted fixture has a sealed trace")
-        decision = evaluate(manifest, trace)
         if report_out is not None:
             if decision.status == "pass":
                 print("Passing fixture. No failure report was written.", file=sys.stderr)
@@ -126,6 +131,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_fixture(profile, as_json=args.json, report_out=args.report_out)
     if args.command == "regress":
         return _regress(args.directory, as_json=args.json)
+    if args.command == "export":
+        from agentproof.cli.export import export_report
+
+        return export_report(args.run, args.out, args.base_url)
 
     from agentproof.cli.replay import run_report_command
 
