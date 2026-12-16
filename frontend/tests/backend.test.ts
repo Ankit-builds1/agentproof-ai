@@ -130,3 +130,13 @@ test("rejects an impossible calendar date", async () => {
   await backend({items:[{...row, created_at:"2026-02-31T12:00:00Z"}], next_cursor:null});
   expect(await probe()).toMatchObject({code:"invalid_response"});
 });
+
+test("refuses ambiguous JSON even when a duplicate key is escaped", async () => {
+  await serve((req, res) => {
+    res.writeHead(200, {"Content-Type":"application/json"});
+    if (req.url === "/readyz") return void res.end('{"status":"ready"}');
+    if (req.url !== "/healthz") return void res.end('{"items":[],"next_cursor":null}');
+    res.end('{"status":"not_ok","sta\\u0074us":"ok"}');
+  });
+  expect(await probe()).toMatchObject({code:"invalid_response"});
+});

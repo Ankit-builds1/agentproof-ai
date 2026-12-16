@@ -44,6 +44,16 @@ class ReadError extends Error {
   constructor(readonly code: Failure) { super(code); }
 }
 
+// For syntactically valid JSON each colon outside a string denotes a member.
+// If parsing collapsed duplicate names (including escaped ones), fewer survive.
+function parseBody(bytes: Buffer): unknown {
+  const raw = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  const parsed: unknown = JSON.parse(raw);
+  const members = (json: string) => json.replace(/"(?:[^"\\]|\\.)*"/g, "").split(":").length - 1;
+  if (members(raw) !== members(JSON.stringify(parsed))) throw new ReadError("invalid_response");
+  return parsed;
+}
+
 // Direct numeric loopback connection. No environment proxy, DNS, redirects or
 // incoming headers. A single deadline covers headers and streamed bodies.
 function read(port: number, path: ReadPath, token: string, signal: AbortSignal) {
@@ -65,7 +75,7 @@ function read(port: number, path: ReadPath, token: string, signal: AbortSignal) 
           if (size > MAX_BYTES) throw new ReadError("invalid_response");
           chunks.push(chunk);
         }
-        resolve(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks))));
+        resolve(parseBody(Buffer.concat(chunks)));
       } catch (error) {
         reject(error instanceof ReadError ? error : new ReadError("invalid_response"));
       } finally {
