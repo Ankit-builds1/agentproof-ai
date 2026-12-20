@@ -91,6 +91,8 @@ test("checks global totals independently of the visible run count", () => {
   expect(isPage({...page,total:1})).toBe(false);
   expect(isPage({...page,verdicts:{...counts,pass:0,block:6}})).toBe(false);
   expect(isRun({...run,state:"abandoned"})).toBe(false);
+  expect(isRun({...run,finished_at:null})).toBe(false);
+  expect(isRun({...run,agent:{...pin,key:"Bad.Key"}})).toBe(false);
   expect(isRun({...run,score_bps:null})).toBe(false);
   expect(isRun({...run,decision_status:"incomplete",score_bps:null})).toBe(true);
 });

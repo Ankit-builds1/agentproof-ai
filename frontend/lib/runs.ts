@@ -35,7 +35,7 @@ export function validCursor(value: unknown): value is string {
 }
 function pin(value: unknown): value is Pin {
   return object(value) && Object.keys(value).length === 2
-    && typeof value.key === "string" && identifier.test(value.key)
+    && typeof value.key === "string" && /^[a-z][a-z0-9-]{0,63}$/.test(value.key)
     && typeof value.revision === "string" && identifier.test(value.revision);
 }
 function count(value: unknown): value is number {
@@ -46,6 +46,7 @@ export function isRun(value: unknown): value is Run {
     || !timestamp(value.created_at) || !(value.finished_at === null || timestamp(value.finished_at))
     || !pin(value.agent) || !pin(value.suite) || !pin(value.policy)
     || typeof value.state !== "string" || !["running","finalized","execution_error","abandoned"].includes(value.state)) return false;
+  if ((value.state === "running") !== (value.finished_at === null)) return false;
   if (value.decision_status === null) return value.score_bps === null;
   if (value.state !== "finalized") return false;
   if (value.decision_status === "incomplete") return value.score_bps === null;
