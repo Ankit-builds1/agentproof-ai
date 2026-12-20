@@ -1,4 +1,9 @@
-import { expect, test } from "@playwright/test";
+import { randomUUID } from "node:crypto";
+import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+
+// One temporary SQLite database per invocation. Keep the empty-workspace
+// checks ahead of the real fixture submissions, even under --fully-parallel.
+test.describe.configure({ mode: "default" });
 
 test("shows an authenticated empty workspace without browser credentials", async ({
   page,
@@ -58,4 +63,166 @@ test("navigates the compact shell by keyboard", async ({ page }) => {
   await expect(page).toHaveURL("/connection");
   await expect(page.getByRole("heading", { name: "Connection", exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+const submissionHeaders = {
+  Origin: "http://127.0.0.1:3210",
+  "Sec-Fetch-Site": "same-origin",
+  "X-AgentProof-Action": "submit",
+};
+
+async function history(request: APIRequestContext) {
+  const result = await request.get("/api/runs");
+  expect(result.status()).toBe(200);
+  expect(result.headers()["cache-control"]).toContain("no-store");
+  return result.json();
+}
+
+test("rejects cross-origin, unconfirmed and non-packaged requests without recording a run", async ({ request }) => {
+  const { total } = await history(request);
+  const data = { fixture: "reference", request_key: randomUUID() };
+  for (const headers of [
+    { ...submissionHeaders, Origin: "http://127.0.0.1:4444" },
+    { ...submissionHeaders, "Sec-Fetch-Site": "cross-site" },
+    { ...submissionHeaders, "Sec-Fetch-Site": "same-site" },
+    { ...submissionHeaders, "X-AgentProof-Action": "" },
+    {},
+  ]) {
+    const response = await request.post("/api/runs", { headers, data });
+    expect(response.status()).toBe(403);
+    expect(response.headers()["access-control-allow-origin"]).toBeUndefined();
+  }
+  for (const invalid of [
+    { ...data, fixture: "custom" },
+    { ...data, agent_version_id: randomUUID() },
+    { ...data, request_key: "invalid" },
+  ]) {
+    const response = await request.post("/api/runs", { headers: submissionHeaders, data: invalid });
+    expect([400, 422]).toContain(response.status());
+  }
+  const direct = await request.post("http://127.0.0.1:8210/v1/runs", { data });
+  expect(direct.status()).toBe(401);
+  expect((await history(request)).total).toBe(total);
+});
+
+for (const [fixture, verdict, score] of [
+  ["Reference", "Passed", "100%"],
+  ["Faulty", "Blocked", "79.41%"],
+] as const) {
+  test(`confirms the ${fixture} fixture and follows the persisted decision`, async ({ page, request }) => {
+    const { total } = await history(request);
+    await page.goto("/");
+    await page.getByRole("button", { name: "New run" }).click();
+    await page.getByRole("radio", { name: new RegExp(fixture) }).check();
+    expect((await history(request)).total).toBe(total);
+    const submitted = page.waitForResponse(response =>
+      response.url().endsWith("/api/runs") && response.request().method() === "POST",
+    );
+    await page.getByRole("button", { name: "Confirm run" }).click();
+    const response = await submitted;
+    expect(response.status()).toBe(202);
+    const sent = response.request();
+    expect("authorization" in await sent.allHeaders()).toBe(false);
+    expect(sent.postDataJSON()).toEqual({ fixture: fixture.toLowerCase(), request_key: expect.any(String) });
+    const { id } = await response.json();
+    await expect(page).toHaveURL("/runs/" + id);
+    await expect(page.getByRole("heading", { name: "Run details" })).toBeVisible();
+    await expect(page.getByText("Completed", { exact: true })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(verdict, { exact: true })).toBeVisible();
+    await expect(page.getByText(score, { exact: true })).toBeVisible();
+    expect((await history(request)).total).toBe(total + 1);
+    expect((await page.content()).includes("dashboard-e2e-")).toBe(false);
+  });
+}
+
+async function submitFixture(request: APIRequestContext, fixture: "reference" | "faulty") {
+  const data = { fixture, request_key: randomUUID() };
+  const response = await request.post("/api/runs", { headers: submissionHeaders, data });
+  expect(response.status()).toBe(202);
+  const { id } = await response.json();
+  await expect.poll(async () => {
+    const run = await request.get("/api/runs/" + id);
+    expect(run.status()).toBe(200);
+    return (await run.json()).state;
+  }, { timeout: 20_000 }).toBe("finalized");
+  return { id, data };
+}
+
+test("reuses an admitted request and rejects a conflicting profile", async ({ request }) => {
+  const { total } = await history(request);
+  const { id, data } = await submitFixture(request, "reference");
+  const retry = await request.post("/api/runs", { headers: submissionHeaders, data });
+  expect(retry.status()).toBe(200);
+  expect((await retry.json()).id).toBe(id);
+  const conflict = await request.post("/api/runs", {
+    headers: submissionHeaders, data: { ...data, fixture: "faulty" },
+  });
+  expect(conflict.status()).toBe(409);
+  expect((await history(request)).total).toBe(total + 1);
+});
+
+async function capture(page: Page, name: string) {
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "test-results/runs-" + name + ".png", fullPage: true });
+}
+
+test("shows global counts across pages and filters only the current page", async ({ page, request }) => {
+  test.setTimeout(90_000);
+  const before = await history(request);
+  const ids: string[] = [];
+  // Six fresh runs span the page boundary even when running this test alone.
+  for (let i = 0; i < 6; i++) {
+    const { id } = await submitFixture(request, i % 2 ? "faulty" : "reference");
+    ids.unshift(id);
+  }
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto("/");
+  const counts = {
+    total: before.total + 6,
+    pass: before.verdicts.pass + 3,
+    block: before.verdicts.block + 3,
+    incomplete: before.verdicts.incomplete,
+  };
+  for (const [metric, expected] of Object.entries(counts)) {
+    await expect(page.getByTestId(metric)).toHaveText(String(expected));
+  }
+  await expect(page.locator('a[href="/runs/' + ids[0] + '"]:visible').first()).toBeVisible();
+  await capture(page, "overview");
+  await page.goto("/runs");
+  await expect(page.getByRole("heading", { name: "Runs explorer" })).toBeVisible();
+  const rows = page.locator('main a[href^="/runs/"]:visible');
+  const expectOrder = async (expected: string[]) => {
+    await expect.poll(() => rows.evaluateAll(links =>
+      [...new Set(links.map(link => link.getAttribute("href")?.split("/").pop()))],
+    )).toEqual(expected);
+  };
+  const firstPage = ids.slice(0, 5);
+  await expectOrder(firstPage);
+  await capture(page, "explorer");
+  const sort = page.getByRole("combobox", { name: "Sort this page" });
+  await sort.selectOption("oldest");
+  await expectOrder([...firstPage].reverse());
+  await sort.selectOption("newest");
+  const search = page.getByRole("searchbox", { name: "Search this page" });
+  await search.fill(ids[1]!);
+  await expectOrder([ids[1]!]);
+  await search.clear();
+  await expectOrder(firstPage);
+  const verdict = page.getByRole("combobox", { name: "Verdict" });
+  const initial = await verdict.inputValue();
+  await verdict.selectOption("block");
+  await expectOrder([ids[0]!, ids[2]!, ids[4]!]);
+  await verdict.selectOption(initial);
+  await expectOrder(firstPage);
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(rows.first()).toHaveAttribute("href", "/runs/" + ids[5]);
+  await page.getByRole("button", { name: "Previous" }).click();
+  await expectOrder(firstPage);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expectOrder(firstPage);
+  await capture(page, "mobile");
+  await rows.first().click();
+  await expect(page).toHaveURL("/runs/" + ids[0]);
+  await expect(page.getByText("Blocked", { exact: true })).toBeVisible();
 });
