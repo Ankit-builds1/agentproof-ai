@@ -2,7 +2,7 @@
 
 ## HTTP API
 
-The [OpenAPI contract](openapi.yaml) defines the v1 release surface. All request and response bodies use JSON. Use the configured owner bearer on every `/v1` route. Next.js proxies protected reads with a server-side credential. A summary's `decision_status` mirrors the stored decision status or is null if no decision exists.
+The [OpenAPI contract](openapi.yaml) defines the v1 release surface. All request and response bodies use JSON. Use the configured owner bearer on every `/v1` route. Next.js proxies protected reads and confirmed packaged fixture submissions with a server-side credential. A summary's `decision_status` mirrors the stored decision status or is null if no decision exists.
 
 | Route | Contract |
 | --- | --- |

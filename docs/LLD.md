@@ -13,7 +13,7 @@
 | `application/service.py` | Registration, run lifecycle, persistence transaction and read/export orchestration. |
 | `persistence/` | SQLAlchemy models, repository implementations, migrations and session management. |
 | `api/`, `sdk/`, `cli/` | HTTP transport, local Python adapter surface and command entry points. |
-| `frontend/` | Typed API consumption, summaries, trace navigation and recorded-run comparison. |
+| `frontend/` | A typed server proxy handles compact run summaries and same-origin packaged fixture submission. The browser uses cursor pages and polls active runs. Trace navigation and recorded-run comparison are planned. |
 
 Python packages live under `src/agentproof/`. Imports point inward from runtime and transport to application or domain. The domain has no SQL, HTTP, network, environment-secret or provider dependency. Shared interfaces are specified in the [SDK design](interfaces.md).
 
