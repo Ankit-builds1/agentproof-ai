@@ -77,7 +77,8 @@ export async function POST(request: Request) {
     const {status,data} = await call({path:"/v1/runs", body});
     if (!object(data) || !validId(data.id) || data.agent_version_id !== pins.agent_version_id
       || data.suite_revision_id !== pins.suite_revision_id || data.policy_revision_id !== pins.policy_revision_id
-      || (status === 202 ? data.state !== "running" : !["finalized","execution_error","abandoned"].includes(String(data.state))))
+      || typeof data.state !== "string"
+      || (status === 202 ? data.state !== "running" : !["finalized","execution_error","abandoned"].includes(data.state)))
       return failure("invalid_response");
     return reply({id:data.id},status);
   } catch (error) {

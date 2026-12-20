@@ -42,7 +42,7 @@ test("refuses caller-provided paths, invalid IDs and ambiguous query parameters"
 
 const pins = {agent_version_id:randomUUID(),suite_revision_id:randomUUID(),policy_revision_id:randomUUID()};
 const id = randomUUID();
-async function api(responseCode: number) {
+async function api(responseCode: number, state: unknown = "running") {
   const calls: unknown[] = [];
   const server = createServer(async (req,res) => {
     let body = "";
@@ -51,7 +51,7 @@ async function api(responseCode: number) {
     res.setHeader("content-type","application/json");
     if (req.url === "/v1/dashboard/fixtures") return void res.end(JSON.stringify({reference:pins}));
     res.statusCode = responseCode;
-    res.end(JSON.stringify({...pins,id,state:"running", private:token,code:"runner_busy"}));
+    res.end(JSON.stringify({...pins,id,state,private:token,code:"runner_busy"}));
   });
   servers.push(server);
   await new Promise<void>(resolve => server.listen(0,"127.0.0.1",resolve));
@@ -71,6 +71,20 @@ test("forwards only verified pins and the stable key to the owner API", async ()
     ["GET","/v1/dashboard/fixtures",true,undefined,""],
     ["POST","/v1/runs",true,undefined,{...pins,request_key:intent.request_key}],
   ]);
+});
+
+test("rejects a retry response whose state only coerces to a terminal string", async () => {
+  await api(200, ["finalized"]);
+  const result = await post();
+  expect(result.status).toBe(502);
+  expect(await result.json()).toEqual({status:"error", code:"invalid_response"});
+});
+
+test("returns only the run ID for a valid terminal retry", async () => {
+  await api(200, "finalized");
+  const result = await post();
+  expect(result.status).toBe(200);
+  expect(await result.json()).toEqual({id});
 });
 
 test.each([[401,"unauthorized"],[409,"conflict"],[503,"busy"]] as const)("sanitizes submission failure %i", async (status, code) => {
