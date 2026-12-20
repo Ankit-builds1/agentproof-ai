@@ -1,6 +1,7 @@
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import "./runs.css";
 import { Shell } from "../components/shell";
 
 export const metadata = { title: "AgentProof AI · Local workspace" };

@@ -17,7 +17,7 @@ export function Guide({ children, className }: { children: React.ReactNode; clas
         <h3>2. Start the dashboard in a second terminal</h3>
         <pre>{["cd frontend","npm ci","npm run dev"].join("\n")}</pre>
         <h3>3. Record a fixture run</h3>
-        <p>Use the <a href="https://github.com/Ankit-builds1/agentproof-ai/blob/main/docs/ap-05-local-api.md" target="_blank" rel="noopener noreferrer">Python SDK example</a> to submit a trusted fixture to the API. Then refresh the overview. Standalone CLI evaluations do not create database runs.</p>
+        <p>Select New run, choose Reference or Faulty, then confirm. You can also use the <a href="https://github.com/Ankit-builds1/agentproof-ai/blob/main/docs/ap-05-local-api.md" target="_blank" rel="noopener noreferrer">Python SDK example</a>. Standalone CLI evaluations do not create database runs.</p>
       </Dialog.Content>
     </Dialog.Portal>
   </Dialog.Root>;

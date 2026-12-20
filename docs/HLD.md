@@ -46,7 +46,7 @@ flowchart LR
 flowchart TB
     subgraph Host[Local Docker Compose host]
       Browser[Browser on loopback] --> Web[Next.js on loopback]
-      Web -->|Private network and read routes| API[FastAPI single worker]
+      Web -->|Allowlisted reads and packaged fixture submission| API[FastAPI single worker]
       API -->|One writer| Volume[(SQLite persistent volume)]
       API --> Demo[Supervised trusted fixture process]
       CLI[Host or Compose CLI] -->|Run or read through API| API

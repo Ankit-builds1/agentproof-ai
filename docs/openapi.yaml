@@ -31,6 +31,48 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Catalog' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/dashboard/fixtures:
+    get:
+      operationId: getPackagedFixtures
+      responses:
+        '200':
+          description: Verified packaged revision IDs for POST /v1/runs
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [reference, faulty]
+                properties:
+                  reference: { $ref: '#/components/schemas/FixturePins' }
+                  faulty: { $ref: '#/components/schemas/FixturePins' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/dashboard/runs:
+    get:
+      operationId: listDashboardRuns
+      parameters:
+        - { $ref: '#/components/parameters/Cursor' }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 25, default: 5 } }
+        - { name: totals, in: query, schema: { type: boolean, default: true } }
+      responses:
+        '200':
+          description: Verified newest-first page with global execution count in one snapshot
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DashboardPage' }
+        default: { $ref: '#/components/responses/Error' }
+  /v1/dashboard/runs/{run_id}:
+    parameters:
+      - { $ref: '#/components/parameters/RunId' }
+    get:
+      operationId: getDashboardRun
+      responses:
+        '200':
+          description: Verified run and pinned revisions without trace or configuration
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DashboardRun' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/agents:
     post:
       operationId: registerAgent
@@ -241,6 +283,53 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
   schemas:
+    FixturePins:
+      type: object
+      additionalProperties: false
+      required: [agent_version_id, suite_revision_id, policy_revision_id]
+      properties:
+        agent_version_id: { type: string, format: uuid }
+        suite_revision_id: { type: string, format: uuid }
+        policy_revision_id: { type: string, format: uuid }
+    Pin:
+      type: object
+      additionalProperties: false
+      required: [key, revision]
+      properties:
+        key: { type: string, pattern: '^[a-z][a-z0-9-]{0,63}$' }
+        revision: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$' }
+    DashboardRun:
+      type: object
+      additionalProperties: false
+      required: [id, state, created_at, finished_at, decision_status, score_bps, agent, suite, policy]
+      properties:
+        id: { type: string, format: uuid }
+        state: { type: string, enum: [running, finalized, execution_error, abandoned] }
+        created_at: { type: string, format: date-time }
+        finished_at: { type: [string, 'null'], format: date-time }
+        decision_status: { type: [string, 'null'], enum: [pass, block, incomplete, null] }
+        score_bps: { type: [integer, 'null'], minimum: 0, maximum: 10000 }
+        agent: { $ref: '#/components/schemas/Pin' }
+        suite: { $ref: '#/components/schemas/Pin' }
+        policy: { $ref: '#/components/schemas/Pin' }
+    DashboardPage:
+      type: object
+      additionalProperties: false
+      required: [items, next_cursor, total, verdicts]
+      properties:
+        items: { type: array, maxItems: 25, items: { $ref: '#/components/schemas/DashboardRun' } }
+        next_cursor: { type: [string, 'null'], maxLength: 512 }
+        total: { type: integer, minimum: 0 }
+        verdicts:
+          description: Global counts or null when totals=false or total exceeds 200
+          type: [object, 'null']
+          additionalProperties: false
+          required: [pass, block, incomplete, undecided]
+          properties:
+            pass: { type: integer, minimum: 0 }
+            block: { type: integer, minimum: 0 }
+            incomplete: { type: integer, minimum: 0 }
+            undecided: { type: integer, minimum: 0 }
     SuiteSnapshot:
       type: object
       required: [schema_version, key, revision, cases, reference_facts]

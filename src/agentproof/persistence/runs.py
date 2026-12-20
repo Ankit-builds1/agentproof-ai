@@ -1,6 +1,7 @@
 """Atomically reserve runs, publish verified trace snapshots and recover orphans."""
 
-from collections.abc import Iterator
+from collections import Counter
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -8,7 +9,7 @@ from typing import Literal, cast
 from uuid import UUID, uuid4
 
 from pydantic import ValidationError
-from sqlalchemy import Engine, and_, or_, select, update
+from sqlalchemy import ColumnElement, Engine, and_, func, or_, select, update
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -39,6 +40,22 @@ from agentproof.persistence.repositories import RegistryRepository
 from agentproof.persistence.run_models import RunDecisionRow, RunRow, RunSlotRow, TraceEventRow
 
 type RunState = Literal["running", "finalized", "execution_error", "abandoned"]
+MAX_VERDICT_RUNS = 200
+
+
+@dataclass(frozen=True, slots=True)
+class HistoryPage[T]:
+    items: list[T]
+    more: bool
+    total: int
+    verdicts: Counter[str] | None
+
+
+def _older_than(stamp: datetime, run_id: UUID) -> ColumnElement[bool]:
+    return or_(
+        RunRow.created_at < stamp,
+        and_(RunRow.created_at == stamp, RunRow.id < run_id),
+    )
 
 
 class RunnerBusy(AgentProofError):
@@ -309,13 +326,7 @@ class RunStore:
             .limit(limit)
         )
         if before is not None:
-            stamp, run_id = before
-            query = query.where(
-                or_(
-                    RunRow.created_at < stamp,
-                    and_(RunRow.created_at == stamp, RunRow.id < run_id),
-                )
-            )
+            query = query.where(_older_than(*before))
         with self._storage(), self._sessions() as session:
             summaries: list[RunSummary] = []
             for (
@@ -348,6 +359,42 @@ class RunStore:
                     )
                 )
             return summaries
+
+    def history[T](
+        self,
+        limit: int,
+        before: tuple[datetime, UUID] | None,
+        totals: bool,
+        project: Callable[[RunRecord], T],
+    ) -> HistoryPage[T]:
+        """Page and count within one snapshot without retaining historical traces."""
+        if not 1 <= limit <= 25:
+            raise InvalidInput("Invalid history page size")
+        query = select(RunRow.id).order_by(RunRow.created_at.desc(), RunRow.id.desc())
+        if before is not None:
+            query = query.where(_older_than(*before))
+        with self._storage(), self._sessions() as session:
+            total = session.scalar(select(func.count()).select_from(RunRow))
+            if total is None:
+                raise StorageUnavailable("Run count unavailable")
+            ids = session.scalars(query.limit(limit + 1)).all()
+            visible = ids[:limit]
+            verdicts: Counter[str] | None = None
+            if totals and total <= MAX_VERDICT_RUNS:
+                verdicts = Counter()
+                rows = select(RunRow).limit(MAX_VERDICT_RUNS)
+            else:
+                rows = select(RunRow).where(RunRow.id.in_(visible))
+            items: dict[UUID, T] = {}
+            for row in session.scalars(rows.execution_options(yield_per=1)):
+                record = _record(session, row)
+                if verdicts is not None:
+                    verdicts[record.decision.status if record.decision else "undecided"] += 1
+                if row.id in visible:
+                    items[row.id] = project(record)
+            if len(items) != len(visible) or (verdicts is not None and verdicts.total() != total):
+                raise StorageUnavailable("Inconsistent run history snapshot")
+            return HistoryPage([items[key] for key in visible], len(ids) > limit, total, verdicts)
 
     def finish(
         self,

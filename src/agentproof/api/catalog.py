@@ -22,8 +22,19 @@ from agentproof.persistence.models import (
     SuiteRevisionRow,
 )
 from agentproof.persistence.repositories import RegistryRepository, _record_id
-from agentproof.runner.fixtures import build_support_manifest, resolve_fixture
-from agentproof.sdk.models import Catalog, RevisionRef
+from agentproof.runner.fixtures import SupportProfile, build_support_manifest, resolve_fixture
+from agentproof.sdk.models import Catalog, RevisionRef, WireModel
+
+
+class FixturePins(WireModel):
+    agent_version_id: UUID
+    suite_revision_id: UUID
+    policy_revision_id: UUID
+
+
+class PackagedFixtures(WireModel):
+    reference: FixturePins
+    faulty: FixturePins
 
 
 def check_version(spec: AgentVersionSpec) -> None:
@@ -72,7 +83,9 @@ def agent_key(engine: Engine, version_id: UUID) -> str:
     return key
 
 
-def manifest_for(engine: Engine, registry: RegistryRepository, request: RunRequest) -> RunManifest:
+def manifest_for(
+    engine: Engine, registry: RegistryRepository, request: RunRequest | FixturePins
+) -> RunManifest:
     version = registry.get_version(request.agent_version_id).spec
     check_version(version)
     base = build_support_manifest("reference")
@@ -92,6 +105,24 @@ def manifest_for(engine: Engine, registry: RegistryRepository, request: RunReque
         raise InvalidInput("Registered revisions are incompatible") from None
     resolve_fixture(manifest)
     return manifest
+
+
+def packaged_fixtures(engine: Engine, registry: RegistryRepository) -> PackagedFixtures:
+    """Resolve only the packaged revisions, independent of any additional user registrations."""
+
+    def pins(profile: SupportProfile) -> FixturePins:
+        expected = build_support_manifest(profile)
+        agent_id = _record_id("agent", expected.agent.key)
+        ids = FixturePins(
+            agent_version_id=_record_id("agent-version", str(agent_id), expected.agent.version),
+            suite_revision_id=_record_id("suite", expected.suite.key, expected.suite.revision),
+            policy_revision_id=_record_id("policy", expected.policy.key, expected.policy.revision),
+        )
+        if manifest_for(engine, registry, ids).canonical_bytes() != expected.canonical_bytes():
+            raise StorageUnavailable("Packaged fixture registry mismatch")
+        return ids
+
+    return PackagedFixtures(reference=pins("reference"), faulty=pins("faulty"))
 
 
 def get_catalog(engine: Engine) -> Catalog:

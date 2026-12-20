@@ -2,7 +2,7 @@
 
 ## Deployment
 
-Ship a Docker Compose runnable release with a Next.js service and single FastAPI worker. Run Alembic before readiness, bind published ports to loopback and mount the local data directory. The API consumes a locally supplied bearer token and validates built-in adapters and revisions at startup. The worker runs as a non-root user. The web service uses an internal network route to fetch read-only results. Public hosting is optional and requires a separate design and approval for any write surface.
+Ship a Docker Compose runnable release with a Next.js service and single FastAPI worker. Run Alembic before readiness, bind published ports to loopback and mount the local data directory. The API consumes a locally supplied bearer token and validates built-in adapters and revisions at startup. The worker runs as a non-root user. AP-06.2 uses a numeric loopback origin for reads and confirmed packaged fixture submission. The Compose network design must preserve that boundary before release. Public hosting is optional and requires a separate design and approval for any write surface.
 
 Build pinned application images using lockfiles on a standard Linux GitHub-hosted runner. Tag with the exact commit and release version. Verify the release candidate using an empty database and clean process, then archive sanitized reports and release notes. Before upgrades snapshot SQLite while the app is stopped or through a database-safe backup. Roll back using a compatible prior image and its matching snapshot. Avoid automatic downgrade of a changed schema.
 

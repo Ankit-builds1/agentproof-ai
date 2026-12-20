@@ -8,6 +8,7 @@ import { useState } from "react";
 import { StatusProvider, useStatus } from "./status";
 import { Guide } from "./guide";
 import metadata from "../package.json";
+import { ListChecks } from "lucide-react";
 
 function Brand() {
   return <div className="brand flex items-center gap-2.5">
@@ -23,6 +24,7 @@ function Brand() {
 
 const pages = [
   { href: "/", title: "Overview", Icon: LayoutGrid },
+  { href: "/runs", title: "Runs", Icon: ListChecks },
   { href: "/connection", title: "Connection", Icon: Cable },
 ];
 
@@ -34,7 +36,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
       <div className="caption">Workspace</div>
       {pages.map(({ href, title, Icon }) => (
         <Link key={href} href={href} onClick={onNavigate} className="nav-item"
-          aria-current={path === href ? "page" : undefined}>
+          aria-current={path === href || path.startsWith(href+"/") ? "page" : undefined}>
           <Icon size={18} />{title}
         </Link>
       ))}
@@ -73,10 +75,10 @@ function TopBar({ toggle, expanded }: { toggle: () => void; expanded: boolean })
     <div className="desktop items-center gap-3 text-muted">
       <span className="divider"/>Workspace<ChevronRight size={14}/>
     </div>
-    <span className="desktop">{pages.find(page => page.href === path)?.title}</span>
+    <span className="desktop">{pages.find(page => page.href === path)?.title ?? "Run details"}</span>
     <span className="mobile font-bold">AgentProof AI</span>
     <div className="ml-auto flex items-center gap-4">
-      <span className="desktop items-center gap-2 text-muted"><LockKeyhole size={14}/>Read-only</span>
+      <span className="desktop items-center gap-2 text-muted"><LockKeyhole size={14}/>Local only</span>
       <span className="desktop divider"/>
       <span role="status">
         <Link href="/connection" className={"indicator " + state.status}>

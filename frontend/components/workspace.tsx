@@ -1,9 +1,10 @@
 "use client";
 
-import { Activity, ArrowRight, Check, CircleAlert, Database, KeyRound, LoaderCircle, RefreshCw, Server, SquareTerminal } from "lucide-react";
+import { Activity, ArrowRight, Check, CircleAlert, KeyRound, LoaderCircle, RefreshCw, Server } from "lucide-react";
 import Link from "next/link";
 import { messages } from "../lib/connection";
 import { useStatus } from "./status";
+import { RunOverview } from "./run-overview";
 import { Guide } from "./guide";
 
 function Title({ title, subtitle }: { title: string; subtitle: string }) {
@@ -54,28 +55,13 @@ export function Notice() {
 }
 
 export function Overview() {
-  const { state } = useStatus();
-  return <>
-    <Title title="Overview" subtitle="Check your local services and run activity."/>
-    <Checks/>
-    <section className="panel activity">
-      <div className="panel-title"><Database size={17}/>Run activity</div>
-      {state.status !== "connected" ? <Notice/> :
-        <div className="empty">
-          <div className="art" aria-hidden="true"/>
-          <h2>{state.hasRuns ? "Recorded runs available" : "No runs yet"}</h2>
-          <p>{state.hasRuns ? "Use the Python SDK to inspect your saved runs and their decisions." :
-            "Submit your first fixture with the Python SDK to record a run in this workspace."}</p>
-          <Guide className="btn primary"><SquareTerminal size={17}/>View quickstart</Guide>
-        </div>}
-    </section>
-  </>;
+  return <RunOverview/>;
 }
 
 export function ConnectionPanel() {
   const { state } = useStatus();
   return <>
-    <Title title="Connection" subtitle="Check the dashboard’s read-only access to the local API."/>
+    <Title title="Connection" subtitle="Check the dashboard’s access to the local API."/>
     <Checks detailed/>
     <section className="panel activity">
       <div className="panel-title"><Server size={18}/>Local API</div>
@@ -83,7 +69,7 @@ export function ConnectionPanel() {
         <div className="details">
           <h2>All checks passed</h2>
           <p>The local API responded, the runner is ready and the API accepted the server’s owner token. Refresh to check again.</p>
-          <p>This dashboard can check for existing runs. Only the server communicates with the authenticated API.</p>
+          <p>You can inspect runs and submit packaged fixtures. Only the server communicates with the authenticated API.</p>
           <Link className="btn" href="/">Back to overview<ArrowRight size={16}/></Link>
         </div>}
     </section>
