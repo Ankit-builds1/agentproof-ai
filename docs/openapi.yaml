@@ -73,6 +73,23 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/DashboardRun' }
         default: { $ref: '#/components/responses/Error' }
+  /v1/dashboard/runs/{run_id}/evidence:
+    parameters:
+      - { $ref: '#/components/parameters/RunId' }
+    get:
+      operationId: getDashboardEvidence
+      responses:
+        '200':
+          description: Verified run, projected events, pinned sources and stored decision in one snapshot
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DashboardEvidence' }
+        '503':
+          description: Storage or integrity failure. A dangling finding reference returns missing_evidence_reference.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        default: { $ref: '#/components/responses/Error' }
   /v1/agents:
     post:
       operationId: registerAgent
@@ -312,6 +329,37 @@ components:
         agent: { $ref: '#/components/schemas/Pin' }
         suite: { $ref: '#/components/schemas/Pin' }
         policy: { $ref: '#/components/schemas/Pin' }
+    DashboardEvidence:
+      type: object
+      additionalProperties: false
+      required: [run, events, sealed, trace_digest, decision, decision_digest, sources, exportable]
+      properties:
+        run: { $ref: '#/components/schemas/DashboardRun' }
+        events:
+          description: Recorded order within the run. Each case starts at sequence zero. answer_checked exposes only schema_valid. No raw arguments, answer claims or configuration are included.
+          type: array
+          maxItems: 20000
+          items: { $ref: '#/components/schemas/TraceEvent' }
+        sealed:
+          type: [boolean, 'null']
+          description: True for a verified seal, false for an unsealed prefix and null when no trace exists.
+        trace_digest:
+          description: Digest of the original recorded trace before browser projection.
+          oneOf:
+            - { $ref: '#/components/schemas/Digest' }
+            - { type: 'null' }
+        decision:
+          oneOf:
+            - { $ref: '#/components/schemas/Decision' }
+            - { type: 'null' }
+        decision_digest:
+          oneOf:
+            - { $ref: '#/components/schemas/Digest' }
+            - { type: 'null' }
+        sources: { $ref: '#/components/schemas/PinnedSources' }
+        exportable:
+          type: boolean
+          description: Eligible for packaged failure export. The download still verifies replay before returning bytes.
     DashboardPage:
       type: object
       additionalProperties: false
@@ -496,15 +544,16 @@ components:
           additionalProperties: { $ref: '#/components/schemas/ReplaySafeValue' }
         engine_version: { type: string }
         trace_schema_version: { type: integer }
-        sources:
-          type: array
-          maxItems: 100
-          items:
-            type: object
-            required: [id, excerpt]
-            properties:
-              id: { type: string, maxLength: 64 }
-              excerpt: { type: string, maxLength: 1024 }
+        sources: { $ref: '#/components/schemas/PinnedSources' }
+    PinnedSources:
+      type: array
+      maxItems: 100
+      items:
+        type: object
+        required: [id, excerpt]
+        properties:
+          id: { type: string, maxLength: 64 }
+          excerpt: { type: string, maxLength: 1024 }
     TraceEvent:
       allOf:
         - { $ref: '#/components/schemas/EventRefFields' }

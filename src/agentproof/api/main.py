@@ -28,7 +28,15 @@ from agentproof.api.catalog import (
     packaged_fixtures,
     seed,
 )
-from agentproof.api.dashboard import DashboardPage, DashboardRun, dashboard_run
+from agentproof.api.dashboard import (
+    DashboardEvidence,
+    DashboardPage,
+    DashboardRun,
+    dashboard_evidence,
+    dashboard_run,
+    pinned_sources,
+    report_inputs,
+)
 from agentproof.application.service import LocalRunService
 from agentproof.domain.bundle import (
     ReplayResult,
@@ -57,7 +65,7 @@ from agentproof.domain.errors import (
 from agentproof.persistence.database import create_sqlite_engine
 from agentproof.persistence.repositories import RegistryRepository
 from agentproof.persistence.runs import RunnerBusy, RunRecord
-from agentproof.runner.fixtures import build_support_manifest, resolve_fixture
+from agentproof.runner.fixtures import resolve_fixture
 from agentproof.sdk.models import (
     Catalog,
     EventPage,
@@ -65,7 +73,6 @@ from agentproof.sdk.models import (
     RunContextView,
     RunPage,
     RunSummary,
-    SourceRef,
 )
 from agentproof.sdk.models import RunRecord as WireRun
 
@@ -309,6 +316,10 @@ def create_app(database_url: str, token: str) -> FastAPI:
     def dashboard_detail(run_id: UUID) -> DashboardRun:
         return dashboard_run(runner.get(run_id))
 
+    @api.get("/dashboard/runs/{run_id}/evidence")
+    def get_dashboard_evidence(run_id: UUID) -> DashboardEvidence:
+        return dashboard_evidence(runner.get(run_id))
+
     @api.get("/suites/{revision_id}")
     def get_suite(revision_id: UUID) -> SuiteRevision:
         return registry.get_suite(revision_id).spec
@@ -400,8 +411,7 @@ def create_app(database_url: str, token: str) -> FastAPI:
     def get_context(run_id: UUID) -> RunContextView:
         row = runner.get(run_id)
         manifest = row.manifest
-        resolve_fixture(manifest)
-        sources = {fact.source_id: fact.excerpt for fact in manifest.suite.reference_facts}
+        sources = pinned_sources(manifest)
         return RunContextView(
             agent=RevisionRef(
                 id=row.agent_version_id,
@@ -424,29 +434,16 @@ def create_app(database_url: str, token: str) -> FastAPI:
             config=manifest.agent.config,
             engine_version=manifest.engine_version,
             trace_schema_version=manifest.trace_schema_version,
-            sources=[
-                SourceRef(id=key, excerpt=excerpt) for key, excerpt in sorted(sources.items())
-            ],
+            sources=sources,
         )
 
     @api.get("/runs/{run_id}/report")
     def download_report(run_id: UUID) -> Response:
-        row = runner.get(run_id)
-        if (
-            row.state != "finalized"
-            or row.trace is None
-            or row.decision is None
-            or row.decision.status == "pass"
-        ):
-            raise ReportUnavailable
-        raw_manifest = row.manifest.canonical_bytes()
-        if raw_manifest not in (
-            build_support_manifest("reference").canonical_bytes(),
-            build_support_manifest("faulty").canonical_bytes(),
-        ):
+        inputs = report_inputs(runner.get(run_id))
+        if inputs is None:
             raise ReportUnavailable
         return Response(
-            build_report(row.manifest, row.trace, row.decision),
+            build_report(*inputs),
             media_type="application/json",
             headers={"Content-Disposition": f'attachment; filename="{run_id}.agentproof.json"'},
         )
