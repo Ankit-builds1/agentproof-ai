@@ -1,0 +1,30 @@
+.cmp { overflow-wrap: anywhere; }
+.cmp-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.cmp-columns > * { min-width: 0; --pair: #8fbaff; }
+.cmp-columns > *:nth-child(2) { --pair: #bfa9ff; }
+.cmp-side { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; font: 650 13px var(--font-mono); color: var(--pair); background: color-mix(in srgb, var(--pair) 12%,transparent); }
+.cmp-summary { padding: 20px; background: linear-gradient(145deg,color-mix(in srgb,var(--pair) 7%,var(--color-panel)),var(--color-panel) 52%); }
+.cmp-summary h2 { font-size: 17px; }
+.cmp-summary .verdict { margin-left: auto; text-transform: uppercase; }
+.cmp-summary .font-mono { font-size: 12px; }
+.cmp-score { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 12px; color: #bfcee9; padding-bottom: 10px; }
+.cmp-score strong { margin-right: auto; color: white; font-size: 28px; letter-spacing: -.045em; }
+.cmp-summary dl { border-top: 1px solid var(--color-line); padding-top: 10px; }
+.cmp-summary dl > div { display: grid; grid-template-columns: 112px 1fr; gap: 6px; margin-top: 4px; font-size: 13px; }
+.cmp-summary dt { color: var(--color-muted); text-transform: capitalize; }
+.cmp-summary code { color: #c2d2ef; display: block; }
+.cmp .tools [aria-pressed=true] { background: #19325f; color: #a7caff; border-color: #3962a5; }
+.cmp-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 9px 20px; color: #b5c8e7; background: #0e1524; font: 500 12px/1.55 var(--font-mono); border-block: 1px solid var(--color-line); }
+.cmp-caption span { font-family: var(--font-sans); font-weight: 650; }
+.cmp-value { display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px; font-size: 13px; }
+.cmp-value .inner-link { font-size: 12px; }
+@media(max-width: 740px) {
+  .cmp-columns { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .cmp-summary { padding: 15px; }
+  .cmp-summary .verdict { margin-left: 0; }
+  .cmp-summary dl > div { grid-template-columns: 92px 1fr; font-size: 12px; }
+  .cmp-value { padding: 12px 16px; }
+  .cmp .tools .btn { flex: 1; padding-inline: 6px; font-size: 12px; }
+  .cmp .tools svg { display: none; }
+  .cmp .tools select { flex-basis: 100%; }
+}
