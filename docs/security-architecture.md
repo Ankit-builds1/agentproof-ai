@@ -30,6 +30,18 @@ The dashboard trusts the local owner, browser, installed API and machine. Do not
 
 Both report POST routes require matching HTTP loopback Origin and Host, same-origin Fetch Metadata, an action header matching the operation, and uncompressed JSON. They bound the body while reading and pass the original bytes to the AP-05 verifier. Its replay slot, contract validation, snapshot checks and shared evaluator remain authoritative. The dashboard selects display fields only after verification and checks the returned decision against the uploaded decision. Imported content is held in memory without a database write, filesystem extraction or fixture execution. A digest cannot establish the origin of a report.
 
+## Integration review boundaries
+
+| Boundary | Required behavior |
+| --- | --- |
+| Browser and Next.js | Keep the owner token in server-only code. Check the production output with a disposable token marker and check browser requests for leaked authorization. Return fixed errors without backend bodies, paths or header values. |
+| Destination | Pin the upstream to a trusted literal IPv4 loopback address and port. Build paths from fixed operations and validated identifiers. Reject arbitrary destinations, redirects and protocol upgrades. Treat a hostile local process or replaced listener as outside this trust model. |
+| Browser writes | Validate Host, Origin, Fetch Metadata and the action header before accepting a request. Restrict submissions to packaged profiles with server-resolved pins and durable request keys. CORS alone cannot authorize a write. |
+| Stored results | Check manifest, trace and decision integrity plus finding references before returning a decision or counting a verdict. Expose only the projected fields to investigation views. Reject broken links even when the decision digest matches its bytes. |
+| Portable data | Bound report uploads to 16 MiB and the body read to 15 seconds. Never interpret uploaded strings as paths or executable instructions. Python verifies the original bytes and reruns the evaluator. Only then does the proxy compare the result against the embedded decision, treating integer `-0` as zero. |
+
+The [integration record](../codex-evidence/03-build/ap-06-6/README.md) covers the local product. Public access requires the [separate demonstration design](deployment-strategy.md) and a production review.
+
 ## Dashboard submission
 
 The browser must send a matching HTTP loopback Origin, `Sec-Fetch-Site: same-origin`, `X-AgentProof-Action: submit` and `Content-Type: application/json`. The proxy accepts only a UUID request key and a reference or faulty fixture name. It rejects extra fields, duplicate JSON members, compressed requests and bodies over 256 bytes. The UI confirmation prevents accidental clicks. Server-side checks apply independently of the UI.

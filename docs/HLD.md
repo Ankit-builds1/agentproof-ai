@@ -1,7 +1,7 @@
 # AgentProof AI high-level design
 
-**Stage** Plan
-**Status** Proposed for owner approval
+**Stage** Build
+**Status** Local integration through AP-06.6. Container and public targets remain planned.
 
 ## Review guide
 
@@ -23,7 +23,8 @@ flowchart LR
     CI[GitHub Actions] --> CLI
     SDK --> API
     CLI --> Core[Runner and shared decision service]
-    UI --> API[FastAPI v1]
+    UI --> Proxy[Next.js fixed routes on loopback]
+    Proxy --> API[FastAPI v1]
     API --> Core
     Core --> Adapter[Trusted agent adapter and simulated tools]
     Core --> Store[(SQLite via SQLAlchemy)]
@@ -42,20 +43,22 @@ flowchart LR
 
 ## Deployment
 
+The [source installation](ap-06-foundation.md) runs two local processes. The diagram shows the intended Compose packaging. The [deployment strategy](deployment-strategy.md) separates that owner environment from the planned read-only synthetic demo on Render.
+
 ```mermaid
 flowchart TB
     subgraph Host[Local Docker Compose host]
       Browser[Browser on loopback] --> Web[Next.js on loopback]
-      Web -->|Allowlisted reads and packaged fixture submission| API[FastAPI single worker]
+      Web -->|Fixed reads, fixture submission and report verification| API[FastAPI single worker]
       API -->|One writer| Volume[(SQLite persistent volume)]
       API --> Demo[Supervised trusted fixture process]
-      CLI[Host or Compose CLI] -->|Run or read through API| API
+      SDK[Local SDK] -->|Bearer| API
     end
     Runner[GitHub hosted runner] --> Output[Sanitized JSON reports and test results]
     File[Portable report] --> Offline[Offline CLI on any supported host]
 ```
 
-The API is reachable by the internal web service and by a loopback host binding for local SDK and CLI use. Offline replay needs neither service. P0 limits a suite to 20 cases and 1,000 events per case, with one active run and short write transactions. The service accepts jobs asynchronously while a supervised child handles trusted execution. Benchmark the eight-case reference suite against the 60-second target on a documented 2-vCPU / 4-GB CPU-only setup.
+The SDK connects to the owner API on loopback. The packaged CLI profiles and CLI replay run independently of both services. P0 limits a suite to 20 cases and 1,000 events per case. A supervised child handles execution with one active run at a time. The 60-second target on a 2-vCPU, 4-GB CPU-only setup remains a benchmark goal.
 
 ## Scale and budget
 

@@ -2,7 +2,15 @@
 
 AgentProof AI evaluates tool-using agents and connects each release decision to the policy, dataset and recorded events that produced it. The local CLI compares two synthetic support-agent versions under the same release gate.
 
-## Project status
+## Try the local product
+
+[Install the dashboard and API](docs/ap-06-foundation.md#local-development) · [Troubleshooting](docs/ap-06-foundation.md#troubleshooting) · [Integration results and screenshots](codex-evidence/03-build/ap-06-6/README.md)
+
+Run both packaged agents on the same suite and policy. The Reference run passes at 100%. Faulty scores 79.41% and is blocked. Open a failing check to see the recorded event, then download and replay the report. These results describe the packaged synthetic examples only.
+
+Use the source installation on a trusted machine. The [Docker Compose and read-only Render designs](docs/deployment-strategy.md) still require packaging and review. See the [release checklist](docs/verification.md#release-readiness).
+
+## CLI quickstart
 
 AgentProof AI can export a blocked synthetic run and reproduce its full release decision offline. AP-02 supplies supervised synthetic execution and a SQLite-backed service for persistent redacted traces. [Release gate guide](docs/ap-03-release-gate.md) · [Portable report guide](docs/ap-04-portable-replay.md)
 
@@ -31,7 +39,7 @@ AgentProof AI's original code and documentation are licensed under [Apache-2.0](
 
 The initial implementation targets CPU-only local execution and synthetic fixtures. Findings describe the scenarios, policies and evidence used for that run.
 
-## AP-01 local verification
+## Local Python verification
 
 Install uv and use the Python version in `.python-version`. From the checkout root:
 

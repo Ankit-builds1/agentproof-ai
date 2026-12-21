@@ -24,6 +24,8 @@ AP-02 runs only the checked-in synthetic fixture registry. Use the local service
 
 AP-03 exposes the same pure evaluator to the reference and faulty CLI profiles. Run both profiles when changing the suite, policy, trace contract or gate. [AP-03 guide](docs/ap-03-release-gate.md)
 
+For dashboard changes, use the [dashboard verification commands](docs/ap-06-foundation.md#verification-and-production-build) from `frontend/`. Build before Playwright. Keep ports 3210 and 8210 free for its disposable services. Review captures for synthetic data only before adding evidence.
+
 ## Definition of done
 
 Exercise the requested normal entry point and relevant failure paths. Inspect tool outputs before reporting results. Update docs and evidence with the commands, actual outcomes and acknowledged limitations. Record the active Codex model and effort when observable and request participant confirmation when unavailable. Link the real commit, PR and workflow artifacts when they exist.
