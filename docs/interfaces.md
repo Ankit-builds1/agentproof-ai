@@ -6,7 +6,7 @@ The [OpenAPI contract](openapi.yaml) defines the v1 release surface. All request
 
 | Route | Contract |
 | --- | --- |
-| `GET /healthz`, `GET /readyz` | Liveness is process health. Readiness verifies database schema and policy/adapter fixture loading. Responses expose no configuration values. |
+| `GET /healthz`, `GET /readyz` | Liveness reports process health. Readiness checks whether the local service is open and healthy after startup. A busy slot can still reject a new run. Neither check authenticates the owner. |
 | `POST /v1/agents`, `POST /v1/agents/{agent_id}/versions` | Register metadata and an immutable revision. Reject duplicate keys and differing versions with 409. Adapters must already exist in the trusted registry. |
 | `GET /v1/catalog` | List known agent versions, suite revisions and policy revisions. Built-in P0 revisions load from checked-in fixtures or an owner-supplied validated local file at startup. |
 | `GET /v1/dashboard/fixtures` | Return the three immutable revision IDs for each packaged profile after checking the registered manifest against the package. Combine one set with a fresh request key for the existing run submission API. |
@@ -33,6 +33,8 @@ The error envelope contains `code`, a safe human-readable `message` and a server
 | `POST /api/reports/replay` | `POST /v1/reports/replay` | Return the reproduced decision and compare original and reproduced digests. |
 
 The evidence read adds the seal and canonical decision digest absent from paginated event reads. A null seal denotes unavailable evidence, false denotes an unsealed prefix and true denotes a sealed trace. The trace digest belongs to the original snapshot. The projection omits answer claims. Missing finding references produce HTTP 503 `missing_evidence_reference`. Corrupt stored snapshots also fail closed. Comparison uses two independent reads and has no write API.
+
+Finding links must resolve against the same pinned suite and recorded trace. A missing case, event or source makes affected API reads return HTTP 503, including summary pages that verify the damaged record for their totals. Clients must withhold the result until a verified read succeeds.
 
 ### Dashboard totals
 

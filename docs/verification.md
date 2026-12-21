@@ -17,6 +17,17 @@ Assert JSON outcomes as well as exit codes. The complete reference and faulty fi
 
 Test registration with a nested config containing a fraction, `1.0`, an exponent-form number and an integer outside the safe range. Each must fail before creating a version. Round-trip a valid fixed-scale integer and decimal string, and verify offline replay reproduces the decision and digests.
 
+## Release readiness
+
+Use this checklist for each candidate. The [AP-06.6 integration record](../codex-evidence/03-build/ap-06-6/README.md) covers the local source build. Packaging and publication have separate gates.
+
+- [ ] Match the reviewed commit to all five successful jobs in [Quality](../.github/workflows/quality.yml). Record any platform skips and verify coverage on a supported host.
+- [ ] Check the schema on a disposable database. Exercise CLI, SDK and API parity, error paths, interrupted execution, idempotent retries and incomplete evidence.
+- [ ] Run the [production dashboard suite](ap-06-foundation.md#verification-and-production-build). Verify real scores, references, comparison, byte-preserving export, offline replay, rejected tampering and unchanged history.
+- [ ] Inspect desktop and narrow layouts, keyboard focus, accessibility results, credential boundaries and sanitized artifacts. Record independent findings and fixes.
+- [ ] Review licensing and the inventory of shipped dependencies. Verify installation, backup, restore and rollback using the actual packaged candidate.
+- [ ] Require separate approval for merge and publication. For a public demonstration, complete the [production security review](deployment-strategy.md#public-synthetic-demonstration-on-render) first.
+
 ## Evaluation benchmark
 
 P0 uses a declared suite of at least eight scenario families. Pin corpus, adapters, rule revision, schema, evaluator and seeds. Keep development and holdout manifests separate.

@@ -52,6 +52,20 @@ Comparison aligns checks by case, category, check ID and occurrence. Events alig
 
 AP-04 omits the local run ID and execution timestamps. Inspection shows embedded revisions and event counts. A mismatch is an error and the API withholds an unverified decision. A reproducible incomplete result remains incomplete. The digest checks content integrity and cannot identify the author.
 
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| No connection or owner access failed | Open Connection and refresh. Check the API process, the literal loopback URL and the port. For an authentication failure, set the same private token in both server environments and restart them. Never paste it into a browser or issue. |
+| Runner unavailable | Confirm that the database URL matches the migrated file. Run `uv run --locked python -m alembic current` from the checkout root. Check for an existing worker before starting another. Preserve the database and its lock files. |
+| Busy, interrupted or timed out | Inspect Runs before resubmitting. Retry an uncertain submission with the same key. Refresh details after the 75-second polling window. This window limits browser polling only. An abandoned execution has no release decision. |
+| Missing run or evidence unavailable | Confirm the run ID and database. Preserve suspect data for investigation. A failed integrity check can also prevent totals from loading. Do not edit a digest or substitute a cached pass. |
+| Import rejected | Use the original, uncompressed v1 export, at most 16 MiB. If verification or replay disagrees, keep the original for investigation and treat the result as unverified. |
+
+## Limits of this installation
+
+Use one trusted owner and one API worker. Trace Explorer pages the visible lists in groups of 20 while keeping a bounded projection in memory. Comparing two runs requires both projections. Long identifiers and digests wrap on narrow screens. In a narrow layout scroll below the timeline to reach findings. Use the report viewer for verified fields instead of opening arbitrary JSON as HTML. The browser checks use Chromium and simulated viewport sizes. See [integration evidence](../codex-evidence/03-build/ap-06-6/README.md).
+
 ## Connection contract
 
 The Next.js App Router shares a client status provider across pages. Tailwind and CSS variables define the layout and colors. Radix Dialog handles focus in the mobile drawer, quickstart and confirmation dialog. Fonts and icons ship locally. The browser requests `GET /api/connection` without parameters, credentials or a request body.
@@ -87,6 +101,6 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright captures the empty workspace and populated `runs-overview.png`, `runs-explorer.png` and `runs-mobile.png` in `frontend/test-results/`. These files are local and replaced on rerun. Use `npm run start` with the configured environment to serve the built app on loopback instead of the development server. Stop the development server first.
+Playwright replaces local captures in `frontend/test-results/` on each run. To reproduce the two-run evidence set on a fresh database, run `npm run test:e2e -- -g "investigates two real runs"` after building. The full suite creates other runs first. To serve the built app yourself, stop the development server and use `npm run start` with the configured server environment.
 
 The [quality workflow](../.github/workflows/quality.yml) runs the dashboard job separately from the four required repository checks. Browser coverage currently targets Chromium. No public deployment or multi-user authentication has been tested.

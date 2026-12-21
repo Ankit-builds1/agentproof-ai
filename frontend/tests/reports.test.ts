@@ -75,6 +75,13 @@ test.each(["verdict","reference","digest"])("rejects a contradictory replay %s",
   expect(result.status).toBe(422);
   expect(await result.json()).toEqual({status:"error",code:"report_mismatch"});
 });
+test("accepts signed integer zero only after the backend confirms replay",async()=>{
+  const zero = {...decision,score_bps:0};
+  await upstream(JSON.stringify({...replay,decision:zero}));
+  const response=await post("replay",{},raw.replace('"score_bps": 7000','"score_bps": -0'));
+  expect(response.status).toBe(200);
+  expect((await response.json()).decision.score_bps).toBe(0);
+});
 test("reports unavailable verification without forwarding error payloads",async()=>{
   await upstream(token,503);
   expect(await (await post("inspect")).json()).toEqual({status:"error",code:"verification_unavailable"});

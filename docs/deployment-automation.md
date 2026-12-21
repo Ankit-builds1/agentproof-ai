@@ -2,7 +2,7 @@
 
 ## Deployment
 
-Ship a Docker Compose runnable release with a Next.js service and single FastAPI worker. Run Alembic before readiness, bind published ports to loopback and mount the local data directory. The API consumes a locally supplied bearer token and validates built-in adapters and revisions at startup. The worker runs as a non-root user. AP-06.2 uses a numeric loopback origin for reads and confirmed packaged fixture submission. The Compose network design must preserve that boundary before release. Public hosting is optional and requires a separate design and approval for any write surface.
+The [deployment strategy](deployment-strategy.md) describes local Compose packaging and the separate Render demonstration. The following release automation is planned. Keep the worker non-root and verify the loopback boundary before shipping.
 
 Build pinned application images using lockfiles on a standard Linux GitHub-hosted runner. Tag with the exact commit and release version. Verify the release candidate using an empty database and clean process, then archive sanitized reports and release notes. Before upgrades snapshot SQLite while the app is stopped or through a database-safe backup. Roll back using a compatible prior image and its matching snapshot. Avoid automatic downgrade of a changed schema.
 
@@ -31,7 +31,7 @@ flowchart LR
 
 ## Observed environment and required setup
 
-GitHub Actions runs the Quality workflow on pull requests and `main`. Its four jobs cover Python quality, Windows fixture lifecycle, dependency audit and secret scanning. AP-03 adds installed CLI tests for the reference, faulty, incomplete and invalid-input results. Docker Compose responds locally. The engine was unreachable on December 13, so a local container smoke run requires starting Docker Desktop. Scheduled CI and release jobs remain planned. [Quality workflow](../.github/workflows/quality.yml) · [AP-03 CLI](ap-03-release-gate.md)
+The [Quality workflow](../.github/workflows/quality.yml) runs five jobs on pull requests and pushes to main. Python quality covers migrations, CLI controls and isolated replay. Windows fixture lifecycle verifies platform behavior. Dashboard quality runs the production build and browser tests against a disposable API. Dependency audit and Secret scan run separately. Scheduled CI and release jobs remain planned.
 
 Add repository skills for gate regression triage and sanitized evidence capture after their workflows are exercised. Use a `SKILL.md` inside each `.agents/skills/<skill-name>/` directory. Add a release preparation skill when the release workflow is stable. Skills document exact validation commands and all approval points. [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Codex reviews](https://learn.chatgpt.com/docs/third-party/github) · [Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
 
@@ -39,7 +39,7 @@ Add repository skills for gate regression triage and sanitized evidence capture 
 
 | Workflow | Trigger and job sequence | Release condition or artifact |
 | --- | --- | --- |
-| `quality.yml` | On pull requests and pushes to main, install from lockfiles, check Python lint and types, run pytest and validate Markdown links and OpenAPI. Add frontend checks when the frontend exists. Run secret and dependency scans as independent required checks once configured. | Keep JUnit, coverage and safe scan summaries. Report missing prerequisites as a failed check or explicit skip. |
+| `quality.yml` | PRs and main pushes install locked dependencies and run Python, Windows, dashboard, dependency and secret checks. | Verify all five jobs on the reviewed head. Inspect sanitized Python reports. |
 | `gate.yml` | On pull requests and candidate commits, execute the synthetic controls, offline replay and recorded regressions. Keep negative controls in a distinct test job. | Release requires the passing control and matching regression outcomes. Publish the normalized reports and fixture revision metadata. |
 | `regression.yml` | Weekly on the default branch and manual dispatch. Rerun the pinned suite, record time and replay match rate, and check selected dependencies. | Store the actual baseline comparison and flag drift. Use mock providers by default. A separately approved paid run requires secrets, an explicit budget and an owner-controlled environment. |
 | `release.yml` | Prepare from an identified candidate commit. Build pinned images, produce a dependency inventory, scan the images, start clean Compose, wait for readiness, run the gate and offline replay, then prepare notes and evidence links. | Bind verification to the image digests. Preserve short-retention dry-run artifacts. Production publication uses a distinct owner-approved step. |

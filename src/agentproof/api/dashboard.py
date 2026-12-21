@@ -17,7 +17,6 @@ from agentproof.domain.contracts import (
     ScoreBps,
     TraceEvent,
 )
-from agentproof.domain.errors import StorageUnavailable
 from agentproof.persistence.runs import RunRecord, RunState
 from agentproof.runner.fixtures import build_support_manifest, resolve_fixture
 from agentproof.sdk.models import SourceRef, WireModel
@@ -56,10 +55,6 @@ class DashboardEvidence(WireModel):
     decision_digest: Digest | None
     sources: list[SourceRef]
     exportable: bool
-
-
-class MissingEvidenceReference(StorageUnavailable):
-    code = "missing_evidence_reference"
 
 
 def dashboard_run(record: RunRecord) -> DashboardRun:
@@ -105,16 +100,6 @@ def dashboard_evidence(record: RunRecord) -> DashboardEvidence:
     sources = pinned_sources(record.manifest)
     trace, decision = record.trace, record.decision
     events = trace.events if trace else []
-    if decision:
-        positions = {(event.case_id, event.seq) for event in events}
-        source_ids = {source.id for source in sources}
-        for finding in decision.findings:
-            if any(
-                (ref.case_id, ref.seq) not in positions
-                or (finding.case_id is not None and ref.case_id != finding.case_id)
-                for ref in finding.event_refs
-            ) or not source_ids.issuperset(finding.source_refs):
-                raise MissingEvidenceReference("A finding references missing evidence")
 
     # Storage reads enforce the v1 fact allowlist. Further omit synthetic answer claims
     # from browser events without modifying the recorded trace used for offline replay.

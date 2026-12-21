@@ -43,7 +43,7 @@ p { color: var(--color-muted); line-height: 1.7; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: #141e31; border: 1px solid #303e56; padding: 0 16px; min-height: 39px; border-radius: 8px; font-size: 13px; font-weight: 650; color: #dce6ff; }
 .btn:hover { background: #1b2943; }
 .primary { background: #295fe3; box-shadow: 0 2px 16px #215eff24, inset 0 1px #ffffff25; color: white; border-color: #487fff; min-height: 42px; padding: 0 19px; }
-.primary:hover { background: #356ef9; }
+.primary:hover { background: #3166ea; }
 .panel { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 13px; }
 .checks { gap: 18px; }
 .check { padding: 22px; }

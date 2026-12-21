@@ -13,7 +13,7 @@
 | `application/service.py` | Registration, run lifecycle, persistence transaction and read/export orchestration. |
 | `persistence/` | SQLAlchemy models, repository implementations, migrations and session management. |
 | `api/`, `sdk/`, `cli/` | HTTP transport, local Python adapter surface and command entry points. |
-| `frontend/` | A typed server proxy handles compact run summaries and same-origin packaged fixture submission. The browser uses cursor pages and polls active runs. Trace navigation and recorded-run comparison are planned. |
+| `frontend/` | The Next.js proxy admits fixed requests for reads, confirmed packaged fixtures and report processing. The browser pages through runs, polls active records, links findings to events and compares projected evidence. Python verifies every report and owns the decision. |
 
 Python packages live under `src/agentproof/`. Imports point inward from runtime and transport to application or domain. The domain has no SQL, HTTP, network, environment-secret or provider dependency. Shared interfaces are specified in the [SDK design](interfaces.md).
 
@@ -41,6 +41,8 @@ sequenceDiagram
 ```
 
 ## Run integrity and recovery
+
+The [run store](../src/agentproof/persistence/runs.py) checks finding case IDs and pinned sources against the manifest and resolves event links within the same trace before saving or returning a decision. The same read path serves compact pages, verified aggregates and investigation views. An unresolved reference aborts the read. This checks consistency within a snapshot. It cannot establish authorship or detect every deliberate rewrite of a trusted database.
 
 - Acquire a same-host exclusive OS advisory lock on the local data directory before database recovery or startup. Run one API owner per volume. Reserve the singleton SQLite slot and insert the run in one short transaction. A reservation includes an opaque ownership token. Offline execution and replay open no database and never acquire the slot.
 - Require a caller-generated UUID request key. Same key and same canonical request produce the stored result once terminal or the current run state while active. Same key with different input responds with a conflict. A distinct request while active receives a busy error and can retry the original request key.
