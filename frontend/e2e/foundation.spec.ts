@@ -1,4 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { inspectPage } from "./accessibility";
+import { REPORT_LIMIT } from "../lib/reports";
+import { isEvidence } from "../lib/evidence";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
 // One temporary SQLite database per invocation. Keep the empty-workspace
@@ -227,20 +230,81 @@ test("shows global counts across pages and filters only the current page", async
   await expect(page.getByText("Blocked", { exact: true })).toBeVisible();
 });
 
-async function evidenceCapture(page:Page,name:string) {
-  for (const [device,width,height] of [["desktop",1440,990],["mobile",390,844]] as const) {
-    await page.setViewportSize({width,height});
-    await page.evaluate(async()=>{await document.fonts.ready;window.scrollTo(0,0);});
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-    await page.screenshot({path:"test-results/"+name+"-"+device+".png"});
+async function recordFromRuns(page:Page,request:APIRequestContext,profile:"Reference"|"Faulty") {
+  await page.getByRole("button",{name:"New run"}).press("Enter");
+  await page.getByRole("radio",{name:new RegExp(profile)}).check();
+  const response = page.waitForResponse(r=>r.url().endsWith("/api/runs") && r.request().method()==="POST");
+  await page.getByRole("button",{name:"Confirm run"}).press("Enter");
+  const admitted = await response;
+  expect(admitted.status()).toBe(202);
+  const {id} = await admitted.json();
+  await expect(page).toHaveURL("/runs/"+id);
+  await expect(page.getByText("Completed",{exact:true})).toBeVisible({timeout:20000});
+  const evidence:unknown = await (await request.get("/api/runs/"+id+"/evidence")).json();
+  if (!isEvidence(evidence) || !evidence.decision || !evidence.decision_digest ||
+      !evidence.trace_digest || evidence.run.score_bps == null) {
+    throw new Error("Expected a scored fixture with complete evidence");
   }
-  await page.setViewportSize({width:1440,height:990});
+  const run = {...evidence.run, score_bps:evidence.run.score_bps};
+  expect(run).toEqual(await (await request.get("/api/runs/"+id)).json());
+  expect(run).toMatchObject({id,state:"finalized",agent:{key:"support",revision:profile.toLowerCase()+"-2"},
+    suite:{key:"support-suite",revision:"2"},policy:{key:"support-policy",revision:"2"},
+    decision_status:profile==="Reference"?"pass":"block",score_bps:profile==="Reference"?10000:7941});
+  expect(evidence.sealed).toBe(true);
+  expect(evidence.decision.status).toBe(run.decision_status);
+  expect(evidence.decision.score_bps).toBe(run.score_bps);
+  const main = page.getByRole("main");
+  for (const pin of [run.agent,run.suite,run.policy]) await expect(main).toContainText(pin.key+" · "+pin.revision);
+  await expect(main).toContainText(run.score_bps/100+"%");
+  await expect(main).toContainText(profile==="Reference"?"Passed":"Blocked");
+  return {...evidence, decision:evidence.decision, decision_digest:evidence.decision_digest,
+    trace_digest:evidence.trace_digest, run};
 }
 
 test("investigates two real runs and replays the exported failure without changing history", async ({page,request})=>{
-  test.setTimeout(90000);
-  const a = await submitFixture(request,"reference");
-  const b = await submitFixture(request,"faulty");
+  test.setTimeout(180000);
+  const start = await history(request);
+  await page.goto("/");
+  await expect(page.getByTestId("total")).toHaveText(String(start.total));
+  await expect(page).toHaveTitle("Overview · AgentProof AI");
+  await page.getByRole("link",{name:"View all runs"}).press("Enter");
+  const records = [];
+  for (const profile of ["Reference","Faulty"] as const) {
+    const evidence = await recordFromRuns(page,request,profile);
+    records.push(evidence);
+    if (profile==="Faulty") await inspectPage(page,"details");
+    await page.getByRole("link",{name:"Explore trace"}).press("Enter");
+    await expect(page.getByRole("heading",{name:/Timeline/})).toContainText(evidence.events.length+" of "+evidence.events.length);
+    await page.getByText("Revisions & digests").press("Enter");
+    await expect(page.locator(".trace-strip")).toContainText(evidence.decision_digest);
+    await expect(page.locator(".trace-strip")).toContainText(evidence.trace_digest);
+    const finding = page.getByRole("button",{name:/Show evidence for/}).first();
+    const ref = await finding.locator("..").locator(".trace-refs button").first().innerText();
+    await finding.press("Enter");
+    const selected = page.locator(".trace-event[data-selected=true]");
+    await expect(selected.locator("button")).toBeFocused();
+    await expect(selected.locator("button")).toHaveCSS("outline-style","solid");
+    await expect(selected.locator("button")).toHaveAttribute("aria-expanded","true");
+    await expect(selected.locator("dd").first()).toHaveText(ref);
+    if (profile==="Reference") {
+      await page.getByLabel("Event filter").selectOption("denied");
+      await expect(page.locator(".trace-event").first()).toContainText("Denied");
+      await page.getByRole("link",{name:"Runs",exact:true}).click();
+    } else {
+      await page.getByRole("checkbox",{name:/Only non-passing/}).check();
+      const failed = evidence.decision.findings.filter(f=>f.outcome!=="pass");
+      await expect(page.locator(".trace-results article")).toHaveCount(failed.length);
+      for (const [i,f] of failed.entries()) {
+        const article=page.locator(".trace-results article").nth(i);
+        await expect(article).toContainText(f.check_id);
+        await expect(article.locator(".trace-refs button")).toHaveText(f.event_refs.map(r=>r.case_id+" #"+r.seq));
+      }
+      await inspectPage(page,"trace");
+    }
+  }
+  const [first,second] = records;
+  if (!first || !second) throw new Error("Missing fixture pair");
+  const a=first.run,b=second.run;
   const before = await history(request);
   const path = "/api/runs/"+b.id;
   const snapshot = async()=> (await request.get(path+"/evidence")).text();
@@ -250,26 +314,34 @@ test("investigates two real runs and replays the exported failure without changi
   expect(original.includes('"claims"')).toBe(false);
   expect((await request.get("/api/runs/"+a.id+"/report")).status()).toBe(409);
 
-  for (const {id} of [a,b]) {
-    await page.goto("/runs/"+id);
-    await page.getByRole("link",{name:"Explore trace"}).click();
-    await expect(page.getByRole("heading",{name:/Timeline/})).toBeVisible();
-    const finding = page.getByRole("button",{name:/Show evidence for/}).first();
-    const ref = await finding.locator("..").locator(".trace-refs button").first().innerText();
-    await finding.click();
-    const selected = page.locator(".trace-event[data-selected=true]");
-    await expect(selected.locator("button")).toHaveAttribute("aria-expanded","true");
-    await expect(selected.locator("dd").first()).toHaveText(ref);
-    if (id===a.id) {
-      await page.getByLabel("Event filter").selectOption("denied");
-      await expect(page.locator(".trace-event").first()).toContainText("Denied");
-    } else await evidenceCapture(page,"trace");
+  expect(before.total).toBe(start.total+2);
+  expect(before.items.slice(0,2)).toEqual([b,a]);
+  await page.getByRole("link",{name:"Overview",exact:true}).click();
+  await expect(page.getByTestId("total")).toHaveText(String(before.total));
+  for (const verdict of ["pass","block","incomplete"]) {
+    await expect(page.getByTestId(verdict)).toHaveText(String(before.verdicts[verdict]));
   }
-  await page.getByRole("link",{name:"Compare runs",exact:true}).last().click();
+  await inspectPage(page,"overview");
+  await page.getByRole("link",{name:"View all runs"}).click();
+  await expect(page.getByRole("heading",{name:"Runs explorer"})).toBeVisible();
+  for (const run of [a,b]) {
+    const row=page.locator('tr').filter({has:page.getByRole("link",{name:"Open run "+run.id})});
+    await expect(row).toContainText(run.agent.revision);
+    await expect(row).toContainText(run.score_bps/100+"%");
+  }
+  await inspectPage(page,"runs");
+  await page.getByRole("link",{name:"Compare Runs",exact:true}).click();
   await page.getByRole("button",{name:"Reference vs Faulty"}).click();
   await expect(page.getByRole("region",{name:"Run A summary"})).toContainText(a.id);
   await expect(page.getByRole("region",{name:"Run B summary"})).toContainText(b.id);
-  await evidenceCapture(page,"compare");
+  for (const [i,evidence] of records.entries()) {
+    const panel=page.locator(".cmp-summary").nth(i);
+    await expect(panel).toContainText(evidence.decision_digest);
+    await expect(panel).toContainText(evidence.run.score_bps/100+"%");
+    await expect(panel).toContainText(evidence.run.agent.revision);
+    await expect(panel).toContainText(i===0?"Passed":"Blocked");
+  }
+  await inspectPage(page,"compare");
   await page.getByRole("button",{name:"Tool activity"}).click();
   const link = page.locator('main a[href*="&case="]').first();
   const target = new URL(await link.getAttribute("href") ?? "",page.url()).searchParams;
@@ -287,14 +359,22 @@ test("investigates two real runs and replays the exported failure without changi
   await choose.setInputFiles({name:file.suggestedFilename(),mimeType:"application/json",buffer:bytes});
   await page.getByRole("button",{name:"Verify report"}).click();
   await expect(page.getByText("Integrity verified")).toBeVisible();
-  await page.getByRole("button",{name:"Replay offline"}).click();
+  const replay = page.waitForResponse(r=>r.url().endsWith("/api/reports/replay"));
+  await page.getByRole("button",{name:"Replay offline"}).press("Enter");
   await expect(page.getByText("Replay reproduced")).toBeVisible();
   await expect(page.locator(".rp-decision code")).toHaveText([record.decision_digest,record.decision_digest]);
   await expect(page.locator(".rp-decision strong")).toHaveText(["BLOCKED","BLOCKED"]);
-  await evidenceCapture(page,"replay");
+  const result = await (await replay).json();
+  expect(result.decision).toEqual(record.decision);
+  expect(result.payload_digest).toBe(JSON.parse(bytes.toString()).payload_digest);
+  await inspectPage(page,"replay");
   await page.getByRole("button",{name:"Clear"}).click();
   const report = JSON.parse(bytes.toString());
   report.payload.expected_decision.score_bps = 1;
+  await choose.setInputFiles({name:"tampered.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(report))});
+  await page.getByRole("button",{name:"Verify report"}).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("Invalid report");
+  await expect(page.getByText("Replay reproduced")).toHaveCount(0);
   const headers = {...submissionHeaders,"Content-Type":"application/json","X-AgentProof-Action":"replay"};
   async function rejected(body:string,code:string) {
     const result = await request.post("/api/reports/replay",{headers,data:body});
@@ -312,5 +392,27 @@ test("investigates two real runs and replays the exported failure without changi
   await rejected("{","report_invalid");
   expect(await history(request)).toEqual(before);
   expect((await snapshot())===original).toBe(true);
+  await page.getByRole("link",{name:"Connection",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"All checks passed"})).toBeVisible();
+  await inspectPage(page,"connection");
+  await page.goto("/runs/"+randomUUID());
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("could not be found");
+  await expect(page.locator(".verdict")).toHaveCount(0);
   expect((await page.content()).includes("dashboard-e2e-")).toBe(false);
+});
+
+test("verifies an exact 16 MiB JSON body and rejects one extra byte",async({request})=>{
+  test.setTimeout(60000);
+  const {id} = await submitFixture(request,"faulty");
+  const historyBefore = await history(request);
+  const raw = await (await request.get("/api/runs/"+id+"/report")).body();
+  // JSON whitespace exercises the wire limit without changing the payload or its digest.
+  const padded = Buffer.alloc(REPORT_LIMIT+1,32);
+  raw.copy(padded);
+  const headers = {...submissionHeaders,"Content-Type":"application/json","X-AgentProof-Action":"inspect"};
+  const verified = await request.post("/api/reports/inspect",{headers,data:padded.subarray(0,REPORT_LIMIT)});
+  expect(verified.status()).toBe(200);
+  expect((await verified.json()).payload_digest).toBe(JSON.parse(raw.toString()).payload_digest);
+  expect((await request.post("/api/reports/inspect",{headers,data:padded})).status()).toBe(413);
+  expect(await history(request)).toEqual(historyBefore);
 });

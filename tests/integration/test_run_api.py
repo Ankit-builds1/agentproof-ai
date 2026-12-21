@@ -655,7 +655,8 @@ def test_dashboard_evidence_rejects_dangling_references_and_corrupt_events(api, 
             with engine.begin() as db:
                 db.execute(
                     text(
-                        "UPDATE run_decision SET decision_json=:body, decision_digest=:digest WHERE status='pass'"
+                        "UPDATE run_decision SET decision_json=:body, decision_digest=:digest "
+                        "WHERE status='pass'"
                     ),
                     {"body": raw.decode(), "digest": bytes_digest(raw)},
                 )

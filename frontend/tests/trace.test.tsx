@@ -102,3 +102,31 @@ test.each(["gap","private","bad reference"])("rejects malformed trace data befor
   expect(document.body.textContent).not.toContain("sensitive-value");
   expect(screen.queryByText("Complete · Sealed")).toBeNull();
 });
+
+test("pages a maximum-size projected trace and jumps to the last event without mounting every row",async()=>{
+  const data=fixture();
+  data.events=Array.from({length:20000},(_,i):TraceEvent=>{
+    const seq=i%1000;
+    const base={case_id:"case-"+Math.floor(i/1000),seq,elapsed_ms:seq};
+    if (seq===0) return {...base,event_type:"case_started",facts:{}};
+    if (seq===999) return {...base,event_type:"case_finished",
+      facts:{status:"completed",termination_reason:"completed",step_count:998}};
+    return {...base,event_type:"step_observed",facts:{step_count:seq}};
+  });
+  data.decision!.findings=Array.from({length:1000},(_,i)=>({
+    ...data.decision!.findings[0]!,check_id:"check-"+i,case_id:"case-19",
+    event_refs:[{case_id:"case-19",seq:i}],
+  }));
+  show(data);
+  await screen.findByText("20000 of 20000 events");
+  const findings=within(screen.getByRole("region",{name:"Findings"}));
+  expect(findings.getAllByRole("article")).toHaveLength(20);
+  expect(document.querySelectorAll(".trace-event")).toHaveLength(20);
+  fireEvent.change(screen.getByLabelText("Search events"),{target:{value:"check-999"}});
+  expect(document.querySelectorAll(".trace-event")).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button",{name:/case finished/i}));
+  expect(screen.getByText("case-19 #999")).toBeTruthy();
+  fireEvent.click(findings.getByRole("button",{name:"Next"}));
+  fireEvent.click(findings.getByRole("button",{name:"Show evidence for check-20 in case-19"}));
+  expect(document.querySelector(".trace-event[data-selected=true] dd")?.textContent).toBe("case-19 #20");
+},15000);
