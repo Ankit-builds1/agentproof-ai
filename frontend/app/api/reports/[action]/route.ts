@@ -14,7 +14,9 @@ export async function POST(request:Request, {params}:{params:Promise<{action:str
   if (body instanceof Response) return body;
   try {
     const {data} = await backend(30000)({path:`/v1/reports/${action}`,body});
-    const report:unknown = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(body));
+    // Python's integer parser normalizes -0 to 0. Only normalize the verified comparison copy.
+    const report:unknown = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(body),
+      (_,value:unknown)=>value === 0 ? 0 : value);
     if (action === "inspect") {
       const result = describe(report,data);
       return result ? reply(result) : failure("invalid_response");
