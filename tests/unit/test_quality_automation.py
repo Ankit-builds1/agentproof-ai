@@ -1,8 +1,10 @@
 """Simulated Actions inputs for unit tests only."""
 
 import json
+import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -224,3 +226,77 @@ def test_pr_cancellation_cannot_displace_main_or_another_pr():
     assert concurrency["cancel-in-progress"] == "${{ github.event_name == 'pull_request' }}"
     assert "github.event_name" in concurrency["group"]
     assert "github.event.pull_request.number || github.run_id" in concurrency["group"]
+
+
+def test_duplicate_fields_never_confirm_a_result(needs, env):
+    needs["frontend"]["outputs"]["vitest_data"] = (
+        '{"failed":1,"passed":1,"skipped":0,"failed":0,"missing_controls":0}'
+    )
+    outputs = needs["python"]["outputs"]
+    outputs["controls"] = '{"isolated":false,' + outputs["controls"][1:]
+    result = report.aggregate(needs)
+    assert result["steps"]["vitest"] == result["steps"]["reproduce"] == "blocked"
+    with pytest.raises(ValueError):
+        report.build(
+            {**env, "NEEDS_JSON": '{"python":{},' + env["NEEDS_JSON"][1:]}, env["GITHUB_SHA"]
+        )
+
+
+@pytest.mark.parametrize("field", ["failures", "errors", "skipped"])
+def test_conflicting_junit_totals_fail(tmp_path, field):
+    original = tmp_path / "test.xml"
+    original.write_text(f'<testsuite tests="1" {field}="1"><testcase name="a"/></testsuite>')
+    with pytest.raises(ValueError):
+        suite.test_counts(original, None, "vitest")
+
+
+@pytest.mark.parametrize("step,expected", [("success", "blocked"), ("failure", "failed")])
+def test_missing_coverage_preserves_counts(needs, env, step, expected):
+    outputs = needs["python"]["outputs"]
+    outputs["pytest"] = step
+    outputs["pytest_data"] = '{"passed":12,"failed":0,"skipped":2,"missing_controls":0}'
+    result = report.build({**env, "NEEDS_JSON": json.dumps(needs)}, env["GITHUB_SHA"])
+    assert result["status"] == expected and result["tests"]["pytest"]["passed"] == 12
+    assert "Coverage unavailable" in report.markdown(result)
+
+
+def test_report_command_fails_closed_and_keeps_diagnostics(tmp_path, env, needs):
+    # A simulated failed install must block any later release consumer.
+    checkout = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    needs["python"] = {"result": "failure", "outputs": {"install": "failure", "pytest": "skipped"}}
+    summary = tmp_path / "summary.md"
+    environment = {
+        **os.environ,
+        **env,
+        "GITHUB_SHA": checkout,
+        "NEEDS_JSON": json.dumps(needs),
+        "RUNNER_TEMP": str(tmp_path),
+        "GITHUB_STEP_SUMMARY": str(summary),
+    }
+    result = subprocess.run(
+        [sys.executable, "-m", "ci.report"],
+        cwd=ROOT,
+        env=environment,
+        capture_output=True,
+        timeout=10,
+        check=False,
+    )
+    assert result.returncode == 1
+    diagnostic = json.loads((tmp_path / "quality" / "quality.json").read_text(encoding="utf-8"))
+    assert diagnostic["status"] == "failed" and diagnostic["reproducibility"] is None
+    assert diagnostic["steps"]["pytest"] == "skipped"
+    assert summary.read_text(encoding="utf-8") == report.markdown(diagnostic)
+
+
+def test_documentation_points_to_tracked_files():
+    files = set(subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines())
+    for name in sorted(files):
+        if not name.endswith(".md"):
+            continue
+        document = ROOT / name
+        for link in re.findall(r"\]\(([^)]+)\)", document.read_text(encoding="utf-8")):
+            target = link.partition("#")[0]
+            if not target or "://" in target or target.startswith("mailto:"):
+                continue
+            path = (document.parent / target).resolve().relative_to(ROOT).as_posix()
+            assert path in files or any(item.startswith(path + "/") for item in files), name

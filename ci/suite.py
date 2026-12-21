@@ -34,8 +34,25 @@ WINDOWS = (
 )
 
 
+def validate_totals(group: ET.Element) -> None:
+    cases = list(group.iter("testcase"))
+    expected = {
+        "tests": len(cases),
+        "failures": sum(c.find("failure") is not None for c in cases),
+        "errors": sum(c.find("error") is not None for c in cases),
+        "skipped": sum(c.find("skipped") is not None for c in cases),
+    }
+    for key, count in expected.items():
+        if key in group.attrib and int(group.attrib[key]) != count:
+            raise ValueError("Contradictory JUnit totals")
+
+
 def test_counts(path: Path, destination: Path | None, suite: str) -> dict[str, int]:
     tree = ET.parse(path)
+    if tree.getroot().tag == "testsuites":
+        validate_totals(tree.getroot())
+    for group in tree.iter("testsuite"):
+        validate_totals(group)
     counts = {"passed": 0, "failed": 0, "skipped": 0}
     clean = ET.Element("testsuite", name="pytest")
     passed = set()

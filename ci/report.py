@@ -30,14 +30,22 @@ STATES = {"success": "passed", "failure": "failed", "cancelled": "blocked", "ski
 Report = dict[str, Any]
 
 
+def unique_fields(pairs: list[tuple[str, Any]]) -> Report:
+    values = dict(pairs)
+    if len(pairs) != len(values):
+        raise ValueError("Ambiguous evidence")
+    return values
+
+
 def status(value: object) -> str:
     return STATES.get(value, "not_executed") if isinstance(value, str) else "not_executed"
 
 
 def metrics(raw: str, suite: str) -> dict[str, int]:
-    parsed = json.loads(raw)
+    parsed = json.loads(raw, object_pairs_hook=unique_fields)
     keys = {"passed", "failed", "skipped", "missing_controls"}
-    if suite == "pytest":
+    has_coverage = suite == "pytest" and isinstance(parsed, dict) and set(parsed) != keys
+    if has_coverage:
         keys.update({"lines_total", "lines_covered", "branches_total", "branches_covered"})
     if (
         not isinstance(parsed, dict)
@@ -45,7 +53,7 @@ def metrics(raw: str, suite: str) -> dict[str, int]:
         or any(type(x) is not int or not 0 <= x <= 10**8 for x in parsed.values())
     ):
         raise ValueError("Invalid counts")
-    if suite == "pytest":
+    if has_coverage:
         for kind in ("lines", "branches"):
             if not parsed[kind + "_total"] or parsed[kind + "_covered"] > parsed[kind + "_total"]:
                 raise ValueError("Invalid coverage")
@@ -53,7 +61,7 @@ def metrics(raw: str, suite: str) -> dict[str, int]:
 
 
 def observations(raw: str) -> Report:
-    data = json.loads(raw)
+    data = json.loads(raw, object_pairs_hook=unique_fields)
     if not isinstance(data, dict) or type(data.get("recorded_matches")) is not int:
         raise ValueError("Missing controls")
     count = data["recorded_matches"]
@@ -96,6 +104,8 @@ def aggregate(needs: Report) -> Report:
                     counts[name] = data
                     if data["failed"] or data["missing_controls"] or not data["passed"]:
                         steps[name] = "failed"
+                    elif name == "pytest" and "lines_total" not in data and steps[name] == "passed":
+                        steps[name] = "blocked"
                 elif name == "reproduce" and steps[name] == "passed":
                     controls = observations(outputs.get("controls", ""))
             except (TypeError, ValueError, RecursionError):
@@ -125,7 +135,7 @@ def build(env: dict[str, str], checkout: str) -> Report:
         identity[key] = env[key]
     if checkout != identity["GITHUB_SHA"]:
         raise ValueError("Checkout mismatch")
-    needs = json.loads(env.get("NEEDS_JSON", "{}"))
+    needs = json.loads(env.get("NEEDS_JSON", "{}"), object_pairs_hook=unique_fields)
     if not isinstance(needs, dict):
         raise ValueError("Invalid job results")
     return {
@@ -164,7 +174,7 @@ def markdown(report: Report) -> str:
             f"| {data['missing_controls']} |"
         )
     coverage = report["tests"].get("pytest")
-    if coverage:
+    if coverage and "lines_total" in coverage:
         covered = coverage["lines_covered"] + coverage["branches_covered"]
         total = coverage["lines_total"] + coverage["branches_total"]
         lines.extend(
