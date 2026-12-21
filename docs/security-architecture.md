@@ -24,6 +24,12 @@ flowchart LR
 | Persistence | Use database bindings, SQLite local volume permissions and owner-only access. Expire retained runs by policy. Document local backup, purge and shared-artifact limits. Tokens come from local env or a secret store. Blank examples stay blank. |
 | CI and releases | Use least-privileged workflow permissions and pinned actions. Do not give untrusted PR jobs secrets, write scopes or release access. Scan source, dependencies and release artifacts. Keep report publication curated and review CI evidence before linking it publicly. |
 
+## Dashboard evidence and replay
+
+The dashboard trusts the local owner, browser, installed API and machine. Do not publish or tunnel either listener. The server adds the bearer only to fixed protected paths on numeric loopback. No browser cookie, caller authorization, file path or report filename is forwarded. The evidence projection uses the stored trace validator and excludes answer claims, arguments and adapter configuration. The downloadable package has a separate boundary restricted to the exact synthetic fixture manifests.
+
+Both report POST routes require matching HTTP loopback Origin and Host, same-origin Fetch Metadata, an action header matching the operation, and uncompressed JSON. They bound the body while reading and pass the original bytes to the AP-05 verifier. Its replay slot, contract validation, snapshot checks and shared evaluator remain authoritative. The dashboard selects display fields only after verification and checks the returned decision against the uploaded decision. Imported content is held in memory without a database write, filesystem extraction or fixture execution. A digest cannot establish the origin of a report.
+
 ## Dashboard submission
 
 The browser must send a matching HTTP loopback Origin, `Sec-Fetch-Site: same-origin`, `X-AgentProof-Action: submit` and `Content-Type: application/json`. The proxy accepts only a UUID request key and a reference or faulty fixture name. It rejects extra fields, duplicate JSON members, compressed requests and bodies over 256 bytes. The UI confirmation prevents accidental clicks. Server-side checks apply independently of the UI.
