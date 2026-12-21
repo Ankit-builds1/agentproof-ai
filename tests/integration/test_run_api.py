@@ -10,7 +10,9 @@ from time import monotonic, sleep
 from uuid import uuid4
 
 import pytest
+import yaml
 from alembic import command
+from jsonschema import Draft202012Validator
 
 from agentproof.domain.bundle import replay_report
 from agentproof.domain.canonical import MAX_REPORT_BYTES, bytes_digest, canonical_bytes
@@ -18,6 +20,31 @@ from agentproof.domain.contracts import Decision, RecordedTrace, RunRequest, Tra
 
 TOKEN = "fixture-owner-token-not-a-secret"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
+SPEC = yaml.safe_load((Path(__file__).parents[2] / "docs/openapi.yaml").read_bytes())
+
+
+def _check_response(path, method, response):
+    operation = SPEC["paths"][path][method]
+    success = operation["responses"][str(response.status_code)]
+    schema = success["content"]["application/json"]["schema"]
+    contract = Draft202012Validator({"components": SPEC["components"], **schema})
+    if not contract.is_valid(response.json()):
+        pytest.fail(f"Response violates OpenAPI operation {operation['operationId']}")
+
+
+def test_openapi_matches_http_surface_and_owner_boundary(api):
+    methods = {"get", "post", "put", "patch", "delete", "head", "options", "trace"}
+
+    def operations(paths):
+        return {
+            (route, method) for route, item in paths.items() for method in item if method in methods
+        }
+
+    expected = operations(SPEC["paths"])
+    assert expected == operations(api.app.openapi()["paths"])
+    for route, method in expected:
+        security = SPEC["paths"][route][method].get("security", SPEC["security"])
+        assert security == ([{"ownerToken": []}] if route.startswith("/v1/") else [])
 
 
 @pytest.fixture
@@ -213,6 +240,7 @@ def test_api_decisions_and_failure_report_match_installed_cli(api, tmp_path):
         )
         decision = api.get(f"{location}/decision", headers=AUTH)
         assert decision.status_code == 200
+        _check_response("/v1/runs/{run_id}/decision", "get", decision)
         assert Decision.from_json(decision.content).canonical_bytes() == cli.stdout.rstrip(b"\n")
         renewed = api.post("/v1/runs", headers=AUTH, json=request)
         assert renewed.status_code == 200
@@ -245,6 +273,7 @@ def test_api_decisions_and_failure_report_match_installed_cli(api, tmp_path):
         response = api.get(f"{path}/evidence", headers=AUTH)
         assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
         projected = response.json()
+        _check_response("/v1/dashboard/runs/{run_id}/evidence", "get", response)
         assert projected["run"] == api.get(path, headers=AUTH).json()
         assert projected["sealed"] is True
         assert projected["decision"] == record["decision"]
@@ -404,8 +433,10 @@ def test_replay_and_inspection_verify_report_without_creating_a_run(api, monkeyp
     replay = api.post("/v1/reports/replay", headers=headers, content=raw)
     assert replay.status_code == 200
     assert canonical_bytes(replay.json()) == expected.canonical_bytes()
+    _check_response("/v1/reports/replay", "post", replay)
     inspect = api.post("/v1/reports/inspect", headers=headers, content=raw)
     assert inspect.status_code == 200
+    _check_response("/v1/reports/inspect", "post", inspect)
     assert inspect.json() == {
         "schema_version": expected.schema_version,
         "engine_version": expected.engine_version,

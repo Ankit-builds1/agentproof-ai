@@ -39,6 +39,10 @@ AgentProof AI's original code and documentation are licensed under [Apache-2.0](
 
 The initial implementation targets CPU-only local execution and synthetic fixtures. Findings describe the scenarios, policies and evidence used for that run.
 
+## Regression and release checks
+
+Run `uv run --locked python -m ci.reproduce` after installing the locked dependencies. It checks both fixture decisions, replays the failure and rejects a tampered copy. The [quality automation guide](docs/quality-automation.md) explains the full test suite, isolated CI replay and commit-specific JSON and Markdown reports.
+
 ## Local Python verification
 
 Install uv and use the Python version in `.python-version`. From the checkout root:

@@ -18,11 +18,13 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "httpx" },
+    { name = "jsonschema" },
     { name = "mypy" },
     { name = "openapi-spec-validator" },
     { name = "pip-audit" },
     { name = "pytest" },
     { name = "pytest-cov" },
+    { name = "pyyaml" },
     { name = "ruff" },
 ]
 
@@ -39,11 +41,13 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "httpx", specifier = "<1" },
+    { name = "jsonschema", specifier = "==4.26.0" },
     { name = "mypy", specifier = ">=1.19,<2" },
     { name = "openapi-spec-validator", specifier = "==0.7.2" },
     { name = "pip-audit", specifier = ">=2.9,<3" },
     { name = "pytest", specifier = ">=9,<10" },
     { name = "pytest-cov", specifier = ">=7,<8" },
+    { name = "pyyaml", specifier = "==6.0.4" },
     { name = "ruff", specifier = ">=0.15,<1" },
 ]
 
