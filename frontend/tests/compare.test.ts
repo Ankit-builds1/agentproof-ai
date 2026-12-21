@@ -80,6 +80,17 @@ test("distinguishes missing traces, unsealed prefixes and invalid evidence at th
   expect(compare(a,b)).toEqual({Findings:null,"Tool activity":null,"Trace events":null});
 });
 
+test("rejects orphan outcomes and references outside the recorded case or pinned sources",()=>{
+  const a = sample();
+  const orphan = [a.events[0],{...a.events[3],seq:1},{...a.events[4],seq:2}];
+  expect(isEvidence({...a,events:orphan})).toBe(false);
+  const b = sample();
+  b.decision!.findings = [{...check,case_id:"other"}];
+  expect(isEvidence(b)).toBe(false);
+  b.decision!.findings = [{...check,source_refs:["missing"]}];
+  expect(isEvidence(b)).toBe(false);
+});
+
 test("aligns 20,000 events without confusing repeated occurrences or cases",()=>{
   const a=sample(), b=sample();
   a.events=Array.from({length:20000},(_,i)=>({

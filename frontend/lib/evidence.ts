@@ -83,19 +83,31 @@ export function isEvidence(v:unknown):v is Evidence {
   if (v.sealed === null ? v.trace_digest !== null || v.events.length !== 0 :
     !bool(v.sealed) || !digest(v.trace_digest) || !v.events.length || v.run.state !== "finalized") return false;
   const counts = new Map<string,number>();
+  const actions = new Map<string,string>();
   let previous:TraceEvent|undefined;
   for (const item of v.events) {
     if (!event(item) || item.seq !== (counts.get(item.case_id) ?? 0)
       || (item.seq === 0) !== (item.event_type === "case_started")
       || (previous && (previous.event_type === "case_finished") !== (item.case_id !== previous.case_id))) return false;
+    // Reject orphaned projections. Never reinterpret the recorded authorization or outcome.
+    if (item.event_type.startsWith("tool_")) {
+      const key = item.case_id+":"+item.facts.action_id;
+      const expected = item.event_type === "tool_attempt" ? undefined :
+        item.event_type === "tool_decision" ? "tool_attempt" : "tool_decision";
+      if (actions.get(key) !== expected) return false;
+      actions.set(key,item.event_type);
+    }
     counts.set(item.case_id,item.seq+1);
     previous = item;
   }
-  if (counts.size > 20 || (v.sealed && previous?.event_type !== "case_finished")) return false;
+  if (counts.size > 20 || (v.sealed && (previous?.event_type !== "case_finished"
+    || [...actions.values()].some(step=>step!=="tool_outcome")))) return false;
+  const sources = new Set(v.sources.map(source=>source.id));
   const d = v.decision;
   if (d === null) return v.run.decision_status === null && v.decision_digest === null && !v.exportable;
   return isDecision(d) && digest(v.decision_digest) && d.trace_digest === v.trace_digest
     && d.status === v.run.decision_status && d.score_bps === v.run.score_bps
     && (v.sealed === true || d.status === "incomplete") && (!v.exportable || d.status !== "pass")
-    && d.findings.every(f=>f.event_refs.every(r=>r.seq < (counts.get(r.case_id) ?? 0)));
+    && d.findings.every(f=>f.source_refs.every(id=>sources.has(id)) && f.event_refs.every(r=>
+      (f.case_id === null || f.case_id === r.case_id) && r.seq < (counts.get(r.case_id) ?? 0)));
 }
