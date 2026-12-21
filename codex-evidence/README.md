@@ -6,7 +6,7 @@ This index tracks verifiable Codex contributions to AgentProof AI across the eig
 | --- | --- |
 | Understand | [Stage 1 entry](01-understand/2026-11-30.md) |
 | Plan | [Stage 2 entry](02-plan/2026-11-30.md) · [Approved architecture review](../docs/STAGE-2-REVIEW.md) |
-| Build | [AP-01 registry and migration](03-build/ap-01.md) · [AP-02 runner and trace capture](03-build/ap-02.md) · [AP-03 release gate](03-build/ap-03.md) · [AP-04 portable replay](03-build/ap-04.md) · [AP-05 API and SDK](03-build/ap-05.md) · [AP-06.1 dashboard foundation](03-build/ap-06-1.md) · [AP-06.2 runs explorer](03-build/ap-06-2.md) |
+| Build | [AP-01 registry and migration](03-build/ap-01.md) · [AP-02 runner and trace capture](03-build/ap-02.md) · [AP-03 release gate](03-build/ap-03.md) · [AP-04 portable replay](03-build/ap-04.md) · [AP-05 API and SDK](03-build/ap-05.md) · [AP-06.1 dashboard foundation](03-build/ap-06-1.md) · [AP-06.2 runs explorer](03-build/ap-06-2.md) · [AP-06.3–06.5 evidence workflow](03-build/ap-06-demo.md) |
 | Test | [AP-03 fixture measurements](03-build/ap-03.md) · [AP-04 offline replay and regression](03-build/ap-04.md) · [AP-05 parity and HTTP verification](03-build/ap-05.md) |
 | Review | [AP-02 review findings](03-build/ap-02.md) · [AP-03 review findings](03-build/ap-03.md) · [AP-04 review findings](03-build/ap-04.md) |
 | Document | [AP-03 release gate guide](../docs/ap-03-release-gate.md) · [AP-04 portable report guide](../docs/ap-04-portable-replay.md) · [AP-05 local API](../docs/ap-05-local-api.md) |

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Workflow, GitCompare, Files } from "lucide-react";
 import Link from "next/link";
 import { DataNotice, useRun } from "./run-data";
 import { score, State, Verdict } from "./run-table";
@@ -26,6 +26,11 @@ export function Details({id}:{id:string}) {
         <div><dt>Started</dt><dd>{new Date(run.created_at).toLocaleString()}</dd></div>
         <div><dt>Finished</dt><dd>{run.finished_at ? new Date(run.finished_at).toLocaleString() : "—"}</dd></div>
       </dl>
+      <div className="flex flex-wrap gap-3 px-6 pb-6">
+        <Link className="btn primary" href={"/trace?id="+id}><Workflow size={16}/>Explore trace</Link>
+        <Link className="btn" href={"/compare?left="+id}><GitCompare size={16}/>Compare runs</Link>
+        <Link className="btn" href={"/reports?id="+id}><Files size={16}/>Portable report</Link>
+      </div>
       {run.state === "running" && <p role="status" className="px-6 pb-6">Waiting for the runner. Automatic checks stop after 75 seconds. Refresh to resume.</p>}
       {run.state !== "running" && !run.decision_status && <p className="px-6 pb-6">No verified decision is available for this execution.</p>}
     </section>}

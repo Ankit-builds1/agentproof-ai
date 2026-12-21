@@ -8,10 +8,11 @@ import { messages } from "../lib/connection";
 import { useStatus } from "./status";
 import { NewRun } from "./new-run";
 
-function useResource<T>(path: string, validate: (item:unknown) => item is T, active: (data:T)=>boolean) {
+export function useResource<T>(path: string, validate: (item:unknown) => item is T, active: (data:T)=>boolean) {
   const [resource,setResource] = useState<{path:string;result:Result<T>}>();
   const [revision,retry] = useState(0);
   useEffect(() => {
+    if (!path) return;
     let live = true;
     let timer: ReturnType<typeof setTimeout>;
     const controller = new AbortController();

@@ -23,6 +23,17 @@ The [OpenAPI contract](openapi.yaml) defines the v1 release surface. All request
 
 The error envelope contains `code`, a safe human-readable `message` and a server-generated `request_id`. Stable codes include `invalid_input`, `unauthorized`, `not_found`, `request_conflict`, `runner_busy`, `report_unavailable` and `storage_unavailable`. Do not include raw request bodies or traceback excerpts. A blocked evaluation returns a successful HTTP run resource with a blocking decision. Reserve 4xx and 5xx for transport and service errors.
 
+### Dashboard investigation
+
+| Browser route | Protected local API | Behavior |
+|---|---|---|
+| `GET /api/runs/{id}/evidence` | `GET /v1/dashboard/runs/{run_id}/evidence` | Return a verified snapshot with the run, projected events, decision, original trace and decision digests, pinned excerpts and export eligibility. |
+| `GET /api/runs/{id}/report` | `GET /v1/runs/{run_id}/report` | Send exact AP-04 bytes with a UUID-based attachment name. |
+| `POST /api/reports/inspect` | `POST /v1/reports/inspect` | After successful Python verification, show embedded pins, seal, event count and original decision. |
+| `POST /api/reports/replay` | `POST /v1/reports/replay` | Return the reproduced decision and compare original and reproduced digests. |
+
+The evidence read adds the seal and canonical decision digest absent from paginated event reads. A null seal denotes unavailable evidence, false denotes an unsealed prefix and true denotes a sealed trace. The trace digest belongs to the original snapshot. The projection omits answer claims. Missing finding references produce HTTP 503 `missing_evidence_reference`. Corrupt stored snapshots also fail closed. Comparison uses two independent reads and has no write API.
+
 ### Dashboard totals
 
 The dashboard page returns the exact number of executions in `total`, independent of page size and cursor. For up to 200 runs the service verifies stored manifests, traces and decision records before counting all verdicts in the same snapshot. A missing decision counts as `undecided`, including running, abandoned and execution-error records. An explicit incomplete decision counts as `incomplete`. Integrity failures abort the affected read with a service error.

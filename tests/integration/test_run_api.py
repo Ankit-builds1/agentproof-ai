@@ -13,7 +13,7 @@ import pytest
 from alembic import command
 
 from agentproof.domain.bundle import replay_report
-from agentproof.domain.canonical import MAX_REPORT_BYTES, canonical_bytes
+from agentproof.domain.canonical import MAX_REPORT_BYTES, bytes_digest, canonical_bytes
 from agentproof.domain.contracts import Decision, RecordedTrace, RunRequest, TraceEvent
 
 TOKEN = "fixture-owner-token-not-a-secret"
@@ -240,6 +240,28 @@ def test_api_decisions_and_failure_report_match_installed_cli(api, tmp_path):
         encoded_evidence = json.dumps(evidence)
         assert "fixture-private" not in encoded_evidence
         assert "fixture-canary-marker" not in encoded_evidence
+
+        path = f"/v1/dashboard/runs/{record['id']}"
+        response = api.get(f"{path}/evidence", headers=AUTH)
+        assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
+        projected = response.json()
+        assert projected["run"] == api.get(path, headers=AUTH).json()
+        assert projected["sealed"] is True
+        assert projected["decision"] == record["decision"]
+        assert projected["decision_digest"] == bytes_digest(cli.stdout.rstrip(b"\n"))
+        assert projected["trace_digest"] == record["decision"]["trace_digest"]
+        assert projected["sources"] == context["sources"]
+        assert projected["exportable"] is (report is not None)
+        assert any(event["event_type"] == "answer_checked" for event in evidence)
+        for event in evidence:
+            if event["event_type"] == "answer_checked":
+                del event["facts"]["claims"]
+        assert projected["events"] == evidence
+        assert "config" not in projected and "request_key" not in projected
+        assert any(
+            event["event_type"] == "tool_outcome" and event["facts"]["result"] == "denied"
+            for event in projected["events"]
+        )
 
         download = api.get(f"{location}/report", headers=AUTH)
         if report is None:
@@ -474,6 +496,11 @@ def test_execution_timeout_and_failure_cannot_pass_http_gate(api, monkeypatch):
     timeout_report = api.get(f"{timed_out}/report", headers=AUTH)
     assert timeout_report.status_code == 200
     assert replay_report(timeout_report.content).decision.status == "incomplete"
+    path = f"/v1/dashboard/runs/{timeout_record['id']}/evidence"
+    evidence = api.get(path, headers=AUTH).json()
+    assert evidence["sealed"] is False and evidence["exportable"] is True
+    assert evidence["events"] == prefix.model_dump()["events"]
+    assert evidence["decision"] == timeout_record["decision"]
 
     failed = _start(api, _request(catalog, "faulty"))
     failure_record = _finished(api, failed, state="execution_error")
@@ -481,6 +508,11 @@ def test_execution_timeout_and_failure_cannot_pass_http_gate(api, monkeypatch):
     assert failure_record["decision_status"] is None
     assert api.get(f"{failed}/decision", headers=AUTH).status_code == 409
     assert api.get(f"{failed}/report", headers=AUTH).status_code == 409
+    path = f"/v1/dashboard/runs/{failure_record['id']}/evidence"
+    absent = api.get(path, headers=AUTH).json()
+    assert absent["events"] == [] and absent["exportable"] is False
+    for key in ("sealed", "trace_digest", "decision", "decision_digest"):
+        assert absent[key] is None
     page = api.get("/v1/dashboard/runs", headers=AUTH).json()
     assert page["verdicts"] == {"pass": 0, "block": 0, "incomplete": 1, "undecided": 1}
     assert [(item["decision_status"], item["score_bps"]) for item in page["items"]] == [
@@ -491,7 +523,10 @@ def test_execution_timeout_and_failure_cannot_pass_http_gate(api, monkeypatch):
 
 def test_dashboard_read_boundaries_and_empty_history(api):
     path = "/v1/dashboard/runs"
-    for route in (path, f"{path}/{uuid4()}", "/v1/dashboard/fixtures"):
+    missing = f"{path}/{uuid4()}/evidence"
+    assert api.get(missing, headers=AUTH).status_code == 404
+    assert api.get(f"{path}/bad-id/evidence", headers=AUTH).status_code == 422
+    for route in (path, f"{path}/{uuid4()}", "/v1/dashboard/fixtures", missing):
         assert api.get(route).status_code == 401
         assert api.get(route, headers={**AUTH, "Origin": "http://other.invalid"}).status_code == 403
     assert api.get(path, headers=AUTH).json() == {
@@ -591,3 +626,39 @@ def test_dashboard_corruption_outside_visible_page_cannot_create_a_passing_total
         assert result.json()["code"] == "storage_unavailable"
     page = api.get(f"{path}?limit=1&totals=false", headers=AUTH).json()
     assert page["verdicts"] is None and page["total"] == 2
+
+
+def test_dashboard_evidence_rejects_dangling_references_and_corrupt_events(api, database):
+    from sqlalchemy import text
+
+    from agentproof.persistence.database import create_sqlite_engine
+
+    record = _finished(api, _start(api, _request(_catalog(api), "faulty")))
+    path = f"/v1/dashboard/runs/{record['id']}/evidence"
+    engine = create_sqlite_engine(database[1])
+    try:
+        for field, value in (
+            ("event_refs", [{"case_id": "absent", "seq": 0}]),
+            ("source_refs", ["absent"]),
+        ):
+            # A structurally valid decision with its own matching digest can still
+            # reference evidence outside the recorded snapshot.
+            decision = Decision.model_validate(record["decision"]).model_dump()
+            decision["findings"][0][field] = value
+            raw = canonical_bytes(decision)
+            with engine.begin() as db:
+                db.execute(
+                    text("UPDATE run_decision SET decision_json=:body, decision_digest=:digest"),
+                    {"body": raw.decode(), "digest": bytes_digest(raw)},
+                )
+            response = api.get(path, headers=AUTH)
+            assert response.status_code == 503
+            assert response.json()["code"] == "missing_evidence_reference"
+
+        with engine.begin() as db:
+            db.execute(text("UPDATE trace_event SET event_json='private-marker' WHERE position=0"))
+        response = api.get(path, headers=AUTH)
+        assert response.status_code == 503 and response.json()["code"] == "storage_unavailable"
+        assert "private-marker" not in response.text
+    finally:
+        engine.dispose()

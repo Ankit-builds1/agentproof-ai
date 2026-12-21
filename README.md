@@ -17,7 +17,7 @@ The reference fixture exits 0. The faulty fixture exits 1 and returns findings l
 
 The local API provides durable run admission and stores decisions with their traces. Use the Python SDK to register versions, submit runs, page through evidence and download failure reports. [Local API and SDK guide](docs/ap-05-local-api.md)
 
-The [local dashboard](docs/ap-06-foundation.md) shows verified release decisions and recent executions. Use **New run** to confirm a packaged Reference or Faulty fixture. Open **Runs** to filter the current page and select a run for its score, status and pinned revisions. The dashboard is for a trusted local owner.
+The [local dashboard](docs/ap-06-foundation.md) shows verified release decisions and recent executions for one trusted local owner. Use **New run** to record the packaged Reference and Faulty fixtures in turn. Open **Runs** to investigate findings in Trace Explorer, compare recorded tool decisions, and [export and replay a portable report](docs/ap-06-foundation.md#investigating-a-release).
 
 AgentProof AI's original code and documentation are licensed under [Apache-2.0](LICENSE). See the [licensing review](docs/licensing.md) for third-party components and assets.
 
