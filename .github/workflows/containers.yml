@@ -1,0 +1,67 @@
+name: Release containers
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: containers-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  release:
+    name: Container build and security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      AGENTPROOF_PORT: "3210"
+      COMPOSE_PROJECT_NAME: ap08verify
+      TRIVY: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24.14.0"
+          package-manager-cache: false
+      - name: Start both images from a fresh checkout
+        run: |
+          docker compose config -q
+          docker compose up --build -d --wait --wait-timeout 90
+          docker build -t ap08demo:verify .
+          docker run -d --name ap08demo --read-only --tmpfs /tmp:rw,nosuid,nodev,noexec \
+            --cap-drop ALL --security-opt no-new-privileges -e AGENTPROOF_MODE=demo \
+            -e PORT=10081 -e RENDER_EXTERNAL_HOSTNAME=agentproof-demo.onrender.com \
+            -p 127.0.0.1:3211:10081 ap08demo:verify
+          python -c 'from release.verify import ready; ready(3211)'
+      - name: Exercise the packaged dashboard and read-only demo
+        working-directory: frontend
+        run: |
+          npm ci --no-audit
+          npx --no-install playwright install --with-deps chromium
+          npx --no-install playwright test --config playwright.release.config.ts
+      - name: Verify storage, authority, child failure and shutdown
+        run: python -m release.verify
+      - name: Scan both exported images for vulnerabilities and secrets
+        run: |
+          mkdir "$RUNNER_TEMP/images"
+          docker run --rm -v ap08-scan-db:/root/.cache/trivy "$TRIVY" image --download-db-only --no-progress
+          for image in ap08verify-agentproof ap08demo:verify; do
+            name="${image%%:*}"
+            docker save -o "$RUNNER_TEMP/images/$name.tar" "$image"
+            docker run --rm --network none -v ap08-scan-db:/root/.cache/trivy \
+              -v "$RUNNER_TEMP/images:/scan:ro" "$TRIVY" image --input "/scan/$name.tar" \
+              --offline-scan --skip-db-update --skip-check-update --no-progress \
+              --scanners vuln,secret --list-all-pkgs --format json > "$RUNNER_TEMP/$name.json"
+          done
+          python -m release.scan "$RUNNER_TEMP/ap08verify-agentproof.json" "$RUNNER_TEMP/ap08demo.json"
+      - name: Remove disposable containers
+        if: always()
+        run: |
+          docker compose down --volumes
+          docker rm -f ap08demo
