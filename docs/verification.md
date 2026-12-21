@@ -19,9 +19,9 @@ Test registration with a nested config containing a fraction, `1.0`, an exponent
 
 ## Release readiness
 
-Use this checklist for each candidate. The [AP-06.6 integration record](../codex-evidence/03-build/ap-06-6/README.md) covers the local source build. Packaging and publication have separate gates.
+Use this checklist for each candidate. The [AP-06.6 integration record](../codex-evidence/03-build/ap-06-6/README.md) covers the local source build. The [AP-07 quality report](quality-automation.md#report-contract) tracks verification by source and tested commit. Packaging and publication have separate gates.
 
-- [ ] Match the reviewed commit to all five successful jobs in [Quality](../.github/workflows/quality.yml). Record any platform skips and verify coverage on a supported host.
+- [ ] Match the reviewed commit to all five successful checks in [Quality](../.github/workflows/quality.yml). Inspect the report job, downloaded JSON and Markdown for the same run and attempt. Record platform skips and verify coverage on a supported host.
 - [ ] Check the schema on a disposable database. Exercise CLI, SDK and API parity, error paths, interrupted execution, idempotent retries and incomplete evidence.
 - [ ] Run the [production dashboard suite](ap-06-foundation.md#verification-and-production-build). Verify real scores, references, comparison, byte-preserving export, offline replay, rejected tampering and unchanged history.
 - [ ] Inspect desktop and narrow layouts, keyboard focus, accessibility results, credential boundaries and sanitized artifacts. Record independent findings and fixes.

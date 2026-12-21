@@ -26,6 +26,8 @@ AP-03 exposes the same pure evaluator to the reference and faulty CLI profiles. 
 
 For dashboard changes, use the [dashboard verification commands](docs/ap-06-foundation.md#verification-and-production-build) from `frontend/`. Build before Playwright. Keep ports 3210 and 8210 free for its disposable services. Review captures for synthetic data only before adding evidence.
 
+For automation changes, run `uv run --locked python -m pytest tests/unit/test_quality_automation.py` and `uv run --locked python -m ci.reproduce`. Check the five producer jobs and the [quality report](docs/quality-automation.md) for the same source and tested commits. Keep decision pins under review.
+
 ## Definition of done
 
 Exercise the requested normal entry point and relevant failure paths. Inspect tool outputs before reporting results. Update docs and evidence with the commands, actual outcomes and acknowledged limitations. Record the active Codex model and effort when observable and request participant confirmation when unavailable. Link the real commit, PR and workflow artifacts when they exist.
