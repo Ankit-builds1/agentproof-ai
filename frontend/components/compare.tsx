@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, GitCompareArrows, ListFilter } from "lucide-react";
 import { compare, demoPair, type Difference, type Observation } from "../lib/compare";
 import { messages } from "../lib/connection";
+import { isDemo } from "../lib/mode";
 import type { Evidence, EventRef } from "../lib/evidence";
 import { readResult } from "../lib/run-client";
 import { isPage, validId, type Run } from "../lib/runs";
@@ -203,7 +204,7 @@ export function Compare() {
   const left=id("left"), right=id("right");
   return <div className="cmp">
     <div className="title flex flex-wrap justify-between gap-3">
-      <div><h1>Compare runs</h1><p>Choose two executions or find a fixture pair in the latest 50 runs.</p></div>
+      <div><h1>Compare runs</h1><p>{isDemo ? "Compare the Reference and Faulty fixtures." : "Choose two executions or find a fixture pair in the latest 50 runs."}</p></div>
       <DemoPair key={left+":"+right}/>
     </div>
     <div className="cmp-columns mb-4">
@@ -213,7 +214,7 @@ export function Compare() {
     {left && right && left!==right ? <Pair key={left+right} left={left} right={right}/> :
       <div className="panel notice"><GitCompareArrows size={32} className="text-blue-400"/>
         <h2>{left && left===right ? "Choose different runs" : "Select a pair to compare"}</h2>
-        <p>Review scores, findings and tool behavior side by side. You can record new fixtures in Runs.</p>
+        <p>Review scores, findings and tool behavior side by side.{!isDemo && " You can record new fixtures in Runs."}</p>
         <Link className="inner-link" href="/runs">Browse runs<ArrowUpRight size={15}/></Link>
       </div>}
   </div>;

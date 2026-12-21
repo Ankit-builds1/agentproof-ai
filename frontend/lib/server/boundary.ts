@@ -1,5 +1,6 @@
 import "server-only";
 import type { Failure } from "../connection";
+import { isDemo } from "../mode";
 import { ReadError } from "./backend";
 
 const statusCodes: Record<Failure, number> = {
@@ -64,9 +65,12 @@ export function guard(request: Request, kind: "read" | "page" | "submit" | "insp
   const origin = h.get("origin");
   const site = h.get("sec-fetch-site");
   const write = kind !== "read" && kind !== "page";
-  if (!/^(?:127\.0\.0\.1|localhost)(?::[1-9]\d{0,4})?$/.test(host)
+  if (isDemo && write) return failure("denied", 405);
+  const hosted = isDemo && host === process.env.RENDER_EXTERNAL_HOSTNAME
+    && /^[a-z0-9-]{1,63}\.onrender\.com$/.test(host);
+  if ((!hosted && !/^(?:127\.0\.0\.1|localhost)(?::[1-9]\d{0,4})?$/.test(host))
     || Number(host.split(":")[1]) > 65535
-    || ((origin !== null || write) && origin !== "http://" + host)
+    || ((origin !== null || write) && origin !== (hosted ? "https://" : "http://") + host)
     || (write ? site !== "same-origin" || h.get("x-agentproof-action") !== kind
       : site !== null && site !== "same-origin" && site !== "none")) return failure("denied");
   if (request.method !== (write ? "POST" : "GET")) return failure("denied", 405);

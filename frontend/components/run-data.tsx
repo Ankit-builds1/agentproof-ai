@@ -7,6 +7,7 @@ import { isPage, isRun, type Page, type Run } from "../lib/runs";
 import { messages } from "../lib/connection";
 import { useStatus } from "./status";
 import { NewRun } from "./new-run";
+import { isDemo } from "../lib/mode";
 
 export function useResource<T>(path: string, validate: (item:unknown) => item is T, active: (data:T)=>boolean) {
   const [resource,setResource] = useState<{path:string;result:Result<T>}>();
@@ -63,7 +64,7 @@ export function RunTitle({title,subtitle}:{title:string;subtitle:string}) {
     <div className="flex gap-2 items-center">
       <button className="btn refresh" aria-label="Refresh status" title="Refresh status" onClick={refresh}
         disabled={state.status === "loading"}><RefreshCw size={16}/></button>
-      <NewRun disabled={state.status !== "connected"}/>
+      {!isDemo && <NewRun disabled={state.status !== "connected"}/>}
     </div>
   </div>;
 }

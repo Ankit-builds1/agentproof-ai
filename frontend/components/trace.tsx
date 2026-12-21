@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { isDemo } from "../lib/mode";
 import {
   ArrowDownRight, ChevronDown, CircleDot, FileJson, GitCompare, ListChecks,
   ListTree, Search, ShieldCheck, ShieldQuestion, Wrench,
@@ -241,7 +242,7 @@ export function TraceExplorer() {
       <h1>Trace Explorer</h1>
       {id && <div className="flex gap-2">
         <Link className="btn" href={"/compare?left="+id}><GitCompare size={16}/>Compare runs</Link>
-        <Link className="btn" href={"/reports?id="+id}><FileJson size={16}/>Reports</Link>
+        {!isDemo && <Link className="btn" href={"/reports?id="+id}><FileJson size={16}/>Reports</Link>}
       </div>}
     </div>
     <RunPicker label="Run" value={id} onChange={value=>router.push(value ? "/trace?id="+encodeURIComponent(value) : "/trace")}/>

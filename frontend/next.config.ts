@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
+const demo = process.env.AGENTPROOF_MODE === "demo";
+const container = process.env.AGENTPROOF_CONTAINER === "1";
+if (container && !demo && process.env.AGENTPROOF_MODE !== "local") {
+  throw new Error("Choose local or demo when building the container.");
+}
+
 const config: NextConfig = {
+  output: container ? "standalone" : undefined,
+  // Bake the non-secret view into both bundles. A runtime flag cannot unlock a demo.
+  env: { AGENTPROOF_VIEW: demo ? "demo" : "local" },
+  images: { unoptimized: demo },
   poweredByHeader: false,
   devIndicators: false,
   logging: false,
