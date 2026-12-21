@@ -231,7 +231,12 @@ test("shows global counts across pages and filters only the current page", async
 });
 
 async function recordFromRuns(page:Page,request:APIRequestContext,profile:"Reference"|"Faulty") {
-  await page.getByRole("button",{name:"New run"}).press("Enter");
+  // Overview has the same trigger until the client-side transition commits.
+  await expect(page.getByRole("heading",{name:"Runs explorer"})).toBeVisible();
+  const trigger = page.getByRole("button",{name:"New run"});
+  await expect(trigger).toBeEnabled();
+  await trigger.press("Enter");
+  await expect(page.getByRole("dialog",{name:"New fixture run"})).toBeVisible();
   await page.getByRole("radio",{name:new RegExp(profile)}).check();
   const response = page.waitForResponse(r=>r.url().endsWith("/api/runs") && r.request().method()==="POST");
   await page.getByRole("button",{name:"Confirm run"}).press("Enter");
