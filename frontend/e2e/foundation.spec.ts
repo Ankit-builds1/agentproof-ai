@@ -226,3 +226,91 @@ test("shows global counts across pages and filters only the current page", async
   await expect(page).toHaveURL("/runs/" + ids[0]);
   await expect(page.getByText("Blocked", { exact: true })).toBeVisible();
 });
+
+async function evidenceCapture(page:Page,name:string) {
+  for (const [device,width,height] of [["desktop",1440,990],["mobile",390,844]] as const) {
+    await page.setViewportSize({width,height});
+    await page.evaluate(async()=>{await document.fonts.ready;window.scrollTo(0,0);});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await page.screenshot({path:"test-results/"+name+"-"+device+".png"});
+  }
+  await page.setViewportSize({width:1440,height:990});
+}
+
+test("investigates two real runs and replays the exported failure without changing history", async ({page,request})=>{
+  test.setTimeout(90000);
+  const a = await submitFixture(request,"reference");
+  const b = await submitFixture(request,"faulty");
+  const before = await history(request);
+  const path = "/api/runs/"+b.id;
+  const snapshot = async()=> (await request.get(path+"/evidence")).text();
+  const original = await snapshot();
+  const record = JSON.parse(original);
+  expect(record.run?.decision_status).toBe("block");
+  expect(original.includes('"claims"')).toBe(false);
+  expect((await request.get("/api/runs/"+a.id+"/report")).status()).toBe(409);
+
+  for (const {id} of [a,b]) {
+    await page.goto("/runs/"+id);
+    await page.getByRole("link",{name:"Explore trace"}).click();
+    await expect(page.getByRole("heading",{name:/Timeline/})).toBeVisible();
+    const finding = page.getByRole("button",{name:/Show evidence for/}).first();
+    const ref = await finding.locator("..").locator(".trace-refs button").first().innerText();
+    await finding.click();
+    const selected = page.locator(".trace-event[data-selected=true]");
+    await expect(selected.locator("button")).toHaveAttribute("aria-expanded","true");
+    await expect(selected.locator("dd").first()).toHaveText(ref);
+    if (id===a.id) {
+      await page.getByLabel("Event filter").selectOption("denied");
+      await expect(page.locator(".trace-event").first()).toContainText("Denied");
+    } else await evidenceCapture(page,"trace");
+  }
+  await page.getByRole("link",{name:"Compare runs",exact:true}).last().click();
+  await page.getByRole("button",{name:"Reference vs Faulty"}).click();
+  await expect(page.getByRole("region",{name:"Run A summary"})).toContainText(a.id);
+  await expect(page.getByRole("region",{name:"Run B summary"})).toContainText(b.id);
+  await evidenceCapture(page,"compare");
+  await page.getByRole("button",{name:"Tool activity"}).click();
+  const link = page.locator('main a[href*="&case="]').first();
+  const target = new URL(await link.getAttribute("href") ?? "",page.url()).searchParams;
+  await link.click();
+  await expect(page.locator(".trace-event[data-selected=true] dd").first()).toHaveText(target.get("case")+" #"+target.get("seq"));
+  await page.goBack();
+  await page.getByRole("link",{name:"Open report"}).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button",{name:"Download report"}).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toEqual(b.id+".agentproof.json");
+  const bytes = await (await import("node:fs/promises")).readFile(await file.path());
+  expect(bytes.equals(await (await request.get(path+"/report")).body())).toBe(true);
+  const choose = page.getByLabel("Choose report");
+  await choose.setInputFiles({name:file.suggestedFilename(),mimeType:"application/json",buffer:bytes});
+  await page.getByRole("button",{name:"Verify report"}).click();
+  await expect(page.getByText("Integrity verified")).toBeVisible();
+  await page.getByRole("button",{name:"Replay offline"}).click();
+  await expect(page.getByText("Replay reproduced")).toBeVisible();
+  await expect(page.locator(".rp-decision code")).toHaveText([record.decision_digest,record.decision_digest]);
+  await expect(page.locator(".rp-decision strong")).toHaveText(["BLOCKED","BLOCKED"]);
+  await evidenceCapture(page,"replay");
+  await page.getByRole("button",{name:"Clear"}).click();
+  const report = JSON.parse(bytes.toString());
+  report.payload.expected_decision.score_bps = 1;
+  const headers = {...submissionHeaders,"Content-Type":"application/json","X-AgentProof-Action":"replay"};
+  async function rejected(body:string,code:string) {
+    const result = await request.post("/api/reports/replay",{headers,data:body});
+    expect(result.status()).toBe(422);
+    expect(await result.json()).toEqual({status:"error",code});
+  }
+  await rejected(JSON.stringify(report),"report_invalid");
+  // This synthetic v1 export uses sorted ASCII keys and integer values.
+  const {createHash} = await import("node:crypto");
+  report.payload_digest = "sha256:"+createHash("sha256")
+    .update(JSON.stringify({payload:report.payload,schema_version:1})).digest("hex");
+  await rejected(JSON.stringify(report),"report_mismatch");
+  await rejected('{"schema_version":2}',"report_unsupported");
+  await rejected('{"schema_version":1,"schema_version":1}',"report_invalid");
+  await rejected("{","report_invalid");
+  expect(await history(request)).toEqual(before);
+  expect((await snapshot())===original).toBe(true);
+  expect((await page.content()).includes("dashboard-e2e-")).toBe(false);
+});
