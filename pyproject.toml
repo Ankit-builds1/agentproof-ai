@@ -20,11 +20,13 @@ agentproof = "agentproof.cli.run:main"
 [dependency-groups]
 dev = [
     "httpx<1",
+    "jsonschema==4.26.0",
     "mypy>=1.19,<2",
     "openapi-spec-validator==0.7.2",
     "pip-audit>=2.9,<3",
     "pytest>=9,<10",
     "pytest-cov>=7,<8",
+    "pyyaml==6.0.4",
     "ruff>=0.15,<1",
 ]
 
