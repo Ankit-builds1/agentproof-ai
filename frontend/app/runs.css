@@ -1,3 +1,9 @@
+.run-picker { display:flex; gap:6px; align-items:end; flex-wrap:wrap; min-width:0; }
+.run-picker label { flex:1; min-width:110px; font-size:12px; font-weight:650; color:#a8b8d1; }
+.run-picker select { display:block; margin-top:5px; width:100%; padding:0 10px; height:39px; border:1px solid #303e56; background:#0b1322; border-radius:8px; color:#e1eaff; font-size:13px; }
+.run-picker .btn { padding:0 9px; }
+.run-picker .btn:disabled { opacity:.45; cursor:default; }
+.run-picker p { width:100%; }
 .run-title .btn { white-space: nowrap; min-height: 40px; }
 .run-title .refresh { padding: 0 12px; }
 .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }

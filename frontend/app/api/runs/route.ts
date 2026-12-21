@@ -1,5 +1,5 @@
 import { backend, parseBody } from "../../../lib/server/backend";
-import { failure, guard, handled, reply } from "../../../lib/server/boundary";
+import { failure, guard, handled, readJsonBytes, reply } from "../../../lib/server/boundary";
 import { object, isPage, validId, validCursor } from "../../../lib/runs";
 
 export const dynamic = "force-dynamic";
@@ -26,42 +26,17 @@ export async function GET(request: Request) {
   }
 }
 
-const MAX_INPUT = 256;
-async function readSubmission(request: Request) {
-  const reader = request.body?.getReader();
-  if (!reader) return null;
-  let expired = false;
-  const timer = setTimeout(() => { expired = true; void reader.cancel().catch(() => undefined); }, 3000);
-  const chunks: Buffer[] = [];
-  let size = 0;
-  try {
-    while (true) {
-      const {value, done} = await reader.read();
-      if (expired) return failure("timeout", 408);
-      if (done) break;
-      size += value.length;
-      if (size > MAX_INPUT) {
-        void reader.cancel().catch(() => undefined);
-        return failure("invalid", 413);
-      }
-      chunks.push(Buffer.from(value));
-    }
-    return parseBody(Buffer.concat(chunks));
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 export async function POST(request: Request) {
   const denied = guard(request, "submit");
   if (denied) return denied;
-  const h = request.headers;
-  if (h.get("content-type") !== "application/json" || h.has("content-encoding")) return failure("invalid",415);
-  if (Number(h.get("content-length")) > MAX_INPUT) return failure("invalid",413);
-  const input = await readSubmission(request);
-  if (input instanceof Response) return input;
+  const bytes = await readJsonBytes(request, 256, 3000);
+  if (bytes instanceof Response) return bytes;
+  let input:unknown;
+  try {
+    input = parseBody(bytes);
+  } catch {
+    return failure("invalid");
+  }
   if (!object(input) || Object.keys(input).length !== 2 || !validId(input.request_key)
     || (input.fixture !== "reference" && input.fixture !== "faulty")) return failure("invalid");
   try {
