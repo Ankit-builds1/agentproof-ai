@@ -8,7 +8,7 @@ import { useState } from "react";
 import { StatusProvider, useStatus } from "./status";
 import { Guide } from "./guide";
 import metadata from "../package.json";
-import { ListChecks } from "lucide-react";
+import { ListChecks, Workflow, GitCompare, Files } from "lucide-react";
 
 function Brand() {
   return <div className="brand flex items-center gap-2.5">
@@ -25,6 +25,9 @@ function Brand() {
 const pages = [
   { href: "/", title: "Overview", Icon: LayoutGrid },
   { href: "/runs", title: "Runs", Icon: ListChecks },
+  { href: "/trace", title: "Trace Explorer", Icon: Workflow },
+  { href: "/compare", title: "Compare Runs", Icon: GitCompare },
+  { href: "/reports", title: "Reports", Icon: Files },
   { href: "/connection", title: "Connection", Icon: Cable },
 ];
 
