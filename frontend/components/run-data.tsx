@@ -18,6 +18,8 @@ export function useResource<T>(path: string, validate: (item:unknown) => item is
     const controller = new AbortController();
     const until = Date.now() + 75000;
     async function load() {
+      // Background tabs can resume a scheduled poll long after the deadline.
+      if (!live || Date.now() >= until) return;
       const signal = AbortSignal.any([controller.signal,AbortSignal.timeout(12000)]);
       const result = await readResult(path,validate,signal);
       if (!live) return;
