@@ -633,27 +633,43 @@ def test_dashboard_evidence_rejects_dangling_references_and_corrupt_events(api, 
 
     from agentproof.persistence.database import create_sqlite_engine
 
-    record = _finished(api, _start(api, _request(_catalog(api), "faulty")))
-    path = f"/v1/dashboard/runs/{record['id']}/evidence"
+    record = _finished(api, _start(api, _request(_catalog(api), "reference")))
+    assert record["decision_status"] == "pass"
+    _finished(api, _start(api, _request(_catalog(api), "faulty")))
+    detail = f"/v1/dashboard/runs/{record['id']}"
+    path = f"{detail}/evidence"
     engine = create_sqlite_engine(database[1])
     try:
         for field, value in (
             ("event_refs", [{"case_id": "absent", "seq": 0}]),
             ("source_refs", ["absent"]),
+            ("case_id", "absent"),
         ):
             # A structurally valid decision with its own matching digest can still
             # reference evidence outside the recorded snapshot.
             decision = Decision.model_validate(record["decision"]).model_dump()
             decision["findings"][0][field] = value
+            if field == "case_id":
+                decision["findings"][0]["event_refs"] = []
             raw = canonical_bytes(decision)
             with engine.begin() as db:
                 db.execute(
-                    text("UPDATE run_decision SET decision_json=:body, decision_digest=:digest"),
+                    text(
+                        "UPDATE run_decision SET decision_json=:body, decision_digest=:digest WHERE status='pass'"
+                    ),
                     {"body": raw.decode(), "digest": bytes_digest(raw)},
                 )
-            response = api.get(path, headers=AUTH)
-            assert response.status_code == 503
-            assert response.json()["code"] == "missing_evidence_reference"
+            for route in (
+                path,
+                detail,
+                "/v1/dashboard/runs?limit=1",
+                "/v1/dashboard/runs?totals=false",
+                "/v1/runs",
+                f"/v1/runs/{record['id']}/decision",
+            ):
+                response = api.get(route, headers=AUTH)
+                assert response.status_code == 503, route
+                assert response.json()["code"] == "missing_evidence_reference"
 
         with engine.begin() as db:
             db.execute(text("UPDATE trace_event SET event_json='private-marker' WHERE position=0"))

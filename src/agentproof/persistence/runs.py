@@ -171,15 +171,44 @@ def _read_trace(session: Session, row: RunRow, manifest: RunManifest) -> Recorde
         raise StorageUnavailable("Stored execution trace failed integrity verification") from None
 
 
+class MissingEvidenceReference(StorageUnavailable):
+    code = "missing_evidence_reference"
+
+
+def _check_references(
+    manifest: RunManifest, trace: RecordedTrace | None, decision: Decision | None
+) -> None:
+    """Resolve links within the same snapshot before publishing any verdict or total."""
+    if decision is None:
+        return
+    cases = {case.case_id for case in manifest.suite.cases}
+    sources = {fact.source_id for fact in manifest.suite.reference_facts}
+    positions = {(event.case_id, event.seq) for event in trace.events} if trace else set()
+    for finding in decision.findings:
+        if (
+            (finding.case_id is not None and finding.case_id not in cases)
+            or not sources.issuperset(finding.source_refs)
+            or any(
+                (ref.case_id, ref.seq) not in positions
+                or (finding.case_id is not None and ref.case_id != finding.case_id)
+                for ref in finding.event_refs
+            )
+        ):
+            raise MissingEvidenceReference("A finding references missing evidence")
+
+
 def _record(session: Session, row: RunRow) -> RunRecord:
     manifest = _manifest(row)
+    trace = _read_trace(session, row, manifest)
+    decision = _decision(session, row)
+    _check_references(manifest, trace, decision)
     return RunRecord(
         id=row.id,
         request_key=row.request_key,
         state=cast(RunState, row.state),
         manifest=manifest,
         manifest_digest=row.manifest_digest,
-        trace=_read_trace(session, row, manifest),
+        trace=trace,
         trace_digest=row.trace_digest,
         outcome=cast(ExecutionOutcome | None, row.outcome),
         created_at=row.created_at.replace(tzinfo=UTC),
@@ -187,7 +216,7 @@ def _record(session: Session, row: RunRow) -> RunRecord:
         agent_version_id=row.agent_version_id,
         suite_revision_id=row.suite_revision_id,
         policy_revision_id=row.policy_revision_id,
-        decision=_decision(session, row),
+        decision=decision,
     )
 
 
@@ -493,8 +522,9 @@ class RunStore:
                 or slot.ownership_token != token
             ):
                 raise Conflict("Execution reservation is not owned by this worker")
+            manifest = _manifest(row)
             if trace is not None:
-                validate_trace(_manifest(row), trace)
+                validate_trace(manifest, trace)
                 session.add_all(
                     [
                         TraceEventRow(
@@ -520,6 +550,7 @@ class RunStore:
                 decision = Decision.from_json(decision_raw)
                 if decision.manifest_digest != row.manifest_digest:
                     raise InvalidInput("Decision does not match the reserved manifest")
+                _check_references(manifest, trace, decision)
                 session.add(
                     RunDecisionRow(
                         run_id=run_id,
