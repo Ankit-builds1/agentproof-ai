@@ -1,0 +1,439 @@
+{
+  "1": {
+    "presence": "present",
+    "evidence": "Pinned Python manifest matches docker-library/repo-info for python:3.12-alpine3.25. Dockerfile fe8f639a under extra/docker/python pins the same source SHA-256 as other_sources/Python-3.12.16.tar.xz. Both exports have four APK database snapshots.",
+    "terms": "Alpine APK records and CPython notices",
+    "gap": "Obtain the original builder attestations and reconcile all overwritten layer files."
+  },
+  "2": {
+    "presence": "present",
+    "evidence": "The build copies only node from the Node stage. Both executable hashes match node-v24.24.0-linux-x64-musl.tar.xz from nodejs.org against extra/node/SHASUMS256.txt. SHA-256 of bin/node is 4b59b8e3f3fc8e01b0ae306bc62a5e1ab33f5dd3b37e48de6af0da6a75b7d5aa. See extra/docker/node at b2c4882e.",
+    "terms": "MIT and embedded license notices",
+    "gap": "The base filesystem is excluded. Verify static dependency choices and the upstream binary build."
+  },
+  "3": {
+    "presence": "build-only",
+    "evidence": "Dockerfile uses uv only in build stages. The emitted _virtualenv.py survives in both images and matches the uv source byte for byte. See record 70.",
+    "terms": "MIT OR Apache-2.0 and virtualenv notices",
+    "gap": "Review the separately delivered helper and virtualenv credits. Do not treat the build image as a shipped layer."
+  },
+  "4": {
+    "presence": "present",
+    "evidence": "The installed APK databases contain the generated marker but no F: file records for it. The CPython build creates this virtual dependency group.",
+    "terms": "No payload",
+    "gap": "Marker has no payload. Check individual dependencies separately."
+  },
+  "12": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1OJW/1NoHGX+JQJzVvsbbckZQvB8= in the final snapshot. runtime/ca-certificates/APKBUILD at 1c5642bff0a86736a8ae3a78f13977867add64ff supplies the build recipe and input hashes.",
+    "terms": "MPL-2.0 AND MIT",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": []
+  },
+  "13": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1aBKfNNh3rvkqGkksdsyLXQ1x7vQ= in the final snapshot. runtime/ca-certificates/APKBUILD at 1c5642bff0a86736a8ae3a78f13977867add64ff supplies the build recipe and input hashes.",
+    "terms": "MPL-2.0 AND MIT",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": []
+  },
+  "15": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1KRZ0gS+lnWwf9vW+r++87ckARK4= in the final snapshot. runtime/keyutils/APKBUILD at 8bac74716d06c84627ab02d101fd9d2bafd0a34c supplies the build recipe and input hashes.",
+    "terms": "GPL-2.0-or-later AND LGPL-2.0-or-later",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "runtime/keyutils/keyutils-1.6.3.tar.gz/keyutils-1.6.3/LICENCE.GPL",
+      "runtime/keyutils/keyutils-1.6.3.tar.gz/keyutils-1.6.3/LICENCE.LGPL"
+    ]
+  },
+  "17": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1qRAiF6isYFw/6cgJURbZJLENb/I= in the final snapshot. runtime/krb5/APKBUILD at e3d2f63c085ac86c72f0f80c87e133f0145a768b supplies the build recipe and input hashes.",
+    "terms": "MIT",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "runtime/krb5/krb5-1.22.5.tar.gz/krb5-1.22.5/NOTICE"
+    ]
+  },
+  "20": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1YEzzYdooGAJ8tCoEJ03XUEAMukw= in the final snapshot. runtime/e2fsprogs/APKBUILD at 8683a6972cb245fbbdb535dad6435a9930bb9374 supplies the build recipe and input hashes.",
+    "terms": "GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "runtime/e2fsprogs/e2fsprogs-1.47.4.tar.gz/e2fsprogs-1.47.4/NOTICE"
+    ]
+  },
+  "23": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1fNXq2vKXnnXZbbKQ81QCJP1kg8s= in the final snapshot. runtime/gcc/APKBUILD at 21530a8b7b00b34c648a6b3744d461f32203a885 supplies the build recipe and input hashes.",
+    "terms": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": []
+  },
+  "29": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1bXjiamZZcnIP6dDM34g5BxHr7UI= in the final snapshot. runtime/gcc/APKBUILD at 21530a8b7b00b34c648a6b3744d461f32203a885 supplies the build recipe and input hashes.",
+    "terms": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": []
+  },
+  "30": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1VoWwYCTj6nep4uSoTnb2QjJGso4= in the final snapshot. runtime/libtirpc/APKBUILD at 4519a8c0bafdd843397d13a9146c906ff64a6c2f supplies the build recipe and input hashes.",
+    "terms": "BSD-3-Clause",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "runtime/libtirpc/libtirpc-1.3.5.tar.bz2/libtirpc-1.3.5/COPYING"
+    ]
+  },
+  "31": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q163K/FF/5qxMh9X2r5FnW1Tyzb10= in the final snapshot. runtime/libtirpc/APKBUILD at 4519a8c0bafdd843397d13a9146c906ff64a6c2f supplies the build recipe and input hashes.",
+    "terms": "BSD-3-Clause",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "runtime/libtirpc/libtirpc-1.3.5.tar.bz2/libtirpc-1.3.5/COPYING"
+    ]
+  },
+  "32": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1bgpzqLcOUZdyvPWIkbmGQHKnUkA= in the final snapshot. runtime/util-linux/APKBUILD at 087ea48145e24307010ba91f403c5ff8f402568c supplies the build recipe and input hashes.",
+    "terms": "BSD-3-Clause",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "runtime/util-linux/util-linux-2.42.4.tar.xz/util-linux-2.42.4/libuuid/COPYING",
+      "runtime/util-linux/util-linux-2.42.4.tar.xz/util-linux-2.42.4/COPYING"
+    ]
+  },
+  "34": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1VPLhJlEs16glt3PVwsn8AmZb1OI= in the final snapshot. runtime/musl/APKBUILD at 68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac supplies the build recipe and input hashes.",
+    "terms": "MIT",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "runtime/musl/musl-1.2.6.tar.gz/musl-1.2.6/COPYRIGHT"
+    ]
+  },
+  "35": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1PqA0zPLDOpESxGDH2/VujEtCBx4= in the final snapshot. runtime/musl/APKBUILD at 68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac supplies the build recipe and input hashes.",
+    "terms": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "runtime/musl/musl-1.2.6.tar.gz/musl-1.2.6/COPYRIGHT"
+    ]
+  },
+  "41": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1JzZRnBPEGt14rIQs6bAQ1KB6/0g= in the final snapshot. runtime/tzdata/APKBUILD at 99b2eee03e7395355bbab078555618a88b3c47b9 supplies the build recipe and input hashes.",
+    "terms": "Public-Domain",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "runtime/tzdata/tzcode2026f.tar.gz/LICENSE",
+      "runtime/tzdata/tzdata2026f.tar.gz/LICENSE"
+    ]
+  },
+  "42": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1mb7ge1uzPphN7Akijc4BpdE6c5c= in the final snapshot. runtime/xz/APKBUILD at 9d880e4d52b41141cc81ecd3e4ad39d7eb607923 supplies the build recipe and input hashes.",
+    "terms": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "runtime/xz/xz-5.8.5.tar.gz/xz-5.8.5/COPYING",
+      "runtime/xz/xz-5.8.5.tar.gz/xz-5.8.5/COPYING.0BSD",
+      "runtime/xz/xz-5.8.5.tar.gz/xz-5.8.5/COPYING.LGPLv2.1"
+    ]
+  },
+  "46": {
+    "presence": "present",
+    "evidence": "Both exported APK databases match Q1f+SXIY1CMaQIL/9JgE94YGRJdSU= in the earlier snapshot. superseded/krb5/APKBUILD at 845d5e7140046f2a47c699b79e8d98b3983c9dce supplies the build recipe and input hashes.",
+    "terms": "MIT",
+    "gap": "Confirm installed file terms against headers, recipe patches and exact build and installation inputs. Package metadata alone does not determine file-level grants.",
+    "supplement": [
+      "superseded/krb5/krb5-1.22.4.tar.gz/krb5-1.22.4/NOTICE"
+    ]
+  },
+  "96": {
+    "presence": "present",
+    "evidence": "uv.lock SHA-256 verified for greenlet-3.5.6-cp312-cp312-musllinux_1_2_x86_64.whl. Matched 100 non-RECORD members byte for byte under site-packages in each target. greenlet.h is relocated to include/site/python3.12/greenlet. An identical copy is also in the package.",
+    "terms": "MIT AND PSF-2.0",
+    "gap": "Compare the supplier's compiler flags, C/C++ or Rust inputs, repair steps and vendored changes against the sdist. Matching the wheel does not prove a source rebuild."
+  },
+  "103": {
+    "presence": "present",
+    "evidence": "uv.lock SHA-256 verified for pydantic_core-2.50.5-cp312-cp312-musllinux_1_1_x86_64.whl. Matched 11 non-RECORD members byte for byte under site-packages in each target.",
+    "terms": "MIT",
+    "gap": "Compare the supplier's compiler flags, C/C++ or Rust inputs, repair steps and vendored changes against the sdist. Matching the wheel does not prove a source rebuild."
+  },
+  "105": {
+    "presence": "present",
+    "evidence": "uv.lock SHA-256 verified for sqlalchemy-2.0.58-cp312-cp312-musllinux_1_2_x86_64.whl. Matched 275 non-RECORD members byte for byte under site-packages in each target.",
+    "terms": "MIT",
+    "gap": "Compare the supplier's compiler flags, C/C++ or Rust inputs, repair steps and vendored changes against the sdist. Matching the wheel does not prove a source rebuild."
+  },
+  "112": {
+    "presence": "present",
+    "evidence": "Both images match native-verified.json for libgcc_s-f685abf1.so.1. Original executable sections matched. Changed ELF metadata: .dynsym, .dynstr, .dynamic, .symtab. Source candidate: other_sources/gcc-12.4.0.tar.xz.",
+    "terms": "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "gap": "Reproduce wheel repair, identify all toolchain patches and document exception eligibility and library-source delivery."
+  },
+  "113": {
+    "presence": "present",
+    "evidence": "Both images match native-verified.json for libgcc_s-0cd532bd.so.1. Original executable sections matched. Changed ELF metadata: .dynsym, .dynstr, .dynamic. Source candidate: greenlet/gcc/APKBUILD.",
+    "terms": "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "gap": "Reproduce wheel repair, identify all toolchain patches and document exception eligibility and library-source delivery."
+  },
+  "114": {
+    "presence": "present",
+    "evidence": "Both images match native-verified.json for libstdc++-5d72f927.so.6.0.33. Original executable sections matched. Changed ELF metadata: .dynsym, .dynstr, .gnu.version_r, .dynamic. Source candidate: greenlet/gcc/APKBUILD.",
+    "terms": "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "gap": "Reproduce wheel repair, identify all toolchain patches and document exception eligibility and library-source delivery."
+  },
+  "49": {
+    "presence": "present",
+    "evidence": "CPython 3.12.16 built with GCC 15.2.0. Both images contain libpython3.12.so.1.0. The candidate recipe enables shared libraries, LTO on amd64 and ensurepip.",
+    "terms": "PSF-2.0 and incorporated software terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "50": {
+    "presence": "present",
+    "evidence": "Both images contain _random.cpython-312-x86_64-linux-musl.so. CPython attributes the Mersenne Twister implementation in that module.",
+    "terms": "See CPython Mersenne Twister terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "51": {
+    "presence": "unknown",
+    "evidence": "Both packages contain _socket. The WIDE fallback routines depend on configure results. The extension's presence does not identify the selected implementation.",
+    "terms": "See CPython Sockets terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "52": {
+    "presence": "absent",
+    "evidence": "No test/support/asynchat.py or asyncore.py under the shipped stdlib in either layer set. The base recipe prunes test directories.",
+    "terms": "See CPython Asynchronous socket services terms",
+    "gap": "No payload at those stdlib paths. Retain the original compilation of notices."
+  },
+  "53": {
+    "presence": "present",
+    "evidence": "http/cookies.py matches the CPython archive byte for byte in both targets.",
+    "terms": "See CPython Cookie management terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "54": {
+    "presence": "present",
+    "evidence": "trace.py matches the CPython archive byte for byte in both targets.",
+    "terms": "See CPython Execution tracing terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "55": {
+    "presence": "present",
+    "evidence": "uu.py matches the CPython archive byte for byte in both targets.",
+    "terms": "See CPython UUencode and UUdecode functions terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "56": {
+    "presence": "present",
+    "evidence": "xmlrpc/client.py matches the CPython archive byte for byte in both targets.",
+    "terms": "See CPython XML Remote Procedure Calls terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "57": {
+    "presence": "absent",
+    "evidence": "No test/test_epoll.py under the shipped stdlib in either layer set. The base recipe prunes test directories.",
+    "terms": "See CPython test_epoll terms",
+    "gap": "No payload at those stdlib paths. Retain the original compilation of notices."
+  },
+  "58": {
+    "presence": "unknown",
+    "evidence": "The Linux select module does not export kqueue. Source is conditional. Absence of an export is insufficient to exclude all code.",
+    "terms": "See CPython Select kqueue terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "59": {
+    "presence": "unknown",
+    "evidence": "sys.hash_info reports siphash13. The upstream Python/pyhash.c contains SipHash-derived work. Exact retained SipHash24 code is unknown.",
+    "terms": "See CPython SipHash24 terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "60": {
+    "presence": "unknown",
+    "evidence": "Python/dtoa.c is a candidate via libpython. Check PY_SHORT_FLOAT_REPR and the final object list.",
+    "terms": "See CPython strtod and dtoa terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "61": {
+    "presence": "present",
+    "evidence": "Runtime ssl reported OpenSSL 3.5.10. Both images contain usr/lib/libcrypto.so.3. Inspect runtime/openssl separately.",
+    "terms": "Apache-2.0 plus CPython notices",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "62": {
+    "presence": "present",
+    "evidence": "The pyexpat module reports expat_2.9.0. Match individual patches to Modules/expat.",
+    "terms": "See CPython expat terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "63": {
+    "presence": "present",
+    "evidence": "Both images carry _ctypes and usr/lib/libffi.so.8.5.3. See runtime/libffi for the APK source version. The appendix alone cannot prove a bundled copy.",
+    "terms": "MIT plus CPython notices",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "64": {
+    "presence": "present",
+    "evidence": "The zlib extension reports runtime 1.4. See runtime/zlib for the Alpine implementation.",
+    "terms": "Zlib plus CPython notices",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "65": {
+    "presence": "unknown",
+    "evidence": "CPython credits cfuhash in the tracemalloc hash table. No final linker map identifies the retained objects.",
+    "terms": "See CPython cfuhash terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "66": {
+    "presence": "present",
+    "evidence": "The _decimal extension reports libmpdec 2.5.1. Check retained bundled files against the CPython source.",
+    "terms": "See CPython libmpdec terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "67": {
+    "presence": "absent",
+    "evidence": "No test/xmltestdata directory under the shipped stdlib in either image. The recipe prunes tests.",
+    "terms": "See CPython W3C C14N test suite terms",
+    "gap": "No payload at those stdlib paths. Retain the original compilation of notices."
+  },
+  "68": {
+    "presence": "present",
+    "evidence": "The audioop extension is present in both exports. The CPython grant identifies its SoX-derived implementation.",
+    "terms": "See CPython Audioop terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "69": {
+    "presence": "unknown",
+    "evidence": "Both exports contain _asyncio. The CPython appendix credits uvloop-derived portions. The exact retained portions need a file comparison.",
+    "terms": "See CPython asyncio terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "70": {
+    "presence": "present",
+    "evidence": "Both _virtualenv.py files exactly match crates/uv-virtualenv/src/_virtualenv.py in extra/uv/0.11.12.tar.gz. SHA-256 6cf30c56faf2a55228914dbbd17f8088ed371ebb08f5e7fa6fd931f913fcaf1d.",
+    "terms": "MIT OR Apache-2.0 plus virtualenv terms",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "71": {
+    "presence": "present",
+    "evidence": "Both ensurepip wheels match the CPython archive at SHA-256 c46efd13b6aa8279f33f2864459c8ce587ea6a1a59ee20de055868d8f7688f7f. Removing installed pip does not remove this wheel or the earlier layer.",
+    "terms": "MIT",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "76": {
+    "presence": "present",
+    "evidence": "The verified ensurepip wheel includes pip/_vendor/packaging. Its vendor manifest pins 24.2.",
+    "terms": "Apache-2.0 OR BSD-2-Clause",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "82": {
+    "presence": "present",
+    "evidence": "The verified ensurepip wheel includes pip/_vendor/urllib3. The vendor source and patch history require comparison.",
+    "terms": "MIT",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "87": {
+    "presence": "present",
+    "evidence": "The embedded pip wheel includes pkg_resources from setuptools. This establishes a subset, not the whole setuptools distribution.",
+    "terms": "MIT",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "110": {
+    "presence": "unknown",
+    "evidence": "The setuptools source contains the wheel credit. No /wheel/ package was found inside the ensurepip wheel. Check separately for code folded into other files.",
+    "terms": "MIT",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "111": {
+    "presence": "present",
+    "evidence": "The embedded pip/_vendor/urllib3/packages/six.py declares __version__ 1.16.0. Keep the file header.",
+    "terms": "See vendored six.py header",
+    "gap": "Review the referenced source headers, inherited modifications and component selection. Retain upstream credits pending that comparison."
+  },
+  "613": {
+    "presence": "present",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for cairo. Runtime or feature strings support inclusion in both libvips copies. This does not verify the exact source revision.",
+    "terms": "Cairo source offers LGPL 2.1 or MPL 1.1. Packaged notice references MPL 1.1.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "1c767308174337a74694da0f3ec069c271452163a1ef4540964c50c301f157d4"
+  },
+  "615": {
+    "presence": "present",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for exif. Runtime or feature strings support inclusion in both libvips copies. This does not verify the exact source revision.",
+    "terms": "LGPL-2.0-or-later in sample header, LGPL 2.1 in COPYING, LGPLv3 in packaging.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "4a055ed6575e61ca46c3172be3c753cc16c9becd0f99ec71d58dd0e471476c0c"
+  },
+  "620": {
+    "presence": "unknown",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for fribidi. Recipe input without conclusive object evidence.",
+    "terms": "LGPLv3 per packaged attribution, subject to source-file review.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f"
+  },
+  "621": {
+    "presence": "present",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for glib. Runtime or feature strings support inclusion in both libvips copies. This does not verify the exact source revision.",
+    "terms": "Check GLib's LGPL 2.1 grants and file-specific exceptions before applying packaged LGPLv3.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "f1bd54b70a58aabd408adf9bb48c5e9e2dfa7894c4c5be26ba508f088a704dcf"
+  },
+  "623": {
+    "presence": "present",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for heif. Runtime or feature strings support inclusion in both libvips copies. This does not verify the exact source revision.",
+    "terms": "LGPLv3 per packaged attribution, subject to source-file review.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475"
+  },
+  "627": {
+    "presence": "present",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for mozjpeg. Runtime or feature strings support inclusion in both libvips copies. This does not verify the exact source revision.",
+    "terms": "Mixed IJG, zlib and BSD scopes. Preserve acknowledgments.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "b680167bd5d9afebdd576a12f8c49d2c9066a3b92ef96a2b2c5f7829b8600fe5"
+  },
+  "628": {
+    "presence": "present",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for pango. Runtime or feature strings support inclusion in both libvips copies. This does not verify the exact source revision.",
+    "terms": "LGPLv3 per packaged attribution, subject to source-file review.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a"
+  },
+  "631": {
+    "presence": "unknown",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for proxy_libintl. Recipe input without conclusive object evidence.",
+    "terms": "LGPLv3 per packaged attribution, subject to source-file review.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "f7a1cbd7579baaf575c66f9d99fb6295e9b0684a28b095967cfda17857595303"
+  },
+  "632": {
+    "presence": "present",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for rsvg. Runtime or feature strings support inclusion in both libvips copies. This does not verify the exact source revision.",
+    "terms": "LGPLv3 per packaged attribution, subject to source-file review.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "31f07d9350dad3f8964fd613c31309ac160fdef13dfac59df6fd082de78d6e8f"
+  },
+  "635": {
+    "presence": "present",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for vips. Runtime or feature strings support inclusion in both libvips copies. This does not verify the exact source revision.",
+    "terms": "LGPLv3 per packaged attribution, subject to source-file review.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "7871fc98498d90879d866b7de46cb52209dc859de7662dd6f596e7b0ff95014b"
+  },
+  "639": {
+    "presence": "present",
+    "evidence": "See native-relink.md and relocation/native-inputs.json for vips. Runtime or feature strings support inclusion in both libvips copies. This does not verify the exact source revision.",
+    "terms": "MIT License per packaged attribution, subject to source-file review.",
+    "gap": "Identify exact retained objects and terms. Verify modified full relink with the original build scripts, flags, dependencies and application objects.",
+    "sha256": "7871fc98498d90879d866b7de46cb52209dc859de7662dd6f596e7b0ff95014b"
+  }
+}

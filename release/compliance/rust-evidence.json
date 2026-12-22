@@ -1,0 +1,1570 @@
+{
+  "115": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain ahash-0.8.12/src/random_state.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/ahash/ahash-0.8.12.crate",
+    "sha256": "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
+  },
+  "116": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Both Pydantic Core ELFs retain aho-corasick-1.1.3/src/util/remapper.rs.",
+    "terms": "Unlicense OR MIT. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/aho-corasick/aho-corasick-1.1.3.crate",
+    "sha256": "8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916"
+  },
+  "117": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/arrayvec/arrayvec-0.7.8.crate",
+    "sha256": "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
+  },
+  "118": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/autocfg/autocfg-1.3.0.crate",
+    "sha256": "0c4b4d0bd25bd0b74681c0ad21497610ce1b7c91b1022cd21c80c6fbdd9476b0"
+  },
+  "119": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain base64-0.23.1/src/encode.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/base64/base64-0.23.1.crate",
+    "sha256": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+  },
+  "120": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/bitflags/bitflags-2.9.1.crate",
+    "sha256": "1b8e56985ec62d17e9c1001dc89c88ecd7dc08e47eba5ec7c29c7b5eeecde967"
+  },
+  "122": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/bumpalo/bumpalo-3.19.0.crate",
+    "sha256": "46c5e41b57b8bba42a04676d81cb89e9ee8e859a1a66f80a5a72e1cb76b34d43"
+  },
+  "123": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.0.crate",
+    "sha256": "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+  },
+  "124": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. The crate manifest specifies a procedural macro. Generated output still needs review. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/displaydoc/displaydoc-0.2.5.crate",
+    "sha256": "97369cbbc041bc366949bc74d34658d6cda5621039731c6310521892a3a20ae0"
+  },
+  "125": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. The crate manifest specifies a procedural macro. Generated output still needs review. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/enum_dispatch/enum_dispatch-0.3.13.crate",
+    "sha256": "aa18ce2bc66555b3218614519ac839ddb759a7d6720732f979ef8d13be147ecd"
+  },
+  "126": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/equivalent/equivalent-1.0.3.crate",
+    "sha256": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
+  },
+  "128": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/form_urlencoded/form_urlencoded-1.2.2.crate",
+    "sha256": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+  },
+  "130": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/getrandom/getrandom-0.3.3.crate",
+    "sha256": "26145e563e54f2cadc477553f1ec5ee650b00862f0a58bcd12cbdc5f0ea2d2f4"
+  },
+  "131": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain hashbrown-0.17.1/src/raw.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.17.1.crate",
+    "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+  },
+  "132": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/heck/heck-0.5.0.crate",
+    "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+  },
+  "133": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain hex-0.4.3/src/lib.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/hex/hex-0.4.3.crate",
+    "sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+  },
+  "144": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain idna-1.1.0/src/uts46.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/idna/idna-1.1.0.crate",
+    "sha256": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de"
+  },
+  "145": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/idna_adapter/idna_adapter-1.2.0.crate",
+    "sha256": "daca1df1c957320b2cf139ac61e7bd64fed304c5040df000a745aa1de3b4ef71"
+  },
+  "146": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain indexmap-2.14.0/src/map.rs.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/indexmap/indexmap-2.14.0.crate",
+    "sha256": "d466e9454f08e4a911e14806c24e16fba1b4c121d1ea474396f396069cf949d9"
+  },
+  "147": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/itoa/itoa-1.0.11.crate",
+    "sha256": "49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b"
+  },
+  "149": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/js-sys/js-sys-0.3.77.crate",
+    "sha256": "1cfaf33c695fc6e08064efbc1f72ec937429614f25eef83af942d0e227c3a28f"
+  },
+  "150": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Both Pydantic Core ELFs retain lexical-parse-float-1.0.6/src/slow.rs.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/lexical-parse-float/lexical-parse-float-1.0.6.crate",
+    "sha256": "52a9f232fbd6f550bc0137dcb5f99ab674071ac2d690ac69704593cb4abbea56"
+  },
+  "151": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/lexical-parse-integer/lexical-parse-integer-1.0.6.crate",
+    "sha256": "9a7a039f8fb9c19c996cd7b2fcce303c1b2874fe1aca544edc85c4a5f8489b34"
+  },
+  "152": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/lexical-util/lexical-util-1.0.7.crate",
+    "sha256": "2604dd126bb14f13fb5d1bd6a66155079cb9fa655b37f875b3a742c705dbed17"
+  },
+  "153": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/libc/libc-0.2.185.crate",
+    "sha256": "52ff2c0fe9bc6cb6b14a0592c2ff4fa9ceb83eea9db979b0487cd054946a2b8f"
+  },
+  "155": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/log/log-0.4.27.crate",
+    "sha256": "13dc2df351e3202783a1fe0d44375f7295ffb4049267b0f3018346dc122a1d94"
+  },
+  "157": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Both Pydantic Core ELFs retain memchr-2.7.4/src/memmem/searcher.rs.",
+    "terms": "Unlicense OR MIT. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/memchr/memchr-2.7.4.crate",
+    "sha256": "78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3"
+  },
+  "158": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain num-bigint-0.4.6/src/bigint/shift.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/num-bigint/num-bigint-0.4.6.crate",
+    "sha256": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9"
+  },
+  "159": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Both Pydantic Core ELFs retain num-integer-0.1.46/src/roots.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/num-integer/num-integer-0.1.46.crate",
+    "sha256": "7969661fd2958a5cb096e56c8e1ad0444ac2bbcd0061bd28660485a44879858f"
+  },
+  "160": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/num-traits/num-traits-0.2.19.crate",
+    "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+  },
+  "161": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Both Pydantic Core ELFs retain once_cell-1.21.3/src/imp_std.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/once_cell/once_cell-1.21.3.crate",
+    "sha256": "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d"
+  },
+  "162": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain percent-encoding-2.3.2/src/lib.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/percent-encoding/percent-encoding-2.3.2.crate",
+    "sha256": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+  },
+  "163": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/portable-atomic/portable-atomic-1.6.0.crate",
+    "sha256": "7170ef9988bc169ba16dd36a7fa041e5c4cbeb6a35b76d4c03daded371eae7c0"
+  },
+  "164": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.107.crate",
+    "sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+  },
+  "165": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain pyo3-0.30.1/src/conversion.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/pyo3/pyo3-0.30.1.crate",
+    "sha256": "229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4"
+  },
+  "166": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct build dependency in Pydantic Core Cargo.toml. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.30.1.crate",
+    "sha256": "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700"
+  },
+  "167": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Both Pydantic Core ELFs retain pyo3-ffi-0.30.1/src/lib.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/pyo3-ffi/pyo3-ffi-0.30.1.crate",
+    "sha256": "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4"
+  },
+  "168": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. The crate manifest specifies a procedural macro. Generated output still needs review. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.30.1.crate",
+    "sha256": "c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60"
+  },
+  "169": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.30.1.crate",
+    "sha256": "38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b"
+  },
+  "170": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/quote/quote-1.0.44.crate",
+    "sha256": "21b2ebcf727b7760c461f091f9f0f539b77b8e87f2fd88131e7f1b433b3cece4"
+  },
+  "171": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0 OR LGPL-2.1-or-later. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/r-efi/r-efi-5.2.0.crate",
+    "sha256": "74765f6d916ee2faa39bc8e68e4f3ed8949b48cccdac59983d287a7cb71ce9c5"
+  },
+  "173": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain regex-1.13.1/src/builders.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/regex/regex-1.13.1.crate",
+    "sha256": "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
+  },
+  "174": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Both Pydantic Core ELFs retain regex-automata-0.4.18/src/util/pool.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/regex-automata/regex-automata-0.4.18.crate",
+    "sha256": "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"
+  },
+  "175": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Both Pydantic Core ELFs retain regex-syntax-0.8.11/src/hir/mod.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/regex-syntax/regex-syntax-0.8.11.crate",
+    "sha256": "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
+  },
+  "176": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde/serde-1.0.229.crate",
+    "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+  },
+  "177": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde_core/serde_core-1.0.229.crate",
+    "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+  },
+  "178": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. The crate manifest specifies a procedural macro. Generated output still needs review. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde_derive/serde_derive-1.0.229.crate",
+    "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+  },
+  "179": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain serde_json-1.0.151/src/read.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde_json/serde_json-1.0.151.crate",
+    "sha256": "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+  },
+  "180": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain smallvec-1.16.2/src/lib.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/smallvec/smallvec-1.16.2.crate",
+    "sha256": "f9395f0f0eee849a9b707b2f06bb92a6a422090e2123bb2ef8e87a0e61892a8e"
+  },
+  "182": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/stable_deref_trait/stable_deref_trait-1.2.0.crate",
+    "sha256": "a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3"
+  },
+  "185": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/syn/syn-2.0.82.crate",
+    "sha256": "83540f837a8afc019423a8edb95b52a8effe46957ee402287f4292fae35be021"
+  },
+  "186": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/syn/syn-3.0.6.crate",
+    "sha256": "8593e8e72159ed2257d083c7a454a85cbf854f37a0966d8d483aff8c8a3ebcee"
+  },
+  "191": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "(MIT OR Apache-2.0) AND Unicode-DFS-2016. Retain all terms pending option review. Keep the separate Unicode grant under either option.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.12.crate",
+    "sha256": "3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b"
+  },
+  "192": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain url-2.5.8/src/parser.rs.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/url/url-2.5.8.crate",
+    "sha256": "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+  },
+  "193": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/utf16_iter/utf16_iter-1.0.5.crate",
+    "sha256": "c8232dd3cdaed5356e0f716d285e4b40b932ac434100fe9b7e0e8e935b9e6246"
+  },
+  "194": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/utf8_iter/utf8_iter-1.0.4.crate",
+    "sha256": "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be"
+  },
+  "195": {
+    "presence": "present",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct dependency in Pydantic Core Cargo.toml. Both Pydantic Core ELFs retain uuid-1.23.4/src/error.rs.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/uuid/uuid-1.23.4.crate",
+    "sha256": "bf80a72845275afea99e7f2b434723d3bc7e38470fcd1c7ed39a599c73319a53"
+  },
+  "196": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. Direct build dependency in Pydantic Core Cargo.toml. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/version_check/version_check-0.9.5.crate",
+    "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+  },
+  "197": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasi/wasi-0.14.2+wasi-0.2.4.crate",
+    "sha256": "9683f9a5a998d873c0d21fcbe3c083009670149a8fab228644b8bd36b2c48cb3"
+  },
+  "198": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasm-bindgen/wasm-bindgen-0.2.100.crate",
+    "sha256": "1edc8929d7499fc4e8f0be2262a241556cfc54a0bea223790e71446f2aab1ef5"
+  },
+  "199": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasm-bindgen-backend/wasm-bindgen-backend-0.2.100.crate",
+    "sha256": "2f0a0651a5c2bc21487bde11ee802ccaf4c51935d0d3d42a6101f98161700bc6"
+  },
+  "200": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. The crate manifest specifies a procedural macro. Generated output still needs review. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasm-bindgen-macro/wasm-bindgen-macro-0.2.100.crate",
+    "sha256": "7fe63fc6d09ed3792bd0897b314f53de8e16568c2b3f7982f468c0bf9bd0b407"
+  },
+  "201": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasm-bindgen-macro-support/wasm-bindgen-macro-support-0.2.100.crate",
+    "sha256": "8ae87ea40c9f689fc23f209965b6fb8a99ad69aeeb0231408be24920604395de"
+  },
+  "202": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasm-bindgen-shared/wasm-bindgen-shared-0.2.100.crate",
+    "sha256": "1a05d73b933a847d6cccdda8f838a22ff101ad9bf93e33684f39c1f5f0eece3d"
+  },
+  "203": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:543-570.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wit-bindgen-rt/wit-bindgen-rt-0.39.0.crate",
+    "sha256": "6f42320e61fe2cfd34354ecb597f86f413484a798ba44a8ca1165c58d42da6c1"
+  },
+  "204": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/write16/write16-1.0.0.crate",
+    "sha256": "d1890f4022759daae28ed4fe62859b1236caebfc61ede2f63ed4e695f3f6d936"
+  },
+  "209": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "BSD-2-Clause OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/zerocopy/zerocopy-0.8.25.crate",
+    "sha256": "a1702d9583232ddb9174e01bb7c15a2ab8fb1bc6f227aa1233858c351a3ba0cb"
+  },
+  "210": {
+    "presence": "unknown",
+    "evidence": "Matches Pydantic Core 2.50.5 Cargo.lock. The crate manifest specifies a procedural macro. Generated output still needs review. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "BSD-2-Clause OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/zerocopy-derive/zerocopy-derive-0.8.25.crate",
+    "sha256": "28a6e20d751156648aa063f3800b706ee209a32c0b4d9f24be3d980b01be55ef"
+  },
+  "216": {
+    "presence": "present",
+    "evidence": "The Pydantic Core ELF in each image carries library/std, library/core and library/alloc paths under rustc/0ef1bc386059596dada8fb65b50425aab2ea637a, matching rust-src 1.100.0 git-commit-hash. See RUST-SUPPLEMENT.txt for artifact hashes.",
+    "terms": "MIT or Apache-2.0 for Rust, with separate embedded terms. Retain both texts pending selection.",
+    "gap": "Obtain the actual compiler and linker inputs, target settings, nested selections and modifications.",
+    "url": "https://static.rust-lang.org/dist/2026-11-12/rust-src-1.100.0.tar.xz",
+    "sha256": "107afa7819b500c573b21a160b08f1a20bc2dfd99550717e1ffbbdb09da7ec6e"
+  },
+  "217": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Unlicense OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/aho-corasick/aho-corasick-1.1.4.crate",
+    "sha256": "ddd31a130427c27518df266943a5308ed92d4b226cc639f5a8f1002816174301"
+  },
+  "218": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/anstream/anstream-1.0.0.crate",
+    "sha256": "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
+  },
+  "219": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/anstyle/anstyle-1.0.14.crate",
+    "sha256": "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+  },
+  "220": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/anstyle-parse/anstyle-parse-1.0.0.crate",
+    "sha256": "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
+  },
+  "221": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/anstyle-query/anstyle-query-1.1.5.crate",
+    "sha256": "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+  },
+  "222": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/anstyle-wincon/anstyle-wincon-3.0.11.crate",
+    "sha256": "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+  },
+  "223": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/anyhow/anyhow-1.0.102.crate",
+    "sha256": "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
+  },
+  "224": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/autocfg/autocfg-1.5.0.crate",
+    "sha256": "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+  },
+  "225": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/bitflags/bitflags-2.11.0.crate",
+    "sha256": "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af"
+  },
+  "226": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/bstr/bstr-1.13.1.crate",
+    "sha256": "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
+  },
+  "227": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/cc/cc-1.2.59.crate",
+    "sha256": "b7a4d3ec6524d28a329fc53654bbadc9bdd7b0431f5d65f1a56ffb28a1ee5283"
+  },
+  "228": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/cc/cc-1.4.3.crate",
+    "sha256": "509591b7bcd67f4ef775afad7662703b4935daaa6ec0e5605cfb1090b32a2b6d"
+  },
+  "229": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.4.crate",
+    "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+  },
+  "230": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/clap/clap-4.6.0.crate",
+    "sha256": "b193af5b67834b676abd72466a96c1024e6a6ad978a1f484bd90b85c94041351"
+  },
+  "231": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/clap_builder/clap_builder-4.6.0.crate",
+    "sha256": "714a53001bf66416adb0e2ef5ac857140e7dc3a0c48fb28b2f10762fc4b5069f"
+  },
+  "232": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/clap_derive/clap_derive-4.6.0.crate",
+    "sha256": "1110bd8a634a1ab8cb04345d8d878267d57c3cf1b38d91b71af6686408bbca6a"
+  },
+  "233": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/clap_lex/clap_lex-1.1.0.crate",
+    "sha256": "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
+  },
+  "234": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/colorchoice/colorchoice-1.0.5.crate",
+    "sha256": "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
+  },
+  "235": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/crossbeam-deque/crossbeam-deque-0.8.6.crate",
+    "sha256": "9dd111b7b7f7d55b72c0a6ae361660ee5853c9af73f70c3c2ef6858b950e2e51"
+  },
+  "236": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/crossbeam-epoch/crossbeam-epoch-0.9.18.crate",
+    "sha256": "5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e"
+  },
+  "237": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/crossbeam-utils/crossbeam-utils-0.8.21.crate",
+    "sha256": "d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28"
+  },
+  "241": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/dlmalloc/dlmalloc-0.2.14.crate",
+    "sha256": "ad5208a115eaba24916f7456929832e310a81518c641f93fee4f89aa93aa3675"
+  },
+  "242": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/either/either-1.15.0.crate",
+    "sha256": "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719"
+  },
+  "243": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/env_filter/env_filter-1.0.1.crate",
+    "sha256": "32e90c2accc4b07a8456ea0debdc2e7587bdd890680d71173a15d4ae604f6eef"
+  },
+  "244": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/env_logger/env_logger-0.10.2.crate",
+    "sha256": "4cd405aab171cb85d6735e5c8d9db038c17d3ca007a4d2c25f337935c3d90580"
+  },
+  "245": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/env_logger/env_logger-0.11.10.crate",
+    "sha256": "0621c04f2196ac3f488dd583365b9c09be011a4ab8b9f37248ffcc8f6198b56a"
+  },
+  "246": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/equivalent/equivalent-1.0.2.crate",
+    "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+  },
+  "247": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/errno/errno-0.3.14.crate",
+    "sha256": "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+  },
+  "248": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/fastrand/fastrand-2.4.1.crate",
+    "sha256": "9f1f227452a390804cdb637b74a86990f2a7d7ba4b7d5693aac9b4dd6defd8d6"
+  },
+  "249": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.11.crate",
+    "sha256": "d45db016d36b838f563236e9193d0ee6ce38f3f68b6c94e914b4929c96bbb890"
+  },
+  "250": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.9.crate",
+    "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+  },
+  "254": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/getopts/getopts-0.2.24.crate",
+    "sha256": "cfe4fbac503b8d1f88e6676011885f34b7174f46e59956bba534ba83abded4df"
+  },
+  "255": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/getrandom/getrandom-0.3.4.crate",
+    "sha256": "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
+  },
+  "256": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/getrandom/getrandom-0.4.2.crate",
+    "sha256": "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555"
+  },
+  "257": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/gimli/gimli-0.34.0.crate",
+    "sha256": "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10"
+  },
+  "258": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.12.3.crate",
+    "sha256": "8a9ee70c43aaf417c914396645a0fa852624801b24ebb7ae78fe8272889ac888"
+  },
+  "259": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.15.5.crate",
+    "sha256": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+  },
+  "260": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.16.1.crate",
+    "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+  },
+  "261": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. Both ELFs contain this version under a Cargo source path, also in the Pydantic lock. Compiler origin is ambiguous.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.17.1.crate",
+    "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+  },
+  "262": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/heck/heck-0.5.0.crate",
+    "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+  },
+  "263": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/hermit-abi/hermit-abi-0.5.2.crate",
+    "sha256": "fc0fef456e4baa96da950455cd02c081ca953b141298e41db3fc7e36b1da849c"
+  },
+  "264": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/hermit-abi/hermit-abi-0.5.3.crate",
+    "sha256": "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
+  },
+  "265": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/humantime/humantime-2.3.0.crate",
+    "sha256": "135b12329e5e3ce057a9f972339ea52bc954fe1e9358ef27f95e89716fbc5424"
+  },
+  "266": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/id-arena/id-arena-2.3.0.crate",
+    "sha256": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954"
+  },
+  "267": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/ident_case/ident_case-1.0.1.crate",
+    "sha256": "b9e0384b61958566e926dc50660321d12159025e767c18e043daf26b70104c39"
+  },
+  "268": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/indexmap/indexmap-1.9.3.crate",
+    "sha256": "bd070e393353796e801d209ad339e89596eb4c8d430d18ede6a1cced8fafbd99"
+  },
+  "269": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/indexmap/indexmap-2.13.1.crate",
+    "sha256": "45a8a2b9cb3e0b0c1803dbb0758ffac5de2f425b23c28f518faabd9d805342ff"
+  },
+  "271": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/is_terminal_polyfill/is_terminal_polyfill-1.70.2.crate",
+    "sha256": "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
+  },
+  "272": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/itertools/itertools-0.15.0.crate",
+    "sha256": "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
+  },
+  "273": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/itoa/itoa-1.0.18.crate",
+    "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+  },
+  "274": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/leb128fmt/leb128fmt-0.1.0.crate",
+    "sha256": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+  },
+  "275": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/libc/libc-0.2.184.crate",
+    "sha256": "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af"
+  },
+  "276": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/libc/libc-0.2.189.crate",
+    "sha256": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
+  },
+  "277": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/linked-hash-map/linked-hash-map-0.5.6.crate",
+    "sha256": "0717cef1bc8b636c6e1c1bbdefc09e6322da8a9321966e8928ef80d20f7f770f"
+  },
+  "278": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/linux-raw-sys/linux-raw-sys-0.12.1.crate",
+    "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+  },
+  "279": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/log/log-0.4.29.crate",
+    "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
+  },
+  "280": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Unlicense OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/memchr/memchr-2.8.0.crate",
+    "sha256": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
+  },
+  "281": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/moto-rt/moto-rt-0.17.4.crate",
+    "sha256": "9f3c01b588c6d37e3f4f065712c4f33e12fad17ad4152a70e8346991e2bbe92e"
+  },
+  "282": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/once_cell/once_cell-1.21.4.crate",
+    "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+  },
+  "283": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/once_cell_polyfill/once_cell_polyfill-1.70.2.crate",
+    "sha256": "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+  },
+  "284": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/ppv-lite86/ppv-lite86-0.2.21.crate",
+    "sha256": "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9"
+  },
+  "285": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/pretty_env_logger/pretty_env_logger-0.5.0.crate",
+    "sha256": "865724d4dbe39d9f3dd3b52b88d859d66bcb2d6a0acfd5ea68a65fb66d4bdc1c"
+  },
+  "286": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/prettyplease/prettyplease-0.2.37.crate",
+    "sha256": "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+  },
+  "287": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.106.crate",
+    "sha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934"
+  },
+  "290": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Unlicense OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/quickcheck/quickcheck-1.1.0.crate",
+    "sha256": "95c589f335db0f6aaa168a7cd27b1fc6920f5e1470c804f814d9cd6e62a0f70b"
+  },
+  "291": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/quote/quote-1.0.45.crate",
+    "sha256": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924"
+  },
+  "292": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0 OR LGPL-2.1-or-later. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/r-efi/r-efi-5.3.0.crate",
+    "sha256": "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
+  },
+  "293": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0 OR LGPL-2.1-or-later. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/r-efi/r-efi-6.0.0.crate",
+    "sha256": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+  },
+  "294": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0 OR LGPL-2.1-or-later. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/r-efi-alloc/r-efi-alloc-2.1.0.crate",
+    "sha256": "dc2f58ef3ca9bb0f9c44d9aa8537601bcd3df94cc9314a40178cadf7d4466354"
+  },
+  "295": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rand/rand-0.10.1.crate",
+    "sha256": "d2e8e8bcc7961af1fdac401278c6a831614941f6164ee3bf4ce61b7edb162207"
+  },
+  "296": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rand/rand-0.9.4.crate",
+    "sha256": "44c5af06bb1b7d3216d91932aed5265164bf384dc89cd6ba05cf59a35f5f76ea"
+  },
+  "297": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rand/rand-0.9.5.crate",
+    "sha256": "b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41"
+  },
+  "298": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rand_chacha/rand_chacha-0.9.0.crate",
+    "sha256": "d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb"
+  },
+  "299": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rand_core/rand_core-0.10.0.crate",
+    "sha256": "0c8d0fd677905edcbeedbf2edb6494d676f0e98d54d5cf9bda0b061cb8fb8aba"
+  },
+  "300": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rand_core/rand_core-0.9.5.crate",
+    "sha256": "76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c"
+  },
+  "301": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rand_xorshift/rand_xorshift-0.4.0.crate",
+    "sha256": "513962919efc330f829edb2535844d1b912b0fbe2ca165d613e4e8788bb05a5a"
+  },
+  "302": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rayon/rayon-1.11.0.crate",
+    "sha256": "368f01d005bf8fd9b1206fb6fa653e6c4a81ceb1466406b81792d87c5677a58f"
+  },
+  "303": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rayon-core/rayon-core-1.13.0.crate",
+    "sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
+  },
+  "304": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/regex/regex-1.12.3.crate",
+    "sha256": "e10754a14b9137dd7b1e3e5b0493cc9171fdd105e0ab477f51b72e7f3ac0e276"
+  },
+  "305": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/regex-automata/regex-automata-0.4.14.crate",
+    "sha256": "6e1dd4122fc1595e8162618945476892eefca7b88c52820e74af6262213cae8f"
+  },
+  "306": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/regex-syntax/regex-syntax-0.8.10.crate",
+    "sha256": "dc897dd8d9e8bd1ed8cdad82b5966c3e0ecae09fb1907d58efaa013543185d0a"
+  },
+  "307": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rustc-demangle/rustc-demangle-0.1.28.crate",
+    "sha256": "b74b56ffa8bb2830709a538c2cbcae9aa062db0d2a42563bfb09bdaae44020eb"
+  },
+  "308": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rustc-literal-escaper/rustc-literal-escaper-0.0.8.crate",
+    "sha256": "bfe6f213fb658c8fb95baabd5420393438cf5a98d707f5dd701d9197c705f71e"
+  },
+  "309": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/rustix/rustix-1.1.4.crate",
+    "sha256": "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
+  },
+  "310": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR BSL-1.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/ryu/ryu-1.0.23.crate",
+    "sha256": "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
+  },
+  "311": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Unlicense/MIT. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/same-file/same-file-1.0.6.crate",
+    "sha256": "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502"
+  },
+  "312": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/semver/semver-1.0.28.crate",
+    "sha256": "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
+  },
+  "313": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde/serde-1.0.228.crate",
+    "sha256": "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
+  },
+  "314": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde_core/serde_core-1.0.228.crate",
+    "sha256": "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
+  },
+  "315": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde_derive/serde_derive-1.0.228.crate",
+    "sha256": "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
+  },
+  "316": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde_json/serde_json-1.0.149.crate",
+    "sha256": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"
+  },
+  "317": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde_with/serde_with-3.18.0.crate",
+    "sha256": "dd5414fad8e6907dbdd5bc441a50ae8d6e26151a03b1de04d89a5576de61d01f"
+  },
+  "318": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde_with_macros/serde_with_macros-3.18.0.crate",
+    "sha256": "d3db8978e608f1fe7357e211969fd9abdcae80bac1ba7a3369bb7eb6b404eb65"
+  },
+  "319": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/serde_yaml/serde_yaml-0.8.26.crate",
+    "sha256": "578a7433b776b56a35785ed5ce9a7e777ac0598aac5a6dd1b4b18a307c7fc71b"
+  },
+  "320": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/shlex/shlex-1.3.0.crate",
+    "sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
+  },
+  "321": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/shlex/shlex-2.0.1.crate",
+    "sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+  },
+  "324": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/syn/syn-2.0.117.crate",
+    "sha256": "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
+  },
+  "326": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/tempfile/tempfile-3.27.0.crate",
+    "sha256": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+  },
+  "327": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Unlicense OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/termcolor/termcolor-1.4.1.crate",
+    "sha256": "06794f8f6c5c898b3275aebefa6b8a1cb24cd2c6c79397ab15774837a0bc5755"
+  },
+  "328": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "(MIT OR Apache-2.0) AND Unicode-3.0. Retain all terms pending option review. Keep the separate Unicode grant under either option.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.24.crate",
+    "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+  },
+  "329": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/unicode-xid/unicode-xid-0.2.6.crate",
+    "sha256": "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
+  },
+  "330": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/unwinding/unwinding-0.2.10.crate",
+    "sha256": "4b134ada16dda9e435abe2a6d76a01d497bc60707357845a15f9b0ed42dc88ce"
+  },
+  "331": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/utf8parse/utf8parse-0.2.2.crate",
+    "sha256": "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+  },
+  "333": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Unlicense/MIT. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/walkdir/walkdir-2.5.0.crate",
+    "sha256": "29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b"
+  },
+  "334": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:515-542.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasip1/wasip1-1.0.0.crate",
+    "sha256": "b5e26842486624357dbeb8f0381cf1fb42f022291fd787d4a816768fec8cc760"
+  },
+  "335": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:27-54.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasip2/wasip2-1.0.2+wasi-0.2.9.crate",
+    "sha256": "9517f9239f02c069db75e65f174b3da828fe5f5b945c4dd26bd25d89c03ebcf5"
+  },
+  "336": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasip2/wasip2-2.0.1+wasi-0.2.12.crate",
+    "sha256": "89aafd4b69fb41a64cfd5d7f214cde92ab422ec4d9bcd55fcc816d3f5f49bbf3"
+  },
+  "337": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:27-54.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasip3/wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate",
+    "sha256": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5"
+  },
+  "338": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasip3/wasip3-0.9.0+wasi-0.3.0.crate",
+    "sha256": "f1d5749fdf69bb9400562eba50f8f25f5cd800ef4b74300038b6f99ae7409674"
+  },
+  "339": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:459-486.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasm-encoder/wasm-encoder-0.244.0.crate",
+    "sha256": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319"
+  },
+  "340": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:459-486.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasm-metadata/wasm-metadata-0.244.0.crate",
+    "sha256": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909"
+  },
+  "341": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:487-514.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasmparser/wasmparser-0.235.0.crate",
+    "sha256": "161296c618fa2d63f6ed5fffd1112937e803cb9ec71b32b01a76321555660917"
+  },
+  "342": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:459-486.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasmparser/wasmparser-0.244.0.crate",
+    "sha256": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe"
+  },
+  "343": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:487-514.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wasmprinter/wasmprinter-0.235.0.crate",
+    "sha256": "75aa8e9076de6b9544e6dab4badada518cca0bf4966d35b131bbd057aed8fa0a"
+  },
+  "344": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Unlicense OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/winapi-util/winapi-util-0.1.11.crate",
+    "sha256": "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+  },
+  "345": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate",
+    "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+  },
+  "346": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT OR Apache-2.0. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/windows-sys/windows-sys-0.61.2.crate",
+    "sha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+  },
+  "347": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wit-bindgen/wit-bindgen-0.51.0.crate",
+    "sha256": "d7249219f66ced02969388cf2bb044a09756a083d0fab1e566056b04d9fbcaa5"
+  },
+  "348": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/Cargo.lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wit-bindgen/wit-bindgen-0.62.0.crate",
+    "sha256": "53cb4b5556c3a791e86838ea287782bdafa704d55b0e68b5b81a3a16b9ea5f4b"
+  },
+  "349": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wit-bindgen-core/wit-bindgen-core-0.51.0.crate",
+    "sha256": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
+  },
+  "350": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wit-bindgen-rust/wit-bindgen-rust-0.51.0.crate",
+    "sha256": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21"
+  },
+  "351": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wit-bindgen-rust-macro/wit-bindgen-rust-macro-0.51.0.crate",
+    "sha256": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a"
+  },
+  "352": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:459-486.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wit-component/wit-component-0.244.0.crate",
+    "sha256": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2"
+  },
+  "353": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. Retain all terms pending option review. See RUST-SUPPLEMENT.txt:459-486.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/wit-parser/wit-parser-0.244.0.crate",
+    "sha256": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736"
+  },
+  "354": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "MIT/Apache-2.0. Verify the legacy slash expression against both upstream grants. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/yaml-rust/yaml-rust-0.4.5.crate",
+    "sha256": "56c1936c4cc7a1c9ab21a1ebb602eb942ba868cbd44a99cb7cdc5892335e1c85"
+  },
+  "355": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "BSD-2-Clause OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/zerocopy/zerocopy-0.8.48.crate",
+    "sha256": "eed437bf9d6692032087e337407a86f04cd8d6a16a37199ed57949d415bd68e9"
+  },
+  "356": {
+    "presence": "unknown",
+    "evidence": "Rust 1.100.0 checksum matches library/stdarch/Cargo.lock. Listed in compiler notices, outside the main library lock. No exact versioned registry path found in either Pydantic Core ELF.",
+    "terms": "BSD-2-Clause OR Apache-2.0 OR MIT. Retain all terms pending option review.",
+    "gap": "Confirm inclusion from target-specific build and link evidence. Verify vendor changes, exact linked files, copyright attribution and applicable option.",
+    "url": "https://static.crates.io/crates/zerocopy-derive/zerocopy-derive-0.8.48.crate",
+    "sha256": "70e3cd084b1788766f53af483dd21f93881ff30d7320490ec3ef7526d203bad4"
+  }
+}
