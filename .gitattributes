@@ -1,0 +1,8 @@
+# Keep third-party grants byte-exact, including original whitespace.
+release/compliance/*-NOTICES.txt -text whitespace=-trailing-space,-space-before-tab
+frontend/public/third-party-notices.txt -text whitespace=-trailing-space,-space-before-tab
+release/compliance/*.json text eol=lf
+release/compliance/*.md text eol=lf
+LICENSE text eol=lf
+# OpenSSL AUTHORS.md uses a seven-equals underline.
+release/compliance/OS-NOTICES.txt conflict-marker-size=19

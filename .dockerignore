@@ -20,6 +20,9 @@
 !frontend/lib/**
 !frontend/proxy.ts
 !frontend/public/layers.svg
+!frontend/public/third-party-notices.txt
+!release/compliance/OS-NOTICES.txt
+!release/compliance/PYTHON-NOTICES.txt
 **/.*
 **/*.pem
 **/*.key

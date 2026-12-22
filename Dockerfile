@@ -45,6 +45,7 @@ ENV PATH="/srv/.venv/bin:${PATH}" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 RUN node --version
 COPY LICENSE ./
+COPY release/compliance/OS-NOTICES.txt release/compliance/PYTHON-NOTICES.txt notices/
 COPY frontend/public web/public
 COPY release/start.py release/
 HEALTHCHECK --interval=15s --timeout=6s --start-period=30s --retries=3 CMD ["python","-m","release.start","check"]
