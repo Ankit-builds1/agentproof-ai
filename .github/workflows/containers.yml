@@ -36,7 +36,7 @@ jobs:
           docker build -t ap08demo:verify .
           docker run -d --name ap08demo --read-only --tmpfs /tmp:rw,nosuid,nodev,noexec \
             --cap-drop ALL --security-opt no-new-privileges -e AGENTPROOF_MODE=demo \
-            -e PORT=10081 -e RENDER_EXTERNAL_HOSTNAME=agentproof-demo.onrender.com \
+            --memory=512m -e RENDER=true -e PORT=10081 -e RENDER_EXTERNAL_HOSTNAME=agentproof-demo.onrender.com \
             -p 127.0.0.1:3211:10081 ap08demo:verify
           python -c 'from release.verify import ready; ready(3211)'
       - name: Exercise the packaged dashboard and read-only demo
