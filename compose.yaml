@@ -1,0 +1,20 @@
+services:
+  agentproof:
+    build:
+      context: .
+      target: local
+    environment:
+      AGENTPROOF_MODE: local
+    ports:
+      - "127.0.0.1:${AGENTPROOF_PORT:-3000}:3000"
+    volumes:
+      - history:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+    init: true
+volumes:
+  history:

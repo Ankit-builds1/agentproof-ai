@@ -2,13 +2,25 @@
 
 AgentProof AI evaluates tool-using agents and connects each release decision to the policy, dataset and recorded events that produced it. The local CLI compares two synthetic support-agent versions under the same release gate.
 
-## Try the local product
+## Run the v1.0.0 candidate
+
+From the repository root on a trusted computer with Docker Compose, run
+
+```sh
+docker compose up --build
+```
+
+Open [the dashboard](http://127.0.0.1:3000). A named volume keeps runs across restarts. The default Dockerfile target is the separate read-only demo. Use Compose for fixture execution and replay.
+
+[Installation and release notes](docs/ap-08-release.md) · [Security boundaries](docs/deployment-strategy.md) · [Container verification and screenshots](codex-evidence/07-ship/ap-08.md)
+
+## Run from source
 
 [Install the dashboard and API](docs/ap-06-foundation.md#local-development) · [Troubleshooting](docs/ap-06-foundation.md#troubleshooting) · [Integration results and screenshots](codex-evidence/03-build/ap-06-6/README.md)
 
 Run both packaged agents on the same suite and policy. The Reference run passes at 100%. Faulty scores 79.41% and is blocked. Open a failing check to see the recorded event, then download and replay the report. These results describe the packaged synthetic examples only.
 
-Use the source installation on a trusted machine. The [Docker Compose and read-only Render designs](docs/deployment-strategy.md) still require packaging and review. See the [release checklist](docs/verification.md#release-readiness).
+The Render demo awaits separate approval. No public release is implied by the version number. See the [release checklist](docs/verification.md#release-readiness).
 
 ## CLI quickstart
 

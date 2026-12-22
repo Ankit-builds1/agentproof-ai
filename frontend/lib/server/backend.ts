@@ -1,9 +1,11 @@
 import "server-only";
 import { request } from "node:http";
 import type { Connection, Failure } from "../connection";
+import { isDemo } from "../mode";
 
+const sample = "/v1/demo/sample";
 const paths = ["/healthz", "/readyz", "/v1/runs?limit=1"] as const;
-type ReadPath = typeof paths[number] | "/v1/dashboard/fixtures"
+type ReadPath = typeof paths[number] | typeof sample | "/v1/dashboard/fixtures"
   | `/v1/dashboard/runs?${string}` | `/v1/dashboard/runs/${string}` | `/v1/runs/${string}/report`;
 const MAX_BYTES = 16 * 1024;
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
@@ -68,7 +70,7 @@ function reportError(data:unknown):Failure {
   return "report_invalid";
 }
 
-function send(port: number, {path, body}: Operation, token: string, signal: AbortSignal) {
+function send(port: number, {path, body}: Operation, token: string | undefined, signal: AbortSignal) {
   const submitting = path === "/v1/runs";
   const upload = path.startsWith("/v1/reports/");
   const download = path.endsWith("/report");
@@ -78,14 +80,14 @@ function send(port: number, {path, body}: Operation, token: string, signal: Abor
       hostname: "127.0.0.1", port, path, signal, agent: false, maxHeaderSize: 8192,
       method: body !== undefined ? "POST" : "GET",
       headers: {
-        ...(path.startsWith("/v1/") ? { Authorization: "Bearer " + token } : {}),
+        ...(token && path.startsWith("/v1/") ? { Authorization: "Bearer " + token } : {}),
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
       },
     }, async response => {
       try {
         const status = response.statusCode;
         const limit = status === 200 && (download || evidence || upload) ? 16 * 1024 * 1024
-          : submitting ? 256 * 1024 : MAX_BYTES;
+          : submitting || path === sample ? 256 * 1024 : MAX_BYTES;
         if (status === 401 || status === 403) throw new ReadError("unauthorized");
         if (status === 404) throw new ReadError("missing");
         if (status === 409) throw new ReadError(download ? "report_unavailable" : "conflict");
@@ -125,15 +127,29 @@ function send(port: number, {path, body}: Operation, token: string, signal: Abor
   });
 }
 
-export function backend(timeoutMs = 5000) {
+function connection() {
+  if (isDemo) return {port:8000, token:undefined};
   const origin = process.env.AGENTPROOF_BASE_URL ?? "http://127.0.0.1:8000";
   const port = Number(/^http:\/\/127\.0\.0\.1:([1-9]\d{0,4})\/?$/.exec(origin)?.[1]);
   const token = process.env.AGENTPROOF_API_TOKEN;
   if (!port || port > 65535 || !token || token.length > 512 || !/^[A-Za-z0-9._~+/-]+=*$/.test(token))
     throw new ReadError("configuration");
+  return {port, token};
+}
 
+function demoRead(path:string) {
+  if (paths.some(read => read === path) || path === sample
+    || path === "/v1/dashboard/runs?limit=5" || path === "/v1/dashboard/runs?limit=5&totals=false") return true;
+  const match = /^\/v1\/dashboard\/runs\/([^/]+)(?:\/evidence)?$/.exec(path);
+  return !!match?.[1] && uuid.test(match[1]);
+}
+
+export function backend(timeoutMs = 5000) {
+  const {port, token} = connection();
   const signal = AbortSignal.timeout(timeoutMs);
   return async (operation: Operation) => {
+    if (isDemo ? operation.body !== undefined || !demoRead(operation.path) : operation.path === sample)
+      throw new ReadError("denied");
     try {
       return await send(port, operation, token, signal);
     } catch (error) {

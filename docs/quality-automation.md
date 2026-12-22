@@ -12,7 +12,7 @@ The [Quality workflow](../.github/workflows/quality.yml) runs on pull requests a
 | Dependency audit | Export the locked Python runtime and development groups with hashes. Run strict pip-audit with dependency resolution disabled. The audit checks the runner's applicable environment. |
 | Secret scan | Verify the pinned Gitleaks binary checksum, scan full checkout history and redact matches. No scanner output is copied into the quality report. |
 
-The pull request number scopes cancellation to older runs on the same PR. Main and dispatch runs use distinct run IDs. Test deadlines are shorter than the job deadlines. No workflow automatically approves upgrades, merges, changes protection or publishes a release. Review dependency and lockfile diffs together. Container image scanning awaits a packaged image.
+The pull request number scopes cancellation to older runs on the same PR. Main and dispatch runs use distinct run IDs. Test deadlines are shorter than the job deadlines. No workflow automatically approves upgrades, merges, changes protection or publishes a release. Review dependency and lockfile diffs together. The separate [container workflow](../.github/workflows/containers.yml) tests and scans both runtime images. Its results are independent of the five-job quality summary.
 
 ## Local regression
 

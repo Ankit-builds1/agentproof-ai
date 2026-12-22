@@ -8,6 +8,7 @@ import { useState } from "react";
 import { StatusProvider, useStatus } from "./status";
 import { Guide } from "./guide";
 import metadata from "../package.json";
+import { isDemo } from "../lib/mode";
 import { ListChecks, Workflow, GitCompare, Files } from "lucide-react";
 
 function Brand() {
@@ -51,7 +52,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
       </a>
     </nav>
     <div className="side-foot flex items-center gap-3">
-      <Monitor size={19}/>Local workspace<span className="ml-auto font-mono text-xs">v{metadata.version}</span>
+      <Monitor size={19}/>{isDemo ? "Public demo" : "Local workspace"}<span className="ml-auto font-mono text-xs">v{metadata.version}</span>
     </div>
   </>;
 }
@@ -81,7 +82,7 @@ function TopBar({ toggle, expanded }: { toggle: () => void; expanded: boolean })
     <span className="desktop">{pages.find(page => page.href === path)?.title ?? "Run details"}</span>
     <span className="mobile font-bold">AgentProof AI</span>
     <div className="ml-auto flex items-center gap-4">
-      <span className="desktop items-center gap-2 text-muted"><LockKeyhole size={14}/>Local only</span>
+      <span className="desktop items-center gap-2 text-muted"><LockKeyhole size={14}/>{isDemo ? "Read only" : "Local only"}</span>
       <span className="desktop divider"/>
       <span role="status">
         <Link href="/connection" className={"indicator " + state.status}>
@@ -100,7 +101,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
       {expanded && <aside className="side desktop"><Navigation/></aside>}
       <div className="min-w-0 flex-1">
         <TopBar expanded={expanded} toggle={() => setExpanded(value => !value)} />
-        <main id="main" tabIndex={-1}>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {isDemo && <div className="mb-6 rounded-lg border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-sm leading-6">
+            <strong className="mr-2 text-blue-300">Read-only demo</strong>
+            Reference and Faulty are synthetic runs. Execution and uploads are disabled.{" "}
+            <Guide className="inner-link">Run the full version locally</Guide>
+          </div>}
+          {children}
+        </main>
       </div>
     </div>
   </StatusProvider>;

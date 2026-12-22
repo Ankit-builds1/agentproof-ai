@@ -2,8 +2,10 @@ import { backend } from "../../../../../lib/server/backend";
 import { failure, guard, handled } from "../../../../../lib/server/boundary";
 import { object, validId } from "../../../../../lib/runs";
 import { digest, isDecision } from "../../../../../lib/evidence";
+import { isDemo } from "../../../../../lib/mode";
 
 export async function GET(request:Request,{params}:{params:Promise<{id:string}>}) {
+  if (isDemo) return failure("denied");
   const denied = guard(request);
   if (denied) return denied;
   const {id} = await params;

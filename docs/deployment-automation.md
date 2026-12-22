@@ -2,9 +2,9 @@
 
 ## Deployment
 
-The [deployment strategy](deployment-strategy.md) describes local Compose packaging and the separate Render demonstration. The following release automation is planned. Keep the worker non-root and verify the loopback boundary before shipping.
+The [deployment strategy](deployment-strategy.md) describes local Compose packaging and the separate Render demonstration. The [container workflow](../.github/workflows/containers.yml) runs on pull requests, main pushes and manual dispatch with read-only repository permissions. It starts the full product on a fresh volume and a separate synthetic image with a non-default port. Two browser scenarios exercise the packaged services. The second workflow does not rerun the full native suites.
 
-Build pinned application images using lockfiles on a standard Linux GitHub-hosted runner. Tag with the exact commit and release version. Verify the release candidate using an empty database and clean process, then archive sanitized reports and release notes. Before upgrades snapshot SQLite while the app is stopped or through a database-safe backup. Roll back using a compatible prior image and its matching snapshot. Avoid automatic downgrade of a changed schema.
+After browser tests, the job verifies database recovery, checks both access boundaries and exercises process failures. It exports each image to a temporary tar and runs pinned Trivy offline after downloading its database. Only counts and high or critical identifiers are printed. A secret match, incomplete package inventory or high or critical vulnerability fails the job. Raw reports remain on the disposable runner. Before upgrades snapshot SQLite while the app is stopped or through a database-safe backup. Roll back using a compatible prior image and its matching snapshot. Avoid automatic downgrade of a changed schema.
 
 ## Current CI architecture
 
@@ -29,4 +29,4 @@ The [Quality workflow](../.github/workflows/quality.yml) keeps the fixture gate 
 
 ## Future release automation
 
-Scheduled maintenance and candidate publication remain separate work. When packaging exists, build pinned images, scan them and record digests, then run the clean-volume smoke tests and replay from the reviewed candidate. Require owner approval for any new write permission or publication. See the [release checklist](verification.md#release-readiness).
+Scheduled maintenance and candidate publication remain separate work. Before publication, record the digests of the exact approved release artifacts and verify the restore procedure. Require owner approval for any new write permission or publication. See the [release checklist](verification.md#release-readiness).

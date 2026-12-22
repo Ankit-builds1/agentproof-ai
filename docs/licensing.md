@@ -2,6 +2,12 @@
 
 The owner approved Apache-2.0 for AgentProof AI's original work. The root [LICENSE](../LICENSE) is the Apache Software Foundation's published text. Licenses for third-party code, container layers, data and model weights remain with those components. [Apache licensing FAQ](https://www.apache.org/foundation/license-faq.html)
 
+## AP-08 packaging
+
+The [Dockerfile](../Dockerfile) pins the Python and Node Alpine images and the uv build tool by digest. The Python and dashboard dependency sources are [uv.lock](../uv.lock) and [package-lock.json](../frontend/package-lock.json). Runtime images contain the Python environment, the Node executable, the standalone dashboard and bundled fonts. The demo contains generated projections of the two original synthetic fixtures. No pretrained weights, external datasets or provider SDK credentials are needed.
+
+Keep the original Apache license and upstream notices. The image scan checks package presence and security findings. It does not establish redistribution rights. Before publication, inventory the final images and browser assets, verify license texts and source obligations for Alpine packages, Python libraries, Node and bundled JavaScript, and include the Manrope and JetBrains Mono font notices. Image redistribution still requires that review.
+
 ## Planned dependency review
 
 This is a first-party source review of planned direct dependencies. The AP-01 lockfile pins the registry packages. The release inventory will cover the final transitive dependencies and distributed artifacts. The licenses below present no identified conflict with Apache-2.0 for AgentProof code, subject to the obligations of the artifacts actually shipped.

@@ -3,6 +3,7 @@
 import { Activity, ArrowRight, Check, CircleAlert, KeyRound, LoaderCircle, RefreshCw, Server } from "lucide-react";
 import Link from "next/link";
 import { messages } from "../lib/connection";
+import { isDemo } from "../lib/mode";
 import { useStatus } from "./status";
 import { RunOverview } from "./run-overview";
 import { Guide } from "./guide";
@@ -20,8 +21,8 @@ function Title({ title, subtitle }: { title: string; subtitle: string }) {
 
 const checks = [
   { title: "API health", label: "Healthy", path: "/healthz", Icon: Activity },
-  { title: "Runner status", label: "Ready", path: "/readyz", Icon: Server },
-  { title: "Owner access", label: "Verified", path: "/v1/runs?limit=1", Icon: KeyRound },
+  { title: isDemo ? "Demo snapshot" : "Runner status", label: "Ready", path: "/readyz", Icon: Server },
+  { title: isDemo ? "Sample access" : "Owner access", label: "Verified", path: "/v1/runs?limit=1", Icon: KeyRound },
 ];
 
 function Checks({ detailed = false }) {
@@ -41,7 +42,7 @@ function Checks({ detailed = false }) {
 export function Notice() {
   const { state, refresh } = useStatus();
   if (state.status === "loading") return <div role="status" className="notice">
-    <LoaderCircle size={24} className="motion-safe:animate-spin text-blue-400"/>Checking the local API…
+    <LoaderCircle size={24} className="motion-safe:animate-spin text-blue-400"/>{isDemo ? "Checking the demo…" : "Checking the local API…"}
   </div>;
   if (state.status === "error") return <div role="alert" className="notice">
     <CircleAlert size={32} className="text-amber-300"/>
@@ -61,15 +62,17 @@ export function Overview() {
 export function ConnectionPanel() {
   const { state } = useStatus();
   return <>
-    <Title title="Connection" subtitle="Check the dashboard’s access to the local API."/>
+    <Title title="Connection" subtitle={isDemo ? "Check access to the read-only snapshot." : "Check the dashboard’s access to the local API."}/>
     <Checks detailed/>
     <section className="panel activity">
-      <div className="panel-title"><Server size={18}/>Local API</div>
+      <div className="panel-title"><Server size={18}/>{isDemo ? "Demo API" : "Local API"}</div>
       {state.status !== "connected" ? <Notice/> :
         <div className="details">
           <h2>All checks passed</h2>
-          <p>The local API responded, the runner is ready and the API accepted the server’s owner token. Refresh to check again.</p>
-          <p>You can inspect runs and submit packaged fixtures. Only the server communicates with the authenticated API.</p>
+          {isDemo ? <p>The demo API responded and the dashboard can read the synthetic runs.</p> : <>
+            <p>The local API responded, the runner is ready and the API accepted the server’s owner token. Refresh to check again.</p>
+            <p>You can inspect runs and submit packaged fixtures. Only the server communicates with the authenticated API.</p>
+          </>}
           <Link className="btn" href="/">Back to overview<ArrowRight size={16}/></Link>
         </div>}
     </section>

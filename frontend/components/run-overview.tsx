@@ -8,6 +8,7 @@ import { DataNotice, RunTitle, useHistory } from "./run-data";
 import { RunTable, score, Stamp, Verdict } from "./run-table";
 import { useStatus } from "./status";
 import { Notice } from "./workspace";
+import { isDemo } from "../lib/mode";
 
 const metrics = [
   { key:"total", name:"Total executions", Icon:Layers },
@@ -75,7 +76,8 @@ function ActivityFeed() {
 export function RunOverview() {
   const {state} = useStatus();
   return <>
-    <RunTitle title="Overview" subtitle={state.status === "connected" ? "Local API connected · Runner ready" : "Local execution history"}/>
+    <RunTitle title="Overview" subtitle={isDemo ? "Recorded fixture results" :
+      state.status === "connected" ? "Local API connected · Runner ready" : "Local execution history"}/>
     {state.status === "connected" ? <ActivityFeed/> : <Notice/>}
   </>;
 }

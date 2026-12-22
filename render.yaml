@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: agentproof-demo
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/connection
+    envVars:
+      - key: AGENTPROOF_MODE
+        value: demo

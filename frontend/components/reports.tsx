@@ -9,6 +9,8 @@ import { isInspection, isReplay, REPORT_LIMIT, type Inspection, type Replay } fr
 import type { Decision, Finding } from "../lib/evidence";
 import { RunPicker, useEvidence } from "./investigate";
 import { Verdict } from "./run-table";
+import { isDemo } from "../lib/mode";
+import { DataNotice, useResource } from "./run-data";
 
 async function errorText(response:Response) {
   const data:unknown = await response.json();
@@ -170,7 +172,20 @@ function ImportReport() {
   </>;
 }
 
-export function Reports() {
+const fixed = () => false;
+
+function SampleReport() {
+  const {result,retry} = useResource("/api/sample",isInspection,fixed);
+  return <>
+    <div className="title"><h1>Faulty sample report</h1>
+      <p>AgentProof verified this report when building the demo. Run the local version to export, import and replay reports.</p>
+    </div>
+    {!result || "error" in result ? <DataNotice result={result} retry={retry}/> :
+      <div className="rp-grid"><Result report={result.data}/></div>}
+  </>;
+}
+
+function LocalReports() {
   const query = useSearchParams(), router = useRouter();
   const selected = query.get("id");
   const id = validId(selected) && query.getAll("id").length === 1 ? selected : "";
@@ -188,4 +203,8 @@ export function Reports() {
       <ImportReport/>
     </div>
   </>;
+}
+
+export function Reports() {
+  return isDemo ? <SampleReport/> : <LocalReports/>;
 }
