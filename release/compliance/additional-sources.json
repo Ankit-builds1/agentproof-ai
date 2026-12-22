@@ -1,0 +1,1154 @@
+{
+  "aports/greenlet/gcc/gcc-go.post-install": {
+    "git_blob": "6805fa7cf36e075f0d81ff2e238dae69ba4d0f4b",
+    "sha256": "b0f2e5f07b00a2338c29a0c352b832d2b1c7ec5874cfb3d1f193d698eaad4593",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/gcc-go.post-install"
+  },
+  "aports/runtime/alpine-baselayout/alpine-baselayout.post-install": {
+    "git_blob": "88966d35c3327efc03e5d383fa577782ea256c5d",
+    "sha256": "dd30b63bfbe4f7d8085f57840e15b84015b3518d6f282a3e0924f73a61000016",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65/main/alpine-baselayout/alpine-baselayout.post-install"
+  },
+  "aports/runtime/alpine-baselayout/alpine-baselayout.post-upgrade": {
+    "git_blob": "0e73fc07f3bfd966d5ed2e4be2a4838422dab0ed",
+    "sha256": "53f570f015ac2086597ab62accc6ad08600e2994577ac622263f17e9de39d2e2",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65/main/alpine-baselayout/alpine-baselayout.post-upgrade"
+  },
+  "aports/runtime/alpine-baselayout/alpine-baselayout.pre-install": {
+    "git_blob": "a7b1f59b20cbbf7056ce155d2aa9749ba720f9e4",
+    "sha256": "4c350605a1e85977b32a5890926fa8cfea782572e799ed75051011023cc19ce8",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65/main/alpine-baselayout/alpine-baselayout.pre-install"
+  },
+  "aports/runtime/alpine-baselayout/alpine-baselayout.pre-upgrade": {
+    "git_blob": "db2565c36fb6da360043613c8d253c20754026d1",
+    "sha256": "bdbf258fc0fdfd65a21b6d83a80b6875a0e02321dd1c1010459f53f6deac7dac",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65/main/alpine-baselayout/alpine-baselayout.pre-upgrade"
+  },
+  "aports/runtime/busybox/busybox-extras.post-install": {
+    "git_blob": "dc663a554fd7a8fc1a3c1e15477fae249a399dee",
+    "sha256": "d9fc2353305920237a46b75c8b184166e6a2f9b6aaba5c96ed80d5234534141c",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/4d62dac8d4f41291a4424ce7bc29773a53d72336/main/busybox/busybox-extras.post-install"
+  },
+  "aports/runtime/busybox/busybox-extras.pre-deinstall": {
+    "git_blob": "2634c6a31cb022233b8e111d3884e9a768c1f9b9",
+    "sha256": "921289ece87e6a645d15dcd7fea4cd96e3c1a3ad393f7a98f6cad03bb7266aea",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/4d62dac8d4f41291a4424ce7bc29773a53d72336/main/busybox/busybox-extras.pre-deinstall"
+  },
+  "aports/runtime/busybox/busybox.post-install": {
+    "git_blob": "f575396bb1a66c0a4f07c838ee908fc08201cc2d",
+    "sha256": "13c120a1c714ecafa7fe1fc748406a89dfffc549118ebce324b53d4bbb4ba75f",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/4d62dac8d4f41291a4424ce7bc29773a53d72336/main/busybox/busybox.post-install"
+  },
+  "aports/runtime/busybox/busybox.post-upgrade": {
+    "git_blob": "5e3263c7cb6d1b9c32ce2e00a35efc488c922349",
+    "sha256": "3cf0a22d2d6c6ed34be6b77ed3973b7c0b7434525744026c0159f5a76f827f49",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/4d62dac8d4f41291a4424ce7bc29773a53d72336/main/busybox/busybox.post-upgrade"
+  },
+  "aports/runtime/busybox/busybox.trigger": {
+    "git_blob": "4f80847e37adacf84a2ab7f6087fec4656e94647",
+    "sha256": "c7840b111dd82669de2074ea3c7e345c063928db2bbff650a81289777b3ff98f",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/4d62dac8d4f41291a4424ce7bc29773a53d72336/main/busybox/busybox.trigger"
+  },
+  "aports/runtime/ca-certificates/ca-certificates.post-deinstall": {
+    "git_blob": "10d219f03f526641af8a366db975b010b3c260e1",
+    "sha256": "9523860edc396093bd41270c6e33a569a30657e2ffd729829514ee6b6d54d652",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/1c5642bff0a86736a8ae3a78f13977867add64ff/main/ca-certificates/ca-certificates.post-deinstall"
+  },
+  "aports/runtime/ca-certificates/ca-certificates.trigger": {
+    "git_blob": "0ed2ac4980c97739fb6addfbf41a5700c6d286a1",
+    "sha256": "1bf77c8eae3220b1bd7dd86561d0899315f51d72257c1aeb4066072ed4304fe5",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/1c5642bff0a86736a8ae3a78f13977867add64ff/main/ca-certificates/ca-certificates.trigger"
+  },
+  "aports/runtime/openssl/openssl-fips.post-install": {
+    "git_blob": "463f0efbb085bea4fe893e7826f1a0fbf1da90b3",
+    "sha256": "441311401af66e9f1b4b38730827ade609669196f91c56b82351a7226b903755",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/50ad5d792191f346db948d0ca6614c561e3d3b4b/main/openssl/openssl-fips.post-install"
+  },
+  "aports/runtime/util-linux/util-linux-misc.post-upgrade": {
+    "git_blob": "aa911c41e0320301f4efe9feb1ceac48c61e8f2d",
+    "sha256": "ca26b40f191f935ab7bd9cf31bb1e521cbd7e7a8e5ece9f88986d2e067e042cd",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/087ea48145e24307010ba91f403c5ff8f402568c/main/util-linux/util-linux-misc.post-upgrade"
+  },
+  "aports/superseded/busybox/busybox-extras.post-install": {
+    "git_blob": "dc663a554fd7a8fc1a3c1e15477fae249a399dee",
+    "sha256": "d9fc2353305920237a46b75c8b184166e6a2f9b6aaba5c96ed80d5234534141c",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/670c4c332e98ff2e88db95867c088c82161d1cf5/main/busybox/busybox-extras.post-install"
+  },
+  "aports/superseded/busybox/busybox-extras.pre-deinstall": {
+    "git_blob": "2634c6a31cb022233b8e111d3884e9a768c1f9b9",
+    "sha256": "921289ece87e6a645d15dcd7fea4cd96e3c1a3ad393f7a98f6cad03bb7266aea",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/670c4c332e98ff2e88db95867c088c82161d1cf5/main/busybox/busybox-extras.pre-deinstall"
+  },
+  "aports/superseded/busybox/busybox.post-install": {
+    "git_blob": "f575396bb1a66c0a4f07c838ee908fc08201cc2d",
+    "sha256": "13c120a1c714ecafa7fe1fc748406a89dfffc549118ebce324b53d4bbb4ba75f",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/670c4c332e98ff2e88db95867c088c82161d1cf5/main/busybox/busybox.post-install"
+  },
+  "aports/superseded/busybox/busybox.post-upgrade": {
+    "git_blob": "5e3263c7cb6d1b9c32ce2e00a35efc488c922349",
+    "sha256": "3cf0a22d2d6c6ed34be6b77ed3973b7c0b7434525744026c0159f5a76f827f49",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/670c4c332e98ff2e88db95867c088c82161d1cf5/main/busybox/busybox.post-upgrade"
+  },
+  "aports/superseded/busybox/busybox.trigger": {
+    "git_blob": "4f80847e37adacf84a2ab7f6087fec4656e94647",
+    "sha256": "c7840b111dd82669de2074ea3c7e345c063928db2bbff650a81289777b3ff98f",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/670c4c332e98ff2e88db95867c088c82161d1cf5/main/busybox/busybox.trigger"
+  },
+  "candidates/411/color-5.0.3.tgz": {
+    "integrity": "sha512-ezmVcLR3xAVp8kYOm4GS45ZLLgIE6SPAFoduLr6hTDajwb3KZ2F46gulK3XpcwRFb5KKGCSezCBAY4Dw4HsyXA==",
+    "proof": "https://registry.npmjs.org/color/5.0.3",
+    "sha256": "4e763a3e3a83462779c5f7aca532bad119101190cba52dedac753a1a43d31c51",
+    "url": "https://registry.npmjs.org/color/-/color-5.0.3.tgz"
+  },
+  "candidates/412/color-convert-3.1.3.tgz": {
+    "integrity": "sha512-fasDH2ont2GqF5HpyO4w0+BcewlhHEZOFn9c1ckZdHpJ56Qb7MHhH/IcJZbBGgvdtwdwNbLvxiBEdg336iA9Sg==",
+    "proof": "https://registry.npmjs.org/color-convert/3.1.3",
+    "sha256": "0b484d5fc8b8104e1f6a65fa83f87af79cfd9f2e6094559476092ea6bce011c3",
+    "url": "https://registry.npmjs.org/color-convert/-/color-convert-3.1.3.tgz"
+  },
+  "candidates/413/color-string-2.1.4.tgz": {
+    "integrity": "sha512-Bb6Cq8oq0IjDOe8wJmi4JeNn763Xs9cfrBcaylK1tPypWzyoy2G3l90v9k64kjphl/ZJjPIShFztenRomi8WTg==",
+    "proof": "https://registry.npmjs.org/color-string/2.1.4",
+    "sha256": "8d2ce81ed139eaf39d209aa7f494a205b42e8a9b029ff254ed013503b7ddf925",
+    "url": "https://registry.npmjs.org/color-string/-/color-string-2.1.4.tgz"
+  },
+  "candidates/414/color-name-2.1.0.tgz": {
+    "integrity": "sha512-1bPaDNFm0axzE4MEAzKPuqKWeRaT43U/hyxKPBdqTfmPF+d6n7FSoTFxLVULUJOmiLp01KjhIPPH+HrXZJN4Rg==",
+    "proof": "https://registry.npmjs.org/color-name/2.1.0",
+    "sha256": "5171f0556db01e150be78372aa6635c364458aadb768be4b4a9f652c0d474044",
+    "url": "https://registry.npmjs.org/color-name/-/color-name-2.1.0.tgz"
+  },
+  "candidates/475/nft-1.10.2.tgz": {
+    "integrity": "sha512-w+WyX5Ulmj4dtTZrxaulqrjaLZHSbnPzx75SJsTNYmotKsqn1JlLnDJa+lz5hn90HJofhl/2MAtw0mCrgM3qYw==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "d654ed7c15d5b0578c0262b4d0d99e6ec6664a09644ffcdf48978e9ed82d29a7",
+    "url": "https://registry.npmjs.org/@vercel/nft/-/nft-1.10.2.tgz"
+  },
+  "candidates/476/og-1.0.1.tgz": {
+    "integrity": "sha512-uLTgu6ZIYuPuDnPpwkYhJsOjogqIhMnjjLREFpRAXjsMpCIQ2RmNX8Iz/5shDXfva1A2V0kC5j+KFVUSc4TVew==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "c7f0946ae4b90f4a38615f69ceacfb5990e865c847b96475752b100b93e4e27f",
+    "url": "https://registry.npmjs.org/@vercel/og/-/og-1.0.1.tgz"
+  },
+  "candidates/485/core-7.26.10.tgz": {
+    "integrity": "sha512-vMqyb7XCDMPvJFFOaT9kxtiRh42GwlZEg1/uIgtZshS5a/8OaduUfCi7kynKgc3Tw/6Uo2D+db9qBttghhmxwQ==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "03de5fbdd939f02afd159797f488d56995250f596a42cea0468b784c8d7fb351",
+    "url": "https://registry.npmjs.org/@babel/core/-/core-7.26.10.tgz"
+  },
+  "candidates/489/busboy-1.6.0.tgz": {
+    "integrity": "sha512-8SFQbg/0hQ9xy3UNTB0YEnsNBbWfhf7RtnzpL7TkBiTBRfrQ9Fxcnz7VJsleJpyp6rVLvXiuORqjlHi5q+PYuA==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "819382c071f2c537cc46c805e3cbb4d335aee8c430f81723a76f128cc8560828",
+    "url": "https://registry.npmjs.org/busboy/-/busboy-1.6.0.tgz"
+  },
+  "candidates/498/constants-browserify-1.0.0.tgz": {
+    "integrity": "sha512-xFxOwqIzR/e1k1gLiWEophSCMqXcwVHIH7akf7b/vxcUeGunlj3hvZaaqxwHsTgn+IndtkQJgSztIDWeumWJDQ==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "ea9307fd609ddce9497e3ca6b49e6102d7326bd337f66c10143b7b326f931f59",
+    "url": "https://registry.npmjs.org/constants-browserify/-/constants-browserify-1.0.0.tgz"
+  },
+  "candidates/522/ignore-loader-0.1.2.tgz": {
+    "integrity": "sha512-yOJQEKrNwoYqrWLS4DcnzM7SEQhRKis5mB+LdKKh4cPmGYlLPR0ozRzHV5jmEk2IxptqJNQA5Cc0gw8Fj12bXA==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "e117fc4fa620b1af05b3a0ac75c8ae9b43213e93d8ef888709616bf459044696",
+    "url": "https://registry.npmjs.org/ignore-loader/-/ignore-loader-0.1.2.tgz"
+  },
+  "candidates/525/is-animated-3.0.19.tgz": {
+    "integrity": "sha512-W+zvP0MI+w30uWXXSSkv0IBTkqVtmi3zvZtK49agbuUUsVBYZH0yR9cCsy4amZ2sR4WM58koMstOvWFbXeA0gA==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "cae2990832f74b9f95b507a7c88b29abd4cad0c8ebc49c0a3802972ebb497dc7",
+    "url": "https://registry.npmjs.org/is-animated/-/is-animated-3.0.19.tgz"
+  },
+  "candidates/551/postcss-preset-env-7.4.3.tgz": {
+    "integrity": "sha512-dlPA65g9KuGv7YsmGyCKtFkZKCPLkoVMUE3omOl6yM+qrynVHxFvf0tMuippIrXB/sB/MyhL1FgTIbrO+qMERg==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "8af3bd0a1660f4c2a696bf1e45ceeb0c615430c43e9fc42b2e2f775aaec91b99",
+    "url": "https://registry.npmjs.org/postcss-preset-env/-/postcss-preset-env-7.4.3.tgz"
+  },
+  "candidates/557/querystring-es3-0.2.1.tgz": {
+    "integrity": "sha512-773xhDQnZBMFobEiztv8LIl70ch5MSF/jUQVlhwFyBILqq96anmoctVIYz+ZRp0qbCKATTn6ev02M3r7Ga5vqA==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "e5a389fe3a87b47ab022d6c1aa77688aa4fd0496e636de9f573c45db256f283e",
+    "url": "https://registry.npmjs.org/querystring-es3/-/querystring-es3-0.2.1.tgz"
+  },
+  "candidates/559/react-19.3.0-canary-89d7b2b4-20261123.tgz": {
+    "integrity": "sha512-HzXtaNlPbqDyAJPERAuZBgHfZVjnMKhrl+/yIpBLJ2AZfsP8loMF5QZYFhYldgr1rJC9DmG12D8kI+N5aXu0jw==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "7579661bc1e1c16e4ffcffacbb9a2da436c93c24fdb54603f30111d4a41339f7",
+    "url": "https://registry.npmjs.org/react/-/react-19.3.0-canary-89d7b2b4-20261123.tgz"
+  },
+  "candidates/560/react-dom-19.3.0-canary-89d7b2b4-20261123.tgz": {
+    "integrity": "sha512-blPYeNgJWYsj2TuJcVmwwv3ph2zsHa1jnk7e8JlbqpdvdhmlYSuETw0iSTXw1tJzzBMqpch2AajwIp7YM5z6dA==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "dac02c2dfe75a1d2b7b7422b7f4da39ac8a2f66181813f44ab3b70395875e26b",
+    "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.0-canary-89d7b2b4-20261123.tgz"
+  },
+  "candidates/561/react-dom-0.0.0-experimental-89d7b2b4-20261123.tgz": {
+    "integrity": "sha512-pboeSDY4vh17NWq18EkOny7iX4NoMlrkwuN4WcLwT2ew1vWjl0MjWthM6z/JqQIshHrapA6J/z2rcx4b+OFGtQ==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "be2ea7e13d535fb291478ad8fa7d7927ab6af8f204a8aa3aa5679190d048dd5c",
+    "url": "https://registry.npmjs.org/react-dom/-/react-dom-0.0.0-experimental-89d7b2b4-20261123.tgz"
+  },
+  "candidates/562/react-0.0.0-experimental-89d7b2b4-20261123.tgz": {
+    "integrity": "sha512-ecrClJUvFdONWxX2noA3CgmX+5uJaj/vi9DAbwpj4HgZZDGCohOEV9COUtYqYxifFStO7lZbWcDDtMbA2NB9JA==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "26aff050be7ac3af3e4632edc536f841e66dbe3deb738d29821823c492980362",
+    "url": "https://registry.npmjs.org/react/-/react-0.0.0-experimental-89d7b2b4-20261123.tgz"
+  },
+  "candidates/565/react-server-dom-turbopack-19.3.0-canary-89d7b2b4-20261123.tgz": {
+    "integrity": "sha512-Ef3lX5BZGVgprBoLKY/4xA0yKCO4BNBGbSNhLX4DDCQIiidy6jX9bXiLuJYiNrkqtoLHw7GhraEkRzz/W1XWPg==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "72de1ff07a5f771893f47c7043561d79bae2292a1cd644ab040e4431be69d4d7",
+    "url": "https://registry.npmjs.org/react-server-dom-turbopack/-/react-server-dom-turbopack-19.3.0-canary-89d7b2b4-20261123.tgz"
+  },
+  "candidates/566/react-server-dom-turbopack-0.0.0-experimental-89d7b2b4-20261123.tgz": {
+    "integrity": "sha512-qWmIb0/CLeECYy25CkynbU0cKNTGorw/7aLrXFeOYVsyNhEoHCM+E3mJnJAWHUATQRGbvQCQFJOQVCVH+2ZlKA==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "3e43c3a5290bf2d7341b747557893f340f85a3f2ac77f0c2e881e0aaf0330737",
+    "url": "https://registry.npmjs.org/react-server-dom-turbopack/-/react-server-dom-turbopack-0.0.0-experimental-89d7b2b4-20261123.tgz"
+  },
+  "candidates/567/react-server-dom-webpack-19.3.0-canary-89d7b2b4-20261123.tgz": {
+    "integrity": "sha512-rDeVDGyPtUW84t/EjCLDoFhxIQt+fR/3D3Dxvgsk83SJeVJx+FM6ABkfsWDtNW5HNM4ucYgQyXhRQYACKWLPEA==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "13e9f9570d717a2cb04a501820672a14c15d875060b612730bccdca1f190139a",
+    "url": "https://registry.npmjs.org/react-server-dom-webpack/-/react-server-dom-webpack-19.3.0-canary-89d7b2b4-20261123.tgz"
+  },
+  "candidates/568/react-server-dom-webpack-0.0.0-experimental-89d7b2b4-20261123.tgz": {
+    "integrity": "sha512-BtL2Bigfmt/UlC16VDobpJY9prCd6MOQOR+yJCWQYbniGQHmKdltOm04Q1jkTcooVXMTZ2fibW66YLXHbYPYKw==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "ee876154f4d1b912169ac16e70fa0cb62bfd1840600773e6affd154a4d978766",
+    "url": "https://registry.npmjs.org/react-server-dom-webpack/-/react-server-dom-webpack-0.0.0-experimental-89d7b2b4-20261123.tgz"
+  },
+  "candidates/572/scheduler-0.28.0-canary-89d7b2b4-20261123.tgz": {
+    "integrity": "sha512-eDiJlZSBybZh2v+ISPfOzDtrJu9Wt8C9bAM/gY7pZJOfhGyv7hvGvKy+9O3lXXThK+gfr0f5DXH6khtnEoPdtg==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "3b1f5f106e48520d4a2c02ea48a6fe33562a43ecd0b52643a5bcb42beebcbc86",
+    "url": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0-canary-89d7b2b4-20261123.tgz"
+  },
+  "candidates/573/scheduler-0.0.0-experimental-89d7b2b4-20261123.tgz": {
+    "integrity": "sha512-Dgxp0puo6L3JPL063NxxLtdV4vKFErT8+TgNeotkbH8hCSUEMNHBzN9b6b6JOnxJqtBrjwjxVZ0VfYR49FgtTg==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "5b4c0fc1c3adb61edb15de239350fc5a51ff5ecbd6418c90d281a3f40389c987",
+    "url": "https://registry.npmjs.org/scheduler/-/scheduler-0.0.0-experimental-89d7b2b4-20261123.tgz"
+  },
+  "candidates/603/webpack-5.98.0.tgz": {
+    "integrity": "sha512-UFynvx+gM44Gv9qFgj0acCQK2VE1CtdfwFdimkapco3hlPCJ/zeq73n2yVKimVbtm+TnApIugGhLJnkU6gjYXA==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "abd3a2b6e5b0a9bd92ff8d89faf11ae0cc29697768e239936cf2f6b613ae9cff",
+    "url": "https://registry.npmjs.org/webpack/-/webpack-5.98.0.tgz"
+  },
+  "candidates/610/satori-0.29.0.tgz": {
+    "integrity": "sha512-fPAfrwNaIQ7EsJLhY382STEqpczN6ZEH9NsKXDQgRcxUXNNPB73iAjSshzFwTaaScT68pxV0pmG6TBzDQ4sEGw==",
+    "proof": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml",
+    "sha256": "10f581742936aac6d1fce884524bc4be5ed03883143af9f49322e74d491cf0b3",
+    "url": "https://registry.npmjs.org/satori/-/satori-0.29.0.tgz"
+  },
+  "docker/node/Dockerfile": {
+    "sha256": "c01582786d289b2686bfd5cc623bf1026933699b6219fd2fa6d35f349252ecb2",
+    "url": "https://raw.githubusercontent.com/nodejs/docker-node/b2c4882ec26580c99b471818debd76e04aac40d7/24/alpine3.25/Dockerfile"
+  },
+  "docker/node/docker-entrypoint.sh": {
+    "sha256": "a15ac9589c04baf9da95b08e0e79b5cf1d75ab8dc64e06a5e68e4ceb0ad7c8ea",
+    "url": "https://raw.githubusercontent.com/nodejs/docker-node/b2c4882ec26580c99b471818debd76e04aac40d7/24/alpine3.25/docker-entrypoint.sh"
+  },
+  "docker/python/Dockerfile": {
+    "sha256": "f9cc3422a53f25c1849a711fa6487ae2d939784bfbb60873b9f7c837dad0d9be",
+    "url": "https://raw.githubusercontent.com/docker-library/python/fe8f639a49fc86ff2976eabe836322d4c6ccc360/3.12/alpine3.25/Dockerfile"
+  },
+  "next/packages/next/package.json": {
+    "sha256": "dd2a9437c7fb9770a611a5ba59cabb1da8fd3d890592a1eae439f9098f53297c",
+    "url": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/packages/next/package.json"
+  },
+  "next/patches/@vercel__og@1.0.1.patch": {
+    "sha256": "9215178a27b6aa7834648d40b4bf45aafe33ebd30e95bc52c51dfae16a828196",
+    "url": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/patches/@vercel__og@1.0.1.patch"
+  },
+  "next/pnpm-lock.yaml": {
+    "sha256": "c86e27bc72d61f16b8e5faeaed3ca5bcf89f9b6251e90d887a2cddaa535ae823",
+    "url": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-lock.yaml"
+  },
+  "next/pnpm-workspace.yaml": {
+    "sha256": "beb34dc6cf4d02d2e07f6d9334439a065aa95142c61c3ee3034befb8975e9498",
+    "url": "https://raw.githubusercontent.com/vercel/next.js/v16.5.2/pnpm-workspace.yaml"
+  },
+  "node/SHASUMS256.txt": {
+    "sha256": "b32739fdcdf461db1b6a446350f9fbc8fe147e65bc38976015c6553181de21cb",
+    "url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt"
+  },
+  "npm/@babel/core/-/core-7.26.10.tgz": {
+    "integrity": "sha512-vMqyb7XCDMPvJFFOaT9kxtiRh42GwlZEg1/uIgtZshS5a/8OaduUfCi7kynKgc3Tw/6Uo2D+db9qBttghhmxwQ==",
+    "sha256": "03de5fbdd939f02afd159797f488d56995250f596a42cea0468b784c8d7fb351",
+    "url": "https://registry.npmjs.org/@babel/core/-/core-7.26.10.tgz"
+  },
+  "npm/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.3.1.tgz": {
+    "integrity": "sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==",
+    "sha256": "a442a795416f8cc3f9e85505f6651a10776c0963cba949ec3dfceefb66f2ccae",
+    "url": "https://registry.npmjs.org/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.3.1.tgz"
+  },
+  "npm/@fontsource-variable/manrope/-/manrope-5.3.2.tgz": {
+    "integrity": "sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==",
+    "sha256": "ac5d3ea9c8582675d8602ff259dc367e8845b1ff5a6b9126bde764b78e9c3780",
+    "url": "https://registry.npmjs.org/@fontsource-variable/manrope/-/manrope-5.3.2.tgz"
+  },
+  "npm/@img/colour/-/colour-1.1.0.tgz": {
+    "integrity": "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==",
+    "sha256": "6c2df3ac33d4b8647191ad8942a579e6004be00c25846677eab85f04702d85b1",
+    "url": "https://registry.npmjs.org/@img/colour/-/colour-1.1.0.tgz"
+  },
+  "npm/@img/sharp-libvips-linuxmusl-x64/-/sharp-libvips-linuxmusl-x64-1.3.5.tgz": {
+    "integrity": "sha512-jqKulDPZucLJvnGhItA8h48eIiV8NbN5pPhYfv2KOYAA7JhuKSLIyrkhXcSoOpeTGpp6M9ALEPWR3WSD1lWTFg==",
+    "sha256": "477d52ada4f4eb410c65d38c4593c998c0f85d3433d574ae55d0d9130cb1649e",
+    "url": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-x64/-/sharp-libvips-linuxmusl-x64-1.3.5.tgz"
+  },
+  "npm/@img/sharp-linuxmusl-x64/-/sharp-linuxmusl-x64-0.35.6.tgz": {
+    "integrity": "sha512-PW4giS1EckJ9xRssMaqByoapbipIlHqeisneFxzyMfe6DzWm7l0n7P/6pYXisNKVG0YCLpGi2O7SHlap0qn7Fg==",
+    "sha256": "f2eec07c3ae0d9f3b12ee16bb62a62e7fb439d8c1ce4d14e48614201356c5adf",
+    "url": "https://registry.npmjs.org/@img/sharp-linuxmusl-x64/-/sharp-linuxmusl-x64-0.35.6.tgz"
+  },
+  "npm/@next/env/-/env-16.5.2.tgz": {
+    "integrity": "sha512-Di6JBuWuRgtuQhgECewctcqCKEu3YaPm1zXvLP62ngUPmBYRWYk9zju430k9GHcNmy9PMiWxDfUVvw33ciH42A==",
+    "sha256": "f2b6b6204102813b637c1447ec2d972c8c43bc1fa37eb30030bb6975f6ddb77e",
+    "url": "https://registry.npmjs.org/@next/env/-/env-16.5.2.tgz"
+  },
+  "npm/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.7.tgz": {
+    "integrity": "sha512-e6g9aoeXgkZmhXjQAgEYEfZp9Pn7xu/RquJI2SkR+QvAZy6rMP2zUcZJOXcmzAL2/arwQrx69L+3KfkJsqNG7Q==",
+    "sha256": "214d68ac137488746e25b05c43874bded7c2ac0df160b362333c8e8c34817039",
+    "url": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.7.tgz"
+  },
+  "npm/@radix-ui/react-context/-/react-context-1.3.2.tgz": {
+    "integrity": "sha512-phE60tbercHmwN6uy8iREpTCVcIRJc3eihj3NlwbVPOL4cdO0zWlgAu5Cl9trFz2lmRhXGW2ar1IPyvkNc832w==",
+    "sha256": "cf1be4991c7aa464d87e72c72151192ea56469e65d9922aaba2348d10390b1f7",
+    "url": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.3.2.tgz"
+  },
+  "npm/@radix-ui/react-dialog/-/react-dialog-1.3.4.tgz": {
+    "integrity": "sha512-Fr9dJRSQRE/gz1v3z54V0IaUMumfkAPfK/fMuhMyp7/xIuhZHWuTKZg+8km2wb69OtsjRnkCoPRai59fe9gaSQ==",
+    "sha256": "acc4b45c50ff87fd5181d757b6e929d805f24e6b4586bfdc3b3fdffda92fe9d6",
+    "url": "https://registry.npmjs.org/@radix-ui/react-dialog/-/react-dialog-1.3.4.tgz"
+  },
+  "npm/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.2.4.tgz": {
+    "integrity": "sha512-DphCV/FMD1DPI9+iG/dH3o7XPgTXB6hEl1UETcDrGP2Jt5DXEPArKMC9hsST2TQp2QD4U+cNdQBWU0uZ5vx5RA==",
+    "sha256": "6d3bacd9c74fbb978db4a869f7936cd79e81e01ec94c10edaa242ee3e013a24a",
+    "url": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.2.4.tgz"
+  },
+  "npm/@radix-ui/react-focus-guards/-/react-focus-guards-1.2.2.tgz": {
+    "integrity": "sha512-/OofybH0EeMGXMFMOF1dElj0SRIbCJjq54MsGXSAIjDjvUWoLbdlK6bCu4CtXeNlDvOgEoyfY13FskmyQBS3mQ==",
+    "sha256": "3083bd28832815638e368b0d402a584a68c5b411965df0936bf7187933d10ece",
+    "url": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.2.2.tgz"
+  },
+  "npm/@radix-ui/react-focus-scope/-/react-focus-scope-1.3.4.tgz": {
+    "integrity": "sha512-dIPLYWS/3xXyI4ps4gDjKDVvJyrohS0jLNqV+QCZTl7ZwSWvKYI+fq11WTCJvwFCvu7zgI3Zi5k5s36Ay2l1+A==",
+    "sha256": "417c55a36af453b7ad3cc67c6e3870ccd746e44e6bb361780b847d43e6b78f4b",
+    "url": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.3.4.tgz"
+  },
+  "npm/@radix-ui/react-id/-/react-id-1.1.6.tgz": {
+    "integrity": "sha512-JUdaGKOeSt6TbL9rVYQbG4Dvfm84fmbUUS6caYo9D98TNXCNqc2bcpYjfp7NvVAE44cZVM4r/PiTV8cOqUOOOw==",
+    "sha256": "a718da6a2dee0fd0eacea6d79ae2aca556b12b45c519a0d1c56ff9bfef1dadf9",
+    "url": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.6.tgz"
+  },
+  "npm/@radix-ui/react-portal/-/react-portal-1.2.3.tgz": {
+    "integrity": "sha512-PB+XSGO/f6/Mcp4rNBLUVGwciOr7GsCyC3oM37Kdgd6dv1LmQLm4nk+HqkzaRCxF7oKMU0goyvVLF14TshnNcw==",
+    "sha256": "189e3809888df7d7a0647a221fd502c2fcebb4844786e4aa2cc5c7867e98a233",
+    "url": "https://registry.npmjs.org/@radix-ui/react-portal/-/react-portal-1.2.3.tgz"
+  },
+  "npm/@radix-ui/react-presence/-/react-presence-1.1.13.tgz": {
+    "integrity": "sha512-+a0yHItzfR+mFM/N1G1LYyEXajSVL2g7tRXkhsITErBOQlvy+ggor3bT7NEBywnXtPTI23ifPmrpvzavV2BAxg==",
+    "sha256": "b136ba9b713de138395afe59e7b1b23b7d8ee4b4cdf63e538c7cad540f0c5175",
+    "url": "https://registry.npmjs.org/@radix-ui/react-presence/-/react-presence-1.1.13.tgz"
+  },
+  "npm/@radix-ui/react-primitive/-/react-primitive-2.2.3.tgz": {
+    "integrity": "sha512-ZjzQ6DzzYzcdRDYq9IuA5sjee7PN+a0/WvFzfTuhrWk8KVSZzheX+9FKi5gytinF0WDf72LLP5xlyDg6dlduIg==",
+    "sha256": "9764917261c4545679b8e77fb377578d07c8eb30511f305d8b3b63d68498f94d",
+    "url": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.2.3.tgz"
+  },
+  "npm/@radix-ui/react-slot/-/react-slot-1.5.3.tgz": {
+    "integrity": "sha512-PUCzX7PM79VFt+jMLiZGZc6zUYrslrWvUt6aqDZJmH8/5Jlt4rio6ctY7IReD3Uyjn8wW11xorBuwX8bvbxL1Q==",
+    "sha256": "740bdebbd2754c0d633b0cbbeba244ba29ac28312eca08d59233ea56fb7c4da4",
+    "url": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.5.3.tgz"
+  },
+  "npm/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.7.tgz": {
+    "integrity": "sha512-wu6l4yZ2EFm4UVmBs0yD2yYsvT1n/cOV2t3RBO72qO76DsQOJFobsAGA1yocMN4dYPTvm6Qr6FR2aiu+uxl4Tg==",
+    "sha256": "0e04e5b02fde3fc3d5a027d6679bc34c881ef4deb72c6746c920febe80bdfed4",
+    "url": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.7.tgz"
+  },
+  "npm/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.3.3.tgz": {
+    "integrity": "sha512-7fhMFU/cH0C/37Uxa5uXQ7OBy/Je7qDEcDI/gjldG9fasI/hDZp/tpXdY9LVLrUh41WFpT6UvbcjnAdoClDTAA==",
+    "sha256": "9f6ab963610549f2ab9e20d717f3eec8659629539adec89d8a20633fe35e7015",
+    "url": "https://registry.npmjs.org/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.3.3.tgz"
+  },
+  "npm/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.7.tgz": {
+    "integrity": "sha512-ucPbzze8BOWZrh+N1HvqRcBpW5YfL3msKyiySJErjAhPV1AwjyxTDlK27TymXoiSDlQ/AoHGUmDwMTjo6gGQdw==",
+    "sha256": "7ee5322d1e21786295d3ef6d7537f275ecaf54ddf413f9c6e590f56ffe071ca2",
+    "url": "https://registry.npmjs.org/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.7.tgz"
+  },
+  "npm/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.6.tgz": {
+    "integrity": "sha512-mnR6QNdzRgmbQdGUqsX87EfKC+4xYwrOJcRNAJB8P4GrNOPBovLC+0RNqYCsKY9wVy2UklIL+dnqR9g3WBEMDQ==",
+    "sha256": "e947a6505a97eb9614780116ca5c01c73120bb7ab8a9ef6111d73923381d8db5",
+    "url": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.6.tgz"
+  },
+  "npm/@radix-ui/utils/-/utils-0.0.5.tgz": {
+    "integrity": "sha512-oWD8ir4kwvjnW3Qk6NJLRSYxnzZeQWuLX1uGu5X3RR3IXMoGIGRipKLoVAXpYE0AGjZIs3rIQI/LTjN+7/ZmeA==",
+    "sha256": "6abc5ab6081f0662a88f6363fc2aac995a1e2362753ff3cc66f94e21094a8186",
+    "url": "https://registry.npmjs.org/@radix-ui/utils/-/utils-0.0.5.tgz"
+  },
+  "npm/@swc/helpers/-/helpers-0.5.24.tgz": {
+    "integrity": "sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==",
+    "sha256": "2b71d8e442125cbbd03acde46127674fbe36a22358440f96181e2c8213e50e32",
+    "url": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.24.tgz"
+  },
+  "npm/baseline-browser-mapping/-/baseline-browser-mapping-2.11.44.tgz": {
+    "integrity": "sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==",
+    "sha256": "a368368c8d569aab3d56107d8a8107b90201e45294316252890234989076f40e",
+    "url": "https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.44.tgz"
+  },
+  "npm/caniuse-lite/-/caniuse-lite-1.0.30001834.tgz": {
+    "integrity": "sha512-m7Jffh8Vc/0K0JdR3aX6Z7iwvq1uzJpGUCTdaiQwBCv2XY7RTB1+m4n102UYldosdAgKCDoilszszKnFxIetPA==",
+    "sha256": "e2025b952d419e4460fd974bb6e5faa4cd0044279843a8288a3fcac4312fa3c9",
+    "url": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001834.tgz"
+  },
+  "npm/client-only/-/client-only-0.0.1.tgz": {
+    "integrity": "sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA==",
+    "sha256": "dcd7bc3868e2d3518d08944559952e4a68f581d89a84b6892de9fd8f40860b19",
+    "url": "https://registry.npmjs.org/client-only/-/client-only-0.0.1.tgz"
+  },
+  "npm/detect-libc/-/detect-libc-2.1.2.tgz": {
+    "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
+    "sha256": "270dec0fc06cff86481da8af2dd8f18dee6b602790b14ef0e1c2c18d7da39427",
+    "url": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz"
+  },
+  "npm/detect-node-es/-/detect-node-es-1.1.0.tgz": {
+    "integrity": "sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==",
+    "sha256": "bc0bc6ee6c25bfd3db4e44dbaa210011dc5a1937a381bbbd92ad857bf5183678",
+    "url": "https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz"
+  },
+  "npm/get-nonce/-/get-nonce-1.0.1.tgz": {
+    "integrity": "sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q==",
+    "sha256": "943112eb62102f2ef56bad6eb50a3fe12bc0b386da0893614d81c735baa05897",
+    "url": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz"
+  },
+  "npm/lucide-react/-/lucide-react-1.93.0.tgz": {
+    "integrity": "sha512-/G3G0jHhAYLAvx693YoDupWHSZlheTIF66t25dnhxi8vfd2DrT6DcsuF1toZyst6iQLLGDp15Q6PKDb7tdwoyQ==",
+    "sha256": "6a19d5d42c5c5e97e5181f9450e30eb7a64de874f14f616ff0a655bacfd80e9a",
+    "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.93.0.tgz"
+  },
+  "npm/nanoid/-/nanoid-3.3.20.tgz": {
+    "integrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
+    "sha256": "5ae134779aa22c2c04b691d361bc1f3c004c354e81c7ee166ea1c6e848eedc4f",
+    "url": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz"
+  },
+  "npm/next/-/next-16.5.2.tgz": {
+    "integrity": "sha512-FyzA37Qy2PyYXfu8otcZVJc/qnKlzfruypVegdfeSUmA34QQOQHDZ1iYcKLlLMOCDa7i72FE9M3FfhyZblYuYw==",
+    "sha256": "2596475487f4d44acfad50aa9d3f1f06875191ba50fcf61d6a362763a908ea23",
+    "url": "https://registry.npmjs.org/next/-/next-16.5.2.tgz"
+  },
+  "npm/picocolors/-/picocolors-1.1.1.tgz": {
+    "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+    "sha256": "d3aedb2807967b7eb37fd11b03b7e3701e725af79c650d0812ff7213f8f882d9",
+    "url": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz"
+  },
+  "npm/postcss/-/postcss-8.5.23.tgz": {
+    "integrity": "sha512-g50586zr4bZmwFiTlflMu8E0bDTb5I5gertgwAKmsdUlTQIhZtunzUlD1WSzwcVWPoAVpsrA6vlfCD7oXvRwgg==",
+    "sha256": "d2cf324ff10baf8c34e1c79309bf2bfe15ee9b6e957f665737b9a9604c0744f1",
+    "url": "https://registry.npmjs.org/postcss/-/postcss-8.5.23.tgz"
+  },
+  "npm/postcss/-/postcss-8.5.35.tgz": {
+    "integrity": "sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==",
+    "sha256": "88b69910edc43c975539dd1ac66ba77d9210fac92e55024ff1f9ddb796f90ff0",
+    "url": "https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz"
+  },
+  "npm/react-dom/-/react-dom-19.3.1.tgz": {
+    "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+    "sha256": "8b49975821eec6311e00d2b3f4b8337923253c876517388a33f9839c61ab262e",
+    "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz"
+  },
+  "npm/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.9.tgz": {
+    "integrity": "sha512-U6bw41y+wEfQ0cIkoAsQOjJh1X73O4QA9HukDUY3wFeFyFWfKMHt4P7l44hfM6WesWeOH3gR3zHyInHNvKKcXg==",
+    "sha256": "56a9b273c9217491f8426cf61c5a67cf03b1e76a56481f90e520429f6832d1f9",
+    "url": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.9.tgz"
+  },
+  "npm/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz": {
+    "integrity": "sha512-Iqb9NjCCTt6Hf+vOdNIZGdTiH1QSqr27H/Ek9sv/a97gfueI/5h1s3yRi1nngzMUaOOToin5dI1dXKdXiF+u0Q==",
+    "sha256": "b9c7cc76fbd5cfb209e03b668228d56e14a76afc922434e5964f2d2f36ccf1cc",
+    "url": "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz"
+  },
+  "npm/react-style-singleton/-/react-style-singleton-2.2.3.tgz": {
+    "integrity": "sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ==",
+    "sha256": "8cd3380ee25e0ac80060dcee138c61433862a992fc21d665da823efbfe43ff0f",
+    "url": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz"
+  },
+  "npm/react/-/react-19.3.1.tgz": {
+    "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+    "sha256": "56936913918dcf1f7a6fe58784e79df54b18200a88655ce809cf5e9c4ef871aa",
+    "url": "https://registry.npmjs.org/react/-/react-19.3.1.tgz"
+  },
+  "npm/scheduler/-/scheduler-0.28.0.tgz": {
+    "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
+    "sha256": "302995d590e3c0a11eeb40d1d0f299c1df1800135d599d85cdd5faeb614f32d6",
+    "url": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz"
+  },
+  "npm/semver/-/semver-7.8.6.tgz": {
+    "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+    "sha256": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf",
+    "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz"
+  },
+  "npm/server-only/-/server-only-0.0.1.tgz": {
+    "integrity": "sha512-qepMx2JxAa5jjfzxG79yPPq+8BuFToHd1hm7kI+Z4zAq1ftQiP7HcxMhDDItrbtwVeLg/cY2JnKnrcFkmiswNA==",
+    "sha256": "1e4047892103e8f81503c99fb88ad47394b8438088c999e683ae2e6987145271",
+    "url": "https://registry.npmjs.org/server-only/-/server-only-0.0.1.tgz"
+  },
+  "npm/sharp/-/sharp-0.35.6.tgz": {
+    "integrity": "sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA==",
+    "sha256": "a25cc735c6353da86410bbdbd2d8de88d66f6bf392cb791f2a70c3b784df2022",
+    "url": "https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz"
+  },
+  "npm/source-map-js/-/source-map-js-1.3.0.tgz": {
+    "integrity": "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==",
+    "sha256": "93b42c8ee33df072842141fa9218dbf264646db91290fba0cec6b4401aeee08d",
+    "url": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz"
+  },
+  "npm/styled-jsx/-/styled-jsx-5.1.6.tgz": {
+    "integrity": "sha512-qSVyDTeMotdvQYoHWLNGwRFJHC+i+ZvdBRYosOFgC+Wg1vx4frN2/RG/NA7SYqqvKNLf39P2LSRA2pu6n0XYZA==",
+    "sha256": "42484b6c98ce658ee672927a3f7b9ac8920dfff3e406c01fbd62e2a8761bb7f9",
+    "url": "https://registry.npmjs.org/styled-jsx/-/styled-jsx-5.1.6.tgz"
+  },
+  "npm/tailwindcss/-/tailwindcss-4.3.5.tgz": {
+    "integrity": "sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==",
+    "sha256": "3e30a765102ecded1dc1bf50d95de93d94ae0807f86cda155bb2aff4945ebb8b",
+    "url": "https://registry.npmjs.org/tailwindcss/-/tailwindcss-4.3.5.tgz"
+  },
+  "npm/tslib/-/tslib-2.9.1.tgz": {
+    "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
+    "sha256": "8092ae46b512c361b086443cc1b6ae94bfe2587b75034663e4b89d24ba40670a",
+    "url": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz"
+  },
+  "npm/use-callback-ref/-/use-callback-ref-1.3.3.tgz": {
+    "integrity": "sha512-jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg==",
+    "sha256": "f1c0efff7a48011a8ad317c555fd043ef6e427c78b00ca2d438682958d880600",
+    "url": "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.3.tgz"
+  },
+  "npm/use-sidecar/-/use-sidecar-1.1.3.tgz": {
+    "integrity": "sha512-Fedw0aZvkhynoPYlA5WXrMCAMm+nSWdZt6lzJQ7Ok8S6Q+VsHmHpRWndVRJ8Be0ZbkfPc5LRYH+5XrzXcEeLRQ==",
+    "sha256": "06e3040fe38ac958402bbda2cd640b556786048b6bd3d97900eec1d80702c0f8",
+    "url": "https://registry.npmjs.org/use-sidecar/-/use-sidecar-1.1.3.tgz"
+  },
+  "rust/06ce201370fcde0d1b0d47cac8ecb1b0b312c9f9.LICENSE": {
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "url": "https://raw.githubusercontent.com/bytecodealliance/wasi-rs/06ce201370fcde0d1b0d47cac8ecb1b0b312c9f9/LICENSE-MIT"
+  },
+  "rust/6c0b83d35b6fc31a7607efe456e387df45476314.LICENSE": {
+    "sha256": "7bc7d5de2a0b793d4e1adb7ffcb99387776adc1f15f055bc3b667ea449249e6a",
+    "url": "https://raw.githubusercontent.com/vexide/vex-sdk/6c0b83d35b6fc31a7607efe456e387df45476314/LICENSE.md"
+  },
+  "rust/adcc6cdb981bcf2101437edbd3ef6144246621d3.LICENSE": {
+    "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+    "url": "https://raw.githubusercontent.com/fortanix/rust-sgx/adcc6cdb981bcf2101437edbd3ef6144246621d3/LICENSE"
+  },
+  "rust/addr2line-0.27.1.crate": {
+    "sha256": "e567177890eb1617b1f774005b66b26b2377afd138a2ca37aae7d8f0c81429d4",
+    "url": "https://static.crates.io/crates/addr2line/addr2line-0.27.1.crate"
+  },
+  "rust/adler2-2.0.1.crate": {
+    "sha256": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
+    "url": "https://static.crates.io/crates/adler2/adler2-2.0.1.crate"
+  },
+  "rust/aho-corasick-1.1.4.crate": {
+    "sha256": "ddd31a130427c27518df266943a5308ed92d4b226cc639f5a8f1002816174301",
+    "url": "https://static.crates.io/crates/aho-corasick/aho-corasick-1.1.4.crate"
+  },
+  "rust/anstream-1.0.0.crate": {
+    "sha256": "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d",
+    "url": "https://static.crates.io/crates/anstream/anstream-1.0.0.crate"
+  },
+  "rust/anstyle-1.0.14.crate": {
+    "sha256": "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000",
+    "url": "https://static.crates.io/crates/anstyle/anstyle-1.0.14.crate"
+  },
+  "rust/anstyle-parse-1.0.0.crate": {
+    "sha256": "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e",
+    "url": "https://static.crates.io/crates/anstyle-parse/anstyle-parse-1.0.0.crate"
+  },
+  "rust/anstyle-query-1.1.5.crate": {
+    "sha256": "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc",
+    "url": "https://static.crates.io/crates/anstyle-query/anstyle-query-1.1.5.crate"
+  },
+  "rust/anstyle-wincon-3.0.11.crate": {
+    "sha256": "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d",
+    "url": "https://static.crates.io/crates/anstyle-wincon/anstyle-wincon-3.0.11.crate"
+  },
+  "rust/anyhow-1.0.102.crate": {
+    "sha256": "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c",
+    "url": "https://static.crates.io/crates/anyhow/anyhow-1.0.102.crate"
+  },
+  "rust/autocfg-1.5.0.crate": {
+    "sha256": "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8",
+    "url": "https://static.crates.io/crates/autocfg/autocfg-1.5.0.crate"
+  },
+  "rust/bitflags-2.11.0.crate": {
+    "sha256": "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af",
+    "url": "https://static.crates.io/crates/bitflags/bitflags-2.11.0.crate"
+  },
+  "rust/bstr-1.13.1.crate": {
+    "sha256": "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f",
+    "url": "https://static.crates.io/crates/bstr/bstr-1.13.1.crate"
+  },
+  "rust/cc-1.2.59.crate": {
+    "sha256": "b7a4d3ec6524d28a329fc53654bbadc9bdd7b0431f5d65f1a56ffb28a1ee5283",
+    "url": "https://static.crates.io/crates/cc/cc-1.2.59.crate"
+  },
+  "rust/cc-1.4.3.crate": {
+    "sha256": "509591b7bcd67f4ef775afad7662703b4935daaa6ec0e5605cfb1090b32a2b6d",
+    "url": "https://static.crates.io/crates/cc/cc-1.4.3.crate"
+  },
+  "rust/cfg-if-1.0.4.crate": {
+    "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+    "url": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.4.crate"
+  },
+  "rust/clap-4.6.0.crate": {
+    "sha256": "b193af5b67834b676abd72466a96c1024e6a6ad978a1f484bd90b85c94041351",
+    "url": "https://static.crates.io/crates/clap/clap-4.6.0.crate"
+  },
+  "rust/clap_builder-4.6.0.crate": {
+    "sha256": "714a53001bf66416adb0e2ef5ac857140e7dc3a0c48fb28b2f10762fc4b5069f",
+    "url": "https://static.crates.io/crates/clap_builder/clap_builder-4.6.0.crate"
+  },
+  "rust/clap_derive-4.6.0.crate": {
+    "sha256": "1110bd8a634a1ab8cb04345d8d878267d57c3cf1b38d91b71af6686408bbca6a",
+    "url": "https://static.crates.io/crates/clap_derive/clap_derive-4.6.0.crate"
+  },
+  "rust/clap_lex-1.1.0.crate": {
+    "sha256": "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9",
+    "url": "https://static.crates.io/crates/clap_lex/clap_lex-1.1.0.crate"
+  },
+  "rust/colorchoice-1.0.5.crate": {
+    "sha256": "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570",
+    "url": "https://static.crates.io/crates/colorchoice/colorchoice-1.0.5.crate"
+  },
+  "rust/crossbeam-deque-0.8.6.crate": {
+    "sha256": "9dd111b7b7f7d55b72c0a6ae361660ee5853c9af73f70c3c2ef6858b950e2e51",
+    "url": "https://static.crates.io/crates/crossbeam-deque/crossbeam-deque-0.8.6.crate"
+  },
+  "rust/crossbeam-epoch-0.9.18.crate": {
+    "sha256": "5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e",
+    "url": "https://static.crates.io/crates/crossbeam-epoch/crossbeam-epoch-0.9.18.crate"
+  },
+  "rust/crossbeam-utils-0.8.21.crate": {
+    "sha256": "d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28",
+    "url": "https://static.crates.io/crates/crossbeam-utils/crossbeam-utils-0.8.21.crate"
+  },
+  "rust/d4e317f22c3bace76cb3205003bcc34b4929037d.LICENSE": {
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "url": "https://raw.githubusercontent.com/bytecodealliance/wasm-tools/d4e317f22c3bace76cb3205003bcc34b4929037d/LICENSE-MIT"
+  },
+  "rust/darling-0.23.0.crate": {
+    "sha256": "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d",
+    "url": "https://static.crates.io/crates/darling/darling-0.23.0.crate"
+  },
+  "rust/darling_core-0.23.0.crate": {
+    "sha256": "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0",
+    "url": "https://static.crates.io/crates/darling_core/darling_core-0.23.0.crate"
+  },
+  "rust/darling_macro-0.23.0.crate": {
+    "sha256": "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d",
+    "url": "https://static.crates.io/crates/darling_macro/darling_macro-0.23.0.crate"
+  },
+  "rust/dlmalloc-0.2.14.crate": {
+    "sha256": "ad5208a115eaba24916f7456929832e310a81518c641f93fee4f89aa93aa3675",
+    "url": "https://static.crates.io/crates/dlmalloc/dlmalloc-0.2.14.crate"
+  },
+  "rust/e26d5ebea0b8dbfdadaafc13bd4ee3814a7d01dd.LICENSE": {
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "url": "https://raw.githubusercontent.com/bytecodealliance/wasm-tools/e26d5ebea0b8dbfdadaafc13bd4ee3814a7d01dd/LICENSE-MIT"
+  },
+  "rust/e55b3b02fcda2a016f5df14573ff05c5b1e313d6.LICENSE": {
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "url": "https://raw.githubusercontent.com/bytecodealliance/wasi/e55b3b02fcda2a016f5df14573ff05c5b1e313d6/LICENSE-MIT"
+  },
+  "rust/either-1.15.0.crate": {
+    "sha256": "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719",
+    "url": "https://static.crates.io/crates/either/either-1.15.0.crate"
+  },
+  "rust/env_filter-1.0.1.crate": {
+    "sha256": "32e90c2accc4b07a8456ea0debdc2e7587bdd890680d71173a15d4ae604f6eef",
+    "url": "https://static.crates.io/crates/env_filter/env_filter-1.0.1.crate"
+  },
+  "rust/env_logger-0.10.2.crate": {
+    "sha256": "4cd405aab171cb85d6735e5c8d9db038c17d3ca007a4d2c25f337935c3d90580",
+    "url": "https://static.crates.io/crates/env_logger/env_logger-0.10.2.crate"
+  },
+  "rust/env_logger-0.11.10.crate": {
+    "sha256": "0621c04f2196ac3f488dd583365b9c09be011a4ab8b9f37248ffcc8f6198b56a",
+    "url": "https://static.crates.io/crates/env_logger/env_logger-0.11.10.crate"
+  },
+  "rust/equivalent-1.0.2.crate": {
+    "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f",
+    "url": "https://static.crates.io/crates/equivalent/equivalent-1.0.2.crate"
+  },
+  "rust/errno-0.3.14.crate": {
+    "sha256": "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb",
+    "url": "https://static.crates.io/crates/errno/errno-0.3.14.crate"
+  },
+  "rust/f2393e6e98fa5f9236cac580db8a3fc9de6a4b70.LICENSE": {
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "url": "https://raw.githubusercontent.com/bytecodealliance/wit-bindgen/f2393e6e98fa5f9236cac580db8a3fc9de6a4b70/LICENSE-MIT"
+  },
+  "rust/fastrand-2.4.1.crate": {
+    "sha256": "9f1f227452a390804cdb637b74a86990f2a7d7ba4b7d5693aac9b4dd6defd8d6",
+    "url": "https://static.crates.io/crates/fastrand/fastrand-2.4.1.crate"
+  },
+  "rust/find-msvc-tools-0.1.11.crate": {
+    "sha256": "d45db016d36b838f563236e9193d0ee6ce38f3f68b6c94e914b4929c96bbb890",
+    "url": "https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.11.crate"
+  },
+  "rust/find-msvc-tools-0.1.9.crate": {
+    "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582",
+    "url": "https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.9.crate"
+  },
+  "rust/foldhash-0.1.5.crate": {
+    "sha256": "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2",
+    "url": "https://static.crates.io/crates/foldhash/foldhash-0.1.5.crate"
+  },
+  "rust/foldhash-0.2.0.crate": {
+    "sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb",
+    "url": "https://static.crates.io/crates/foldhash/foldhash-0.2.0.crate"
+  },
+  "rust/fortanix-sgx-abi-0.6.1.crate": {
+    "sha256": "5efc85edd5b83e8394f4371dd0da6859dff63dd387dab8568fece6af4cde6f84",
+    "url": "https://static.crates.io/crates/fortanix-sgx-abi/fortanix-sgx-abi-0.6.1.crate"
+  },
+  "rust/getopts-0.2.24.crate": {
+    "sha256": "cfe4fbac503b8d1f88e6676011885f34b7174f46e59956bba534ba83abded4df",
+    "url": "https://static.crates.io/crates/getopts/getopts-0.2.24.crate"
+  },
+  "rust/getrandom-0.3.4.crate": {
+    "sha256": "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd",
+    "url": "https://static.crates.io/crates/getrandom/getrandom-0.3.4.crate"
+  },
+  "rust/getrandom-0.4.2.crate": {
+    "sha256": "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555",
+    "url": "https://static.crates.io/crates/getrandom/getrandom-0.4.2.crate"
+  },
+  "rust/gimli-0.34.0.crate": {
+    "sha256": "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10",
+    "url": "https://static.crates.io/crates/gimli/gimli-0.34.0.crate"
+  },
+  "rust/hashbrown-0.12.3.crate": {
+    "sha256": "8a9ee70c43aaf417c914396645a0fa852624801b24ebb7ae78fe8272889ac888",
+    "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.12.3.crate"
+  },
+  "rust/hashbrown-0.15.5.crate": {
+    "sha256": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1",
+    "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.15.5.crate"
+  },
+  "rust/hashbrown-0.16.1.crate": {
+    "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100",
+    "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.16.1.crate"
+  },
+  "rust/hashbrown-0.17.1.crate": {
+    "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a",
+    "url": "https://static.crates.io/crates/hashbrown/hashbrown-0.17.1.crate"
+  },
+  "rust/heck-0.5.0.crate": {
+    "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+    "url": "https://static.crates.io/crates/heck/heck-0.5.0.crate"
+  },
+  "rust/hermit-abi-0.5.2.crate": {
+    "sha256": "fc0fef456e4baa96da950455cd02c081ca953b141298e41db3fc7e36b1da849c",
+    "url": "https://static.crates.io/crates/hermit-abi/hermit-abi-0.5.2.crate"
+  },
+  "rust/hermit-abi-0.5.3.crate": {
+    "sha256": "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284",
+    "url": "https://static.crates.io/crates/hermit-abi/hermit-abi-0.5.3.crate"
+  },
+  "rust/humantime-2.3.0.crate": {
+    "sha256": "135b12329e5e3ce057a9f972339ea52bc954fe1e9358ef27f95e89716fbc5424",
+    "url": "https://static.crates.io/crates/humantime/humantime-2.3.0.crate"
+  },
+  "rust/id-arena-2.3.0.crate": {
+    "sha256": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954",
+    "url": "https://static.crates.io/crates/id-arena/id-arena-2.3.0.crate"
+  },
+  "rust/ident_case-1.0.1.crate": {
+    "sha256": "b9e0384b61958566e926dc50660321d12159025e767c18e043daf26b70104c39",
+    "url": "https://static.crates.io/crates/ident_case/ident_case-1.0.1.crate"
+  },
+  "rust/indexmap-1.9.3.crate": {
+    "sha256": "bd070e393353796e801d209ad339e89596eb4c8d430d18ede6a1cced8fafbd99",
+    "url": "https://static.crates.io/crates/indexmap/indexmap-1.9.3.crate"
+  },
+  "rust/indexmap-2.13.1.crate": {
+    "sha256": "45a8a2b9cb3e0b0c1803dbb0758ffac5de2f425b23c28f518faabd9d805342ff",
+    "url": "https://static.crates.io/crates/indexmap/indexmap-2.13.1.crate"
+  },
+  "rust/is-terminal-0.4.17.crate": {
+    "sha256": "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46",
+    "url": "https://static.crates.io/crates/is-terminal/is-terminal-0.4.17.crate"
+  },
+  "rust/is_terminal_polyfill-1.70.2.crate": {
+    "sha256": "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695",
+    "url": "https://static.crates.io/crates/is_terminal_polyfill/is_terminal_polyfill-1.70.2.crate"
+  },
+  "rust/itertools-0.15.0.crate": {
+    "sha256": "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc",
+    "url": "https://static.crates.io/crates/itertools/itertools-0.15.0.crate"
+  },
+  "rust/itoa-1.0.18.crate": {
+    "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+    "url": "https://static.crates.io/crates/itoa/itoa-1.0.18.crate"
+  },
+  "rust/leb128fmt-0.1.0.crate": {
+    "sha256": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2",
+    "url": "https://static.crates.io/crates/leb128fmt/leb128fmt-0.1.0.crate"
+  },
+  "rust/libc-0.2.184.crate": {
+    "sha256": "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af",
+    "url": "https://static.crates.io/crates/libc/libc-0.2.184.crate"
+  },
+  "rust/libc-0.2.189.crate": {
+    "sha256": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+    "url": "https://static.crates.io/crates/libc/libc-0.2.189.crate"
+  },
+  "rust/linked-hash-map-0.5.6.crate": {
+    "sha256": "0717cef1bc8b636c6e1c1bbdefc09e6322da8a9321966e8928ef80d20f7f770f",
+    "url": "https://static.crates.io/crates/linked-hash-map/linked-hash-map-0.5.6.crate"
+  },
+  "rust/linux-raw-sys-0.12.1.crate": {
+    "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53",
+    "url": "https://static.crates.io/crates/linux-raw-sys/linux-raw-sys-0.12.1.crate"
+  },
+  "rust/log-0.4.29.crate": {
+    "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897",
+    "url": "https://static.crates.io/crates/log/log-0.4.29.crate"
+  },
+  "rust/memchr-2.8.0.crate": {
+    "sha256": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79",
+    "url": "https://static.crates.io/crates/memchr/memchr-2.8.0.crate"
+  },
+  "rust/memchr-2.8.3.crate": {
+    "sha256": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+    "url": "https://static.crates.io/crates/memchr/memchr-2.8.3.crate"
+  },
+  "rust/miniz_oxide-0.9.1.crate": {
+    "sha256": "b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c",
+    "url": "https://static.crates.io/crates/miniz_oxide/miniz_oxide-0.9.1.crate"
+  },
+  "rust/moto-rt-0.17.4.crate": {
+    "sha256": "9f3c01b588c6d37e3f4f065712c4f33e12fad17ad4152a70e8346991e2bbe92e",
+    "url": "https://static.crates.io/crates/moto-rt/moto-rt-0.17.4.crate"
+  },
+  "rust/object-0.39.1.crate": {
+    "sha256": "2e5a6c098c7a3b6547378093f5cc30bc54fd361ce711e05293a5cc589562739b",
+    "url": "https://static.crates.io/crates/object/object-0.39.1.crate"
+  },
+  "rust/once_cell-1.21.4.crate": {
+    "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+    "url": "https://static.crates.io/crates/once_cell/once_cell-1.21.4.crate"
+  },
+  "rust/once_cell_polyfill-1.70.2.crate": {
+    "sha256": "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe",
+    "url": "https://static.crates.io/crates/once_cell_polyfill/once_cell_polyfill-1.70.2.crate"
+  },
+  "rust/ppv-lite86-0.2.21.crate": {
+    "sha256": "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9",
+    "url": "https://static.crates.io/crates/ppv-lite86/ppv-lite86-0.2.21.crate"
+  },
+  "rust/pretty_env_logger-0.5.0.crate": {
+    "sha256": "865724d4dbe39d9f3dd3b52b88d859d66bcb2d6a0acfd5ea68a65fb66d4bdc1c",
+    "url": "https://static.crates.io/crates/pretty_env_logger/pretty_env_logger-0.5.0.crate"
+  },
+  "rust/prettyplease-0.2.37.crate": {
+    "sha256": "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b",
+    "url": "https://static.crates.io/crates/prettyplease/prettyplease-0.2.37.crate"
+  },
+  "rust/proc-macro2-1.0.106.crate": {
+    "sha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934",
+    "url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.106.crate"
+  },
+  "rust/quick-xml-0.33.0.crate": {
+    "sha256": "0ca7dd09b5f4a9029c35e323b086d0a68acdc673317b9c4d002c6f1d4a7278c6",
+    "url": "https://static.crates.io/crates/quick-xml/quick-xml-0.33.0.crate"
+  },
+  "rust/quick-xml-0.37.5.crate": {
+    "sha256": "331e97a1af0bf59823e6eadffe373d7b27f485be8748f71471c662c1f269b7fb",
+    "url": "https://static.crates.io/crates/quick-xml/quick-xml-0.37.5.crate"
+  },
+  "rust/quickcheck-1.1.0.crate": {
+    "sha256": "95c589f335db0f6aaa168a7cd27b1fc6920f5e1470c804f814d9cd6e62a0f70b",
+    "url": "https://static.crates.io/crates/quickcheck/quickcheck-1.1.0.crate"
+  },
+  "rust/quote-1.0.45.crate": {
+    "sha256": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924",
+    "url": "https://static.crates.io/crates/quote/quote-1.0.45.crate"
+  },
+  "rust/r-efi-5.3.0.crate": {
+    "sha256": "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f",
+    "url": "https://static.crates.io/crates/r-efi/r-efi-5.3.0.crate"
+  },
+  "rust/r-efi-6.0.0.crate": {
+    "sha256": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf",
+    "url": "https://static.crates.io/crates/r-efi/r-efi-6.0.0.crate"
+  },
+  "rust/r-efi-alloc-2.1.0.crate": {
+    "sha256": "dc2f58ef3ca9bb0f9c44d9aa8537601bcd3df94cc9314a40178cadf7d4466354",
+    "url": "https://static.crates.io/crates/r-efi-alloc/r-efi-alloc-2.1.0.crate"
+  },
+  "rust/rand-0.10.1.crate": {
+    "sha256": "d2e8e8bcc7961af1fdac401278c6a831614941f6164ee3bf4ce61b7edb162207",
+    "url": "https://static.crates.io/crates/rand/rand-0.10.1.crate"
+  },
+  "rust/rand-0.9.4.crate": {
+    "sha256": "44c5af06bb1b7d3216d91932aed5265164bf384dc89cd6ba05cf59a35f5f76ea",
+    "url": "https://static.crates.io/crates/rand/rand-0.9.4.crate"
+  },
+  "rust/rand-0.9.5.crate": {
+    "sha256": "b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41",
+    "url": "https://static.crates.io/crates/rand/rand-0.9.5.crate"
+  },
+  "rust/rand_chacha-0.9.0.crate": {
+    "sha256": "d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb",
+    "url": "https://static.crates.io/crates/rand_chacha/rand_chacha-0.9.0.crate"
+  },
+  "rust/rand_core-0.10.0.crate": {
+    "sha256": "0c8d0fd677905edcbeedbf2edb6494d676f0e98d54d5cf9bda0b061cb8fb8aba",
+    "url": "https://static.crates.io/crates/rand_core/rand_core-0.10.0.crate"
+  },
+  "rust/rand_core-0.9.5.crate": {
+    "sha256": "76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c",
+    "url": "https://static.crates.io/crates/rand_core/rand_core-0.9.5.crate"
+  },
+  "rust/rand_xorshift-0.4.0.crate": {
+    "sha256": "513962919efc330f829edb2535844d1b912b0fbe2ca165d613e4e8788bb05a5a",
+    "url": "https://static.crates.io/crates/rand_xorshift/rand_xorshift-0.4.0.crate"
+  },
+  "rust/rayon-1.11.0.crate": {
+    "sha256": "368f01d005bf8fd9b1206fb6fa653e6c4a81ceb1466406b81792d87c5677a58f",
+    "url": "https://static.crates.io/crates/rayon/rayon-1.11.0.crate"
+  },
+  "rust/rayon-core-1.13.0.crate": {
+    "sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+    "url": "https://static.crates.io/crates/rayon-core/rayon-core-1.13.0.crate"
+  },
+  "rust/regex-1.12.3.crate": {
+    "sha256": "e10754a14b9137dd7b1e3e5b0493cc9171fdd105e0ab477f51b72e7f3ac0e276",
+    "url": "https://static.crates.io/crates/regex/regex-1.12.3.crate"
+  },
+  "rust/regex-automata-0.4.14.crate": {
+    "sha256": "6e1dd4122fc1595e8162618945476892eefca7b88c52820e74af6262213cae8f",
+    "url": "https://static.crates.io/crates/regex-automata/regex-automata-0.4.14.crate"
+  },
+  "rust/regex-syntax-0.8.10.crate": {
+    "sha256": "dc897dd8d9e8bd1ed8cdad82b5966c3e0ecae09fb1907d58efaa013543185d0a",
+    "url": "https://static.crates.io/crates/regex-syntax/regex-syntax-0.8.10.crate"
+  },
+  "rust/rust-src.tar.xz": {
+    "sha256": "107afa7819b500c573b21a160b08f1a20bc2dfd99550717e1ffbbdb09da7ec6e",
+    "url": "https://static.rust-lang.org/dist/2026-11-12/rust-src-1.100.0.tar.xz"
+  },
+  "rust/rustc-demangle-0.1.28.crate": {
+    "sha256": "b74b56ffa8bb2830709a538c2cbcae9aa062db0d2a42563bfb09bdaae44020eb",
+    "url": "https://static.crates.io/crates/rustc-demangle/rustc-demangle-0.1.28.crate"
+  },
+  "rust/rustc-literal-escaper-0.0.8.crate": {
+    "sha256": "bfe6f213fb658c8fb95baabd5420393438cf5a98d707f5dd701d9197c705f71e",
+    "url": "https://static.crates.io/crates/rustc-literal-escaper/rustc-literal-escaper-0.0.8.crate"
+  },
+  "rust/rustix-1.1.4.crate": {
+    "sha256": "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190",
+    "url": "https://static.crates.io/crates/rustix/rustix-1.1.4.crate"
+  },
+  "rust/ryu-1.0.23.crate": {
+    "sha256": "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f",
+    "url": "https://static.crates.io/crates/ryu/ryu-1.0.23.crate"
+  },
+  "rust/same-file-1.0.6.crate": {
+    "sha256": "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502",
+    "url": "https://static.crates.io/crates/same-file/same-file-1.0.6.crate"
+  },
+  "rust/semver-1.0.28.crate": {
+    "sha256": "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd",
+    "url": "https://static.crates.io/crates/semver/semver-1.0.28.crate"
+  },
+  "rust/serde-1.0.228.crate": {
+    "sha256": "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e",
+    "url": "https://static.crates.io/crates/serde/serde-1.0.228.crate"
+  },
+  "rust/serde_core-1.0.228.crate": {
+    "sha256": "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad",
+    "url": "https://static.crates.io/crates/serde_core/serde_core-1.0.228.crate"
+  },
+  "rust/serde_derive-1.0.228.crate": {
+    "sha256": "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79",
+    "url": "https://static.crates.io/crates/serde_derive/serde_derive-1.0.228.crate"
+  },
+  "rust/serde_json-1.0.149.crate": {
+    "sha256": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+    "url": "https://static.crates.io/crates/serde_json/serde_json-1.0.149.crate"
+  },
+  "rust/serde_with-3.18.0.crate": {
+    "sha256": "dd5414fad8e6907dbdd5bc441a50ae8d6e26151a03b1de04d89a5576de61d01f",
+    "url": "https://static.crates.io/crates/serde_with/serde_with-3.18.0.crate"
+  },
+  "rust/serde_with_macros-3.18.0.crate": {
+    "sha256": "d3db8978e608f1fe7357e211969fd9abdcae80bac1ba7a3369bb7eb6b404eb65",
+    "url": "https://static.crates.io/crates/serde_with_macros/serde_with_macros-3.18.0.crate"
+  },
+  "rust/serde_yaml-0.8.26.crate": {
+    "sha256": "578a7433b776b56a35785ed5ce9a7e777ac0598aac5a6dd1b4b18a307c7fc71b",
+    "url": "https://static.crates.io/crates/serde_yaml/serde_yaml-0.8.26.crate"
+  },
+  "rust/shlex-1.3.0.crate": {
+    "sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64",
+    "url": "https://static.crates.io/crates/shlex/shlex-1.3.0.crate"
+  },
+  "rust/shlex-2.0.1.crate": {
+    "sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+    "url": "https://static.crates.io/crates/shlex/shlex-2.0.1.crate"
+  },
+  "rust/similar-3.2.0.crate": {
+    "sha256": "4f66ca1f7aca2474dc10c942eb22feffc897735f54cd1db90138c2fddb490987",
+    "url": "https://static.crates.io/crates/similar/similar-3.2.0.crate"
+  },
+  "rust/strsim-0.11.1.crate": {
+    "sha256": "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f",
+    "url": "https://static.crates.io/crates/strsim/strsim-0.11.1.crate"
+  },
+  "rust/syn-2.0.117.crate": {
+    "sha256": "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99",
+    "url": "https://static.crates.io/crates/syn/syn-2.0.117.crate"
+  },
+  "rust/syscalls-0.6.18.crate": {
+    "sha256": "43d0e35dc7d73976a53c7e6d7d177ef804a0c0ee774ec77bcc520c2216fd7cbe",
+    "url": "https://static.crates.io/crates/syscalls/syscalls-0.6.18.crate"
+  },
+  "rust/tempfile-3.27.0.crate": {
+    "sha256": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd",
+    "url": "https://static.crates.io/crates/tempfile/tempfile-3.27.0.crate"
+  },
+  "rust/termcolor-1.4.1.crate": {
+    "sha256": "06794f8f6c5c898b3275aebefa6b8a1cb24cd2c6c79397ab15774837a0bc5755",
+    "url": "https://static.crates.io/crates/termcolor/termcolor-1.4.1.crate"
+  },
+  "rust/unicode-ident-1.0.24.crate": {
+    "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75",
+    "url": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.24.crate"
+  },
+  "rust/unicode-xid-0.2.6.crate": {
+    "sha256": "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853",
+    "url": "https://static.crates.io/crates/unicode-xid/unicode-xid-0.2.6.crate"
+  },
+  "rust/unwinding-0.2.10.crate": {
+    "sha256": "4b134ada16dda9e435abe2a6d76a01d497bc60707357845a15f9b0ed42dc88ce",
+    "url": "https://static.crates.io/crates/unwinding/unwinding-0.2.10.crate"
+  },
+  "rust/utf8parse-0.2.2.crate": {
+    "sha256": "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821",
+    "url": "https://static.crates.io/crates/utf8parse/utf8parse-0.2.2.crate"
+  },
+  "rust/vex-sdk-0.27.1.crate": {
+    "sha256": "79e5fe15afde1305478b35e2cb717fff59f485428534cf49cfdbfa4723379bf6",
+    "url": "https://static.crates.io/crates/vex-sdk/vex-sdk-0.27.1.crate"
+  },
+  "rust/walkdir-2.5.0.crate": {
+    "sha256": "29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b",
+    "url": "https://static.crates.io/crates/walkdir/walkdir-2.5.0.crate"
+  },
+  "rust/wasip1-1.0.0.crate": {
+    "sha256": "b5e26842486624357dbeb8f0381cf1fb42f022291fd787d4a816768fec8cc760",
+    "url": "https://static.crates.io/crates/wasip1/wasip1-1.0.0.crate"
+  },
+  "rust/wasip2-1.0.2+wasi-0.2.9.crate": {
+    "sha256": "9517f9239f02c069db75e65f174b3da828fe5f5b945c4dd26bd25d89c03ebcf5",
+    "url": "https://static.crates.io/crates/wasip2/wasip2-1.0.2+wasi-0.2.9.crate"
+  },
+  "rust/wasip2-2.0.1+wasi-0.2.12.crate": {
+    "sha256": "89aafd4b69fb41a64cfd5d7f214cde92ab422ec4d9bcd55fcc816d3f5f49bbf3",
+    "url": "https://static.crates.io/crates/wasip2/wasip2-2.0.1+wasi-0.2.12.crate"
+  },
+  "rust/wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate": {
+    "sha256": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5",
+    "url": "https://static.crates.io/crates/wasip3/wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate"
+  },
+  "rust/wasip3-0.9.0+wasi-0.3.0.crate": {
+    "sha256": "f1d5749fdf69bb9400562eba50f8f25f5cd800ef4b74300038b6f99ae7409674",
+    "url": "https://static.crates.io/crates/wasip3/wasip3-0.9.0+wasi-0.3.0.crate"
+  },
+  "rust/wasm-encoder-0.244.0.crate": {
+    "sha256": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319",
+    "url": "https://static.crates.io/crates/wasm-encoder/wasm-encoder-0.244.0.crate"
+  },
+  "rust/wasm-metadata-0.244.0.crate": {
+    "sha256": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909",
+    "url": "https://static.crates.io/crates/wasm-metadata/wasm-metadata-0.244.0.crate"
+  },
+  "rust/wasmparser-0.235.0.crate": {
+    "sha256": "161296c618fa2d63f6ed5fffd1112937e803cb9ec71b32b01a76321555660917",
+    "url": "https://static.crates.io/crates/wasmparser/wasmparser-0.235.0.crate"
+  },
+  "rust/wasmparser-0.244.0.crate": {
+    "sha256": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe",
+    "url": "https://static.crates.io/crates/wasmparser/wasmparser-0.244.0.crate"
+  },
+  "rust/wasmprinter-0.235.0.crate": {
+    "sha256": "75aa8e9076de6b9544e6dab4badada518cca0bf4966d35b131bbd057aed8fa0a",
+    "url": "https://static.crates.io/crates/wasmprinter/wasmprinter-0.235.0.crate"
+  },
+  "rust/winapi-util-0.1.11.crate": {
+    "sha256": "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22",
+    "url": "https://static.crates.io/crates/winapi-util/winapi-util-0.1.11.crate"
+  },
+  "rust/windows-link-0.2.1.crate": {
+    "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+    "url": "https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate"
+  },
+  "rust/windows-sys-0.61.2.crate": {
+    "sha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+    "url": "https://static.crates.io/crates/windows-sys/windows-sys-0.61.2.crate"
+  },
+  "rust/wit-bindgen-0.51.0.crate": {
+    "sha256": "d7249219f66ced02969388cf2bb044a09756a083d0fab1e566056b04d9fbcaa5",
+    "url": "https://static.crates.io/crates/wit-bindgen/wit-bindgen-0.51.0.crate"
+  },
+  "rust/wit-bindgen-0.62.0.crate": {
+    "sha256": "53cb4b5556c3a791e86838ea287782bdafa704d55b0e68b5b81a3a16b9ea5f4b",
+    "url": "https://static.crates.io/crates/wit-bindgen/wit-bindgen-0.62.0.crate"
+  },
+  "rust/wit-bindgen-core-0.51.0.crate": {
+    "sha256": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc",
+    "url": "https://static.crates.io/crates/wit-bindgen-core/wit-bindgen-core-0.51.0.crate"
+  },
+  "rust/wit-bindgen-rust-0.51.0.crate": {
+    "sha256": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21",
+    "url": "https://static.crates.io/crates/wit-bindgen-rust/wit-bindgen-rust-0.51.0.crate"
+  },
+  "rust/wit-bindgen-rust-macro-0.51.0.crate": {
+    "sha256": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a",
+    "url": "https://static.crates.io/crates/wit-bindgen-rust-macro/wit-bindgen-rust-macro-0.51.0.crate"
+  },
+  "rust/wit-component-0.244.0.crate": {
+    "sha256": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2",
+    "url": "https://static.crates.io/crates/wit-component/wit-component-0.244.0.crate"
+  },
+  "rust/wit-parser-0.244.0.crate": {
+    "sha256": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736",
+    "url": "https://static.crates.io/crates/wit-parser/wit-parser-0.244.0.crate"
+  },
+  "rust/yaml-rust-0.4.5.crate": {
+    "sha256": "56c1936c4cc7a1c9ab21a1ebb602eb942ba868cbd44a99cb7cdc5892335e1c85",
+    "url": "https://static.crates.io/crates/yaml-rust/yaml-rust-0.4.5.crate"
+  },
+  "rust/zerocopy-0.8.48.crate": {
+    "sha256": "eed437bf9d6692032087e337407a86f04cd8d6a16a37199ed57949d415bd68e9",
+    "url": "https://static.crates.io/crates/zerocopy/zerocopy-0.8.48.crate"
+  },
+  "rust/zerocopy-derive-0.8.48.crate": {
+    "sha256": "70e3cd084b1788766f53af483dd21f93881ff30d7320490ec3ef7526d203bad4",
+    "url": "https://static.crates.io/crates/zerocopy-derive/zerocopy-derive-0.8.48.crate"
+  },
+  "rust/zmij-1.0.21.crate": {
+    "sha256": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa",
+    "url": "https://static.crates.io/crates/zmij/zmij-1.0.21.crate"
+  },
+  "uv/0.11.12.tar.gz": {
+    "sha256": "b535e471fcf0e343687a51e6f9935104eae19d6a328ad75d17e1b280ee8efb95",
+    "url": "https://codeload.github.com/astral-sh/uv/tar.gz/refs/tags/0.11.12"
+  }
+}
