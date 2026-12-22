@@ -6,3 +6,4 @@ release/compliance/*.md text eol=lf
 LICENSE text eol=lf
 # OpenSSL AUTHORS.md uses a seven-equals underline.
 release/compliance/OS-NOTICES.txt conflict-marker-size=19
+release/compliance/*.mjs text eol=lf

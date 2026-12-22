@@ -60,6 +60,7 @@ jobs:
               --scanners vuln,secret --list-all-pkgs --format json > "$RUNNER_TEMP/$name.json"
           done
           python -m release.scan "$RUNNER_TEMP/ap08verify-agentproof.json" "$RUNNER_TEMP/ap08demo.json"
+          python -m release.notices "$RUNNER_TEMP/ap08verify-agentproof.json" "$RUNNER_TEMP/ap08demo.json"
       - name: Remove disposable containers
         if: always()
         run: |
