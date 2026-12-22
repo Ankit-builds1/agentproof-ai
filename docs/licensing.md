@@ -32,6 +32,8 @@ Pin versions and image digests when implementing. Before release, inventory dire
 
 ## Candidate image review
 
+The [compliance review](../release/compliance/CLOSURE.md) retains every original flag and records source gaps, evidence and remaining decisions. See the [verification record](../codex-evidence/07-ship/compliance.md) for local results and package hashes.
+
 See the [component register](../release/compliance/components.json), [obligations and publication checklist](../release/compliance/REDISTRIBUTION.md) and [source and replacement guide](../release/compliance/SOURCES.md). The notice archive is a review aid. Binary publication for both targets remains blocked.
 
 ## Dataset and model acceptance
