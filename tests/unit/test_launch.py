@@ -76,3 +76,18 @@ def test_altered_grant() -> None:
     files["NODE-NOTICES.txt"] += b"changed"
     with pytest.raises(ValueError, match="Review changes"):
         validate(files)
+
+
+def test_missing_unscanned_material() -> None:
+    files = materials()
+    index = json.loads(files["components.json"])
+    index["components"] = [
+        r for r in index["components"] if r["ecosystem"] in {"apk", "node-pkg", "python-pkg"}
+    ]
+    files["components.json"] = json.dumps(index).encode()
+    with pytest.raises(ValueError, match="Reconcile changes"):
+        validate(files)
+    files = materials()
+    files["source-map.json"] = b"{}"
+    with pytest.raises(ValueError, match="Reconcile changes"):
+        validate(files)

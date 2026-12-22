@@ -16,6 +16,14 @@ GRANTS = {
     "PYTHON-NOTICES.txt": "e765ea7bddedae1d0be57afe06a694205756163f96e2cda6eca3e07b2c126f16",
     "NODE-NOTICES.txt": "d7a25375f58034d8a625a6bbf4078419ca394e4d0787ab8e0173e13f033f04cd",
 }
+# Trivy cannot see vendored inputs, overwritten layers or static dependencies.
+REVIEWED = {
+    "components.json": "5844210822f394f69527fd4bf8a89ab3bb8c3ae071802c623aa65e8f02298d57",
+    "alpine-inventory.json": "b66c4929fc13af66d093a50b39a7bec99d49dd787beedf88dd7824bccded5530",
+    "cross-match.json": "dc6e86a81530a342d921ee8fa4ea49a8080f133293b25120669621f81de58582",
+    "native-verified.json": "d55afa310c8647dade6180971ae54c78f1886526a4ce4262249a1163d6d30a63",
+    "source-map.json": "40f804f330611d7b55c9a0e09b9b8002d7d16f4c7b4f637b58cca7ecc9fe592d",
+}
 DUTIES = {
     "retain",
     "apache",
@@ -102,6 +110,9 @@ def validate(content: dict[str, bytes]) -> set[Package]:
                 raise ValueError(f"Invalid notice range for {key}")
         if key[0] == "base" and f"FROM {key[1]}:{key[2]} ".encode() not in content["Dockerfile"]:
             raise ValueError("Review Dockerfile pins")
+    for name, checksum in REVIEWED.items():
+        if digest(content[name]) != checksum:
+            raise ValueError(f"Reconcile changes to {name} with the full inventory")
     return {key for key in packages if key[0] in SCANNED.values()}
 
 
