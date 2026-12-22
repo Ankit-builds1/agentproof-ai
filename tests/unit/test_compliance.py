@@ -9,7 +9,7 @@ from zipfile import ZipFile
 import pytest
 
 from release import closure, sources
-from release.notices import bundle, digest
+from release.notices import bundle, digest, excluded
 
 
 def test_register_retains_all_review_flags():
@@ -123,6 +123,7 @@ def test_private_cache_checks_every_member(tmp_path, monkeypatch):
 def test_publication_remains_blocked_after_integrity_passes(tmp_path, monkeypatch):
     inputs = closure.inputs()
     original = closure.register(inputs)
+    removed = excluded(inputs)
     local = tmp_path / "local.json"
     demo = tmp_path / "demo.json"
     for output in (local, demo):
@@ -131,7 +132,7 @@ def test_publication_remains_blocked_after_integrity_passes(tmp_path, monkeypatc
             pkgs = [
                 {"Name": r["name"], "Version": r["version"]}
                 for r in original
-                if r["ecosystem"] == eco
+                if r["ecosystem"] == eco and (eco, r["name"], r["version"]) not in removed
             ]
             if eco == "node-pkg":
                 pkgs.append({"Name": "agentproof-dashboard", "Version": "1.0.0"})

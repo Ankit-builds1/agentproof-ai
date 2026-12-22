@@ -11,6 +11,10 @@
 - `NODE-NOTICES.txt` is `frontend/public/third-party-notices.txt` in the repository. It includes Node.js, bundled and vendored JavaScript, fonts and native inputs. Keep it reachable through the dashboard's Third-party notices link wherever browser assets are served. Review those assets before enabling public access.
 - The archive contains separate local and demo package lists from the scanners. Both include the first-party dashboard. Only local includes the AgentProof Python distribution. Apache-2.0 applies to original work. The example runs use project-authored synthetic fixtures. No external dataset or model weights are needed.
 
+## Packages removed after the review
+
+[excluded.json](excluded.json) lists six npm packages that the images no longer contain, including sharp and its LGPL libvips library. The dashboard never used them. The checks fail if any of them returns. All original records, flags and [relinking findings](native-relink.md) are kept and describe the earlier images. This removes one relinking question. It does not clear the images for distribution.
+
 ## Actions by component
 
 Apply all relevant rows in the action column to each component. Flags identify terms to check, including alternatives in multi-license expressions. Review the chosen grant, version, exceptions and actual files before deciding which obligations apply. Do not infer an SPDX identifier from a package name.

@@ -62,6 +62,7 @@ def materials() -> dict[str, bytes]:
         "cross-match.json",
         "native-verified.json",
         "source-map.json",
+        "excluded.json",
         "SOURCES.md",
         "REDISTRIBUTION.md",
         "relink.mjs",
@@ -76,6 +77,12 @@ def materials() -> dict[str, bytes]:
         )
         content[name] = path.read_bytes()
     return content
+
+
+def excluded(content: dict[str, bytes]) -> set[Package]:
+    """Reviewed packages that later images must not contain. Their records stay in the index."""
+    rows = json.loads(content["excluded.json"])["packages"]
+    return {(row["ecosystem"], row["name"], row["version"]) for row in rows}
 
 
 def validate(content: dict[str, bytes]) -> set[Package]:
@@ -113,7 +120,10 @@ def validate(content: dict[str, bytes]) -> set[Package]:
     for name, checksum in REVIEWED.items():
         if digest(content[name]) != checksum:
             raise ValueError(f"Reconcile changes to {name} with the full inventory")
-    return {key for key in packages if key[0] in SCANNED.values()}
+    removed = excluded(content)
+    if not removed <= packages:
+        raise ValueError("Every excluded package must keep its inventory record")
+    return {key for key in packages if key[0] in SCANNED.values()} - removed
 
 
 def inventory(report: Path, target: str, expected: set[Package]) -> bytes:
