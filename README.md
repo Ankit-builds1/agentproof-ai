@@ -14,6 +14,10 @@ Open [the dashboard](http://127.0.0.1:3000). A named volume keeps runs across re
 
 [Installation and release notes](docs/ap-08-release.md) · [Security boundaries](docs/deployment-strategy.md) · [Container verification and screenshots](codex-evidence/07-ship/ap-08.md)
 
+The dashboard shows the application version. The tag and GitHub Release are pending. **Binary redistribution is blocked** while source and relinking obligations remain open.
+
+[Launch checklist and proposed release](docs/launch/README.md) · [Render configuration](docs/launch/render.md) · [Third-party inventory and obligations](release/compliance/REDISTRIBUTION.md) · [Latest verification](codex-evidence/07-ship/launch.md)
+
 ## Run from source
 
 [Install the dashboard and API](docs/ap-06-foundation.md#local-development) · [Troubleshooting](docs/ap-06-foundation.md#troubleshooting) · [Integration results and screenshots](codex-evidence/03-build/ap-06-6/README.md)

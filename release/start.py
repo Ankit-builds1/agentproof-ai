@@ -62,6 +62,22 @@ def shutdown(child: subprocess.Popen[bytes]) -> None:
 def supervise(mode: str) -> int:
     if mode not in {"local", "demo"} or os.getenv("AGENTPROOF_MODE") != mode:
         raise ValueError
+    # Render sets RENDER=true. Never expose a local image or guess a managed host.
+    if "RENDER" in os.environ and (
+        os.environ["RENDER"] != "true"
+        or mode != "demo"
+        or "PORT" not in os.environ
+        or "RENDER_EXTERNAL_HOSTNAME" not in os.environ
+    ):
+        raise ValueError
+    if "RENDER_EXTERNAL_HOSTNAME" in os.environ and (
+        mode != "demo"
+        or not re.fullmatch(
+            r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.onrender\.com",
+            os.environ["RENDER_EXTERNAL_HOSTNAME"],
+        )
+    ):
+        raise ValueError
     port = dashboard_port(mode)
     # Never inherit provider credentials, proxy settings or client-supplied database paths.
     env = {k: os.environ[k] for k in ("PATH", "PYTHONDONTWRITEBYTECODE", "PYTHONUNBUFFERED")}

@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, BookOpen, Cable, ChevronRight, LayoutGrid, Menu, Monitor, PanelLeft, X, LockKeyhole, SquareTerminal } from "lucide-react";
+import { ArrowUpRight, BookOpen, FileText, Cable, ChevronRight, LayoutGrid, Menu, Monitor, PanelLeft, X, LockKeyhole, SquareTerminal } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -50,9 +50,12 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
         target="_blank" rel="noopener noreferrer">
         <BookOpen size={18}/>Documentation<ArrowUpRight size={15} className="ml-auto"/>
       </a>
+      <a className="nav-item" href="/third-party-notices.txt" target="_blank" rel="noopener noreferrer">
+        <FileText size={18}/>Third-party notices<ArrowUpRight size={15} className="ml-auto"/>
+      </a>
     </nav>
     <div className="side-foot flex items-center gap-3">
-      <Monitor size={19}/>{isDemo ? "Public demo" : "Local workspace"}<span className="ml-auto font-mono text-xs">v{metadata.version}</span>
+      <Monitor size={19}/>{isDemo ? "Public demo" : "Local workspace"}<span title="Application version" className="ml-auto font-mono text-xs">v{metadata.version}</span>
     </div>
   </>;
 }

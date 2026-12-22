@@ -9,6 +9,12 @@ test("browses the read-only demo without sending credentials or uploads", async 
         new URL(request.url()).origin !== "http://127.0.0.1:3211") unexpected.push(request.method());
   });
   await page.goto("/");
+  const notices = page.getByRole("link", {name: "Third-party notices"});
+  await expect(notices).toHaveAttribute("href", "/third-party-notices.txt");
+  const response = await page.request.get("/third-party-notices.txt");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("text/plain");
+  expect(await response.text()).toContain("SIL OFL 1.1");
   await expect(page.getByText("Read-only demo", {exact:true})).toBeVisible();
   await expect(page.getByTestId("total")).toHaveText("2");
   await expect(page.getByTestId("pass")).toHaveText("1");
