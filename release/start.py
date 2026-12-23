@@ -12,6 +12,8 @@ import time
 from contextlib import ExitStack
 from types import FrameType
 
+# Render waits up to 15 minutes. A free instance has a tenth of a CPU, so allow a slow first start.
+START_SECONDS = 180
 stopping = False
 
 
@@ -109,7 +111,7 @@ def supervise(mode: str) -> int:
 
         backend = subprocess.Popen([*python, api], env=env)
         stack.callback(shutdown, backend)
-        deadline = time.monotonic() + 40
+        deadline = time.monotonic() + START_SECONDS
         while not healthy(8000, "/readyz"):
             if paused(0.2):
                 return 0
