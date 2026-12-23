@@ -105,7 +105,7 @@ BuildKit still marks resolved dependencies as incomplete, and the local builder 
 | --- | --- | --- |
 | Laptop, no builds, four alternating runs each | 21, 22, 24, 30 | 13, 14, 15, 17 |
 | Laptop during other builds | 50, 68 and one early exit | 35, 39, 65 |
-| GitHub runner, same image inputs as rc4 | Not measured | 10 |
+| GitHub runner, three runs with the startup fix | Not measured | 10, 16, 18 |
 
 Bytecode makes the start faster, but a loaded machine can still take over a minute. The longer limit is what prevents the early exit.
 
