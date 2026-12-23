@@ -36,7 +36,7 @@ The [compliance review](../release/compliance/CLOSURE.md) retains every original
 
 See the [component register](../release/compliance/components.json), [obligations and publication checklist](../release/compliance/REDISTRIBUTION.md) and [source and replacement guide](../release/compliance/SOURCES.md). The notice archive is a review aid. Binary publication for both targets remains blocked.
 
-The [AP-11 report](ap-11-controlled-rebuild-compliance.md) covers the rebuilt candidate without sharp, the reconciled inventory and the [brief for the licensing reviewer](release/licensing-review-brief.md).
+The [AP-11 report](ap-11-controlled-rebuild-compliance.md) covers the rebuilt candidate without sharp, the reconciled inventory and the [brief for the licensing reviewer](release/licensing-review-brief.md). The [release-readiness report](release/release-readiness.md) lists what is still required.
 
 ## Dataset and model acceptance
 

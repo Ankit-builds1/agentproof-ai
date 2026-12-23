@@ -21,7 +21,8 @@ def test_register_retains_all_review_flags():
     for row, prior in zip(rows, original, strict=True):
         assert prior.items() <= row.items()
         assert ("assessment" in row) == ("review" in prior["duties"])
-    results, document = closure.report(rows, {"local": 85, "demo": 84}, False)
+    static = closure.supplements(files)
+    results, document = closure.report(rows, {"local": 85, "demo": 84}, False, static)
     summary = json.loads(results)
     assert summary["review_flags"] == 316
     assert summary["observed"] == {"present": 109, "unknown": 198, "absent": 3, "build-only": 6}
@@ -33,6 +34,28 @@ def test_register_retains_all_review_flags():
     assert summary["status"] == "BLOCKED" and b"BLOCKED" in document
     assert len(sources.sources()) == 821
     assert len(set(sources.sources().values())) == 728
+
+
+def test_static_busybox_components_keep_their_notices():
+    files = closure.inputs()
+    rows = closure.supplements(files)
+    assert [(r["name"], r["inside"]) for r in rows] == [("utmps", [10, 44]), ("skalibs", [10, 44])]
+    original = files["supplemental-components.json"]
+    for old, new, message in (
+        (b"19348-19365", b"19367-19384", "Incomplete notice for utmps"),
+        (b'"S2"', b'"S3"', "keep its record"),
+        (b"10,", b"11,", "Wrong parent"),
+        (b"90a3deda", b"00000000", "Incomplete notice for skalibs"),
+    ):
+        assert old in original
+        files["supplemental-components.json"] = original.replace(old, new)
+        with pytest.raises(ValueError, match=message):
+            closure.supplements(files)
+    data = json.loads(original)
+    data["reason"] = "changed"
+    files["supplemental-components.json"] = closure.encoded(data)
+    with pytest.raises(ValueError, match="Review changes to supporting materials"):
+        closure.register(files)
 
 
 def test_individual_review_keeps_every_original_classification():

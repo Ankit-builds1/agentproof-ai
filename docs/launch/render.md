@@ -4,7 +4,7 @@
 
 ## Service and data flow
 
-The [Blueprint](../../render.yaml) defines one free Docker web service, `agentproof-demo`, built from `main` with context `.` and `./Dockerfile`. The [final stage](../../Dockerfile) is `demo`. Leave the target, build and start commands unset. The image runs `python -m release.start demo` as UID and GID 10001. Never select the `local` target on Render.
+The [Blueprint](../../render.yaml) defines one free Docker web service, `agentproof-demo`, built from `main` in the Singapore region with context `.` and `./Dockerfile`. Preview deployments are off. A service's [region cannot be changed later](https://render.com/docs/regions), so confirm it before approval. The [final stage](../../Dockerfile) is `demo`. Leave the target, build and start commands unset. The image runs `python -m release.start demo` as UID and GID 10001. Never select the `local` target on Render.
 
 1. During the build, [the seeder](../../release/seed.py) runs both packaged fixtures with networking disabled, a temporary database and a fresh in-memory credential. It checks the [decision pins](../../ci/controls.py) and reproduces the Faulty report digest. Only eight response records enter the snapshot. Run IDs can change between builds. The final demo excludes the owner application, fixture runner, full report and private database.
 2. At startup, [the supervisor](../../release/start.py) validates configuration and starts [the read-only API](../../release/demo_api.py) on `127.0.0.1:8000`. The API checks the snapshot SHA-256 against its packaged sidecar and runs SQLite integrity checks. The sidecar detects damage. Trust in both files depends on the reviewed build. Both files are root-owned with mode `0444`. SQLite uses `mode=ro&immutable=1`, `query_only=ON` and `trusted_schema=OFF`. No migrations or persistent disk are needed.
@@ -49,6 +49,10 @@ From the repository root, follow the [demo build and schema checks](../ap-08-rel
 See the [launch evidence](../../codex-evidence/07-ship/launch.md) for actual outcomes. A local 512 MiB memory limit tests a runtime budget. It cannot establish hosted build capacity, CPU headroom or available quotas. Neither schema validation nor local Host-header simulation exercises Render's ingress.
 
 ## Dashboard actions after separate approval
+
+- Finish the [merge plan](../release/merge-plan.md) first. Until then, `main` builds an image that includes sharp.
+- Check the hours left this month. [All free services in a workspace share 750 hours](https://render.com/docs/free), and Render suspends them all when the hours run out.
+- Record the image digest that Render builds. It will differ from rc4, because Render builds from source.
 
 - Confirm the intended workspace, repository, reviewed `main` SHA, free plan availability, build minutes, instance memory, CPU and bandwidth allowance. Stop if a charge, additional permission, resource adoption or different revision is proposed. Review the plan for one web service only, with no disk, database, extra environment groups or preview deployments.
 - Applying a Blueprint can start its first deployment. Keep service `autoDeployTrigger: "off"` and separately set [Blueprint Auto Sync to No](https://render.com/docs/infrastructure-as-code#disabling-automatic-sync). Confirm both settings in the dashboard. Leave the service on its assigned hostname. A verified custom domain can change the probe Host and cause rejection.

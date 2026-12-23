@@ -1,0 +1,155 @@
+{
+ "schema": 1,
+ "rule": "Only the two rc4 digests are proposed for distribution. Every image listed under historical is kept as evidence and must never be pushed, exported to others or deployed.",
+ "proposed": {
+  "local": "sha256:9b3f07a2a90400f542233d5f306dd745080286767bbe7aa187daa2833eb445a8",
+  "demo": "sha256:2dcd17dfd9284d11a18e1e69641647f47badeef348f68cea8b8600fa9c342b18"
+ },
+ "historical_with_sharp": [
+  {
+   "index": "sha256:6b8b9642b293057ae01ba08d6129e172d8ae987cc1ea63bada2c01a4228c85d1",
+   "tag": "agentproof-ap11-demo:rc1-d589eef",
+   "sharp": true,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:de739f0888b9cd5a2e62b1794a5ba44e0817a7796783271081a9c852754c6df2",
+   "tag": "agentproof-ap11-local:rc1-d589eef",
+   "sharp": true,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:d2db50de0c6c833414e3a9ab43fb7739a7ce12083d2bf362840c3b76fb9c24a5",
+   "tag": "ap08demo:verify",
+   "sharp": true,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:6f51f9eb3bab3e1bee221bf353d1fcc24545fffccae62b8e14ed42daff3e57be",
+   "tag": "ap08verify-agentproof:latest",
+   "sharp": true,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:ab63fe4d555ae8c5a59a2e3693bbf819b6d804f8e82c35db94de4f8d03527fa6",
+   "tag": "ap08pub-demo:9620792",
+   "sharp": true,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:b530a8959e9cb589accea964fbf4db54a8a3117eaf77f96619e29a8358035d14",
+   "tag": "ap08pub-local:9620792",
+   "sharp": true,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:2ee2d7b5c2166679fcab4cfc08c73b3741bb843505dc9784274ed7f5db736a3f",
+   "tag": "ap08default9620792-agentproof:latest",
+   "sharp": true,
+   "in_docker": true
+  },
+  {
+   "index": "sha256:ae53499c858817f30ad5a6ce4b294e891da76df4495fa21563355d333c74ac24",
+   "tag": "ap08clean-demo:verify",
+   "sharp": true,
+   "in_docker": true
+  },
+  {
+   "index": "sha256:560a1ab9d1ebb5e3a3d1c08581f8e22de725995be039832b3ef4e5cec28a8b52",
+   "tag": "ap08clean-local:verify",
+   "sharp": true,
+   "in_docker": true
+  },
+  {
+   "index": "sha256:d09e229f3d369b5ae64b2c979e1d587aca4f98ff3a112a25946ecbb81da07bc8",
+   "tag": "ap08demo:verify",
+   "sharp": true,
+   "in_docker": false,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:799454c619ab9b3b7193c16286eaa430038140b80033571f6b415600983c8ef3",
+   "tag": "ap08verify-agentproof:latest",
+   "sharp": true,
+   "in_docker": false,
+   "saved_archive": true
+  }
+ ],
+ "historical_without_sharp": [
+  {
+   "index": "sha256:c8edf7e9e96d2f4e992bc210f97a971efadb14b03808736309dc714401a2aad5",
+   "tag": "agentproof-ap11-local:rc3-replaced",
+   "sharp": false,
+   "in_docker": true
+  },
+  {
+   "index": "sha256:54db76e78c919236e50ccb957fa833afe9fae65096894b10e93ff4478ad54522",
+   "tag": "agentproof-ap11-demo:rc3-b",
+   "sharp": false,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:d67b8b07eccb3901b8ad6bd0a28a3c0a55d2a5e2070b0ee5a74bc6bc678dcea3",
+   "tag": "agentproof-ap11-local:rc3-b",
+   "sharp": false,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:e8a596dd6966a4beb2a737e24d8fba870dfc442ab41e7eb74be82b085d920991",
+   "tag": "agentproof-ap11-demo:rc3-a",
+   "sharp": false,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:44ea6b1281fad31d50216835180646547d5b0a06e6604a9f441088830d69e9b2",
+   "tag": "agentproof-ap11-local:rc3-a",
+   "sharp": false,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:96d71b0acdc8c6ac5d8d084eb78f0f9ec9fb85533c0e3f4587a3ac8620963f9c",
+   "tag": "agentproof-ap11-demo:rc2-b",
+   "sharp": false,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:f17797d58a5f0ab6a28e7314e6fa8f259e750fbb6af2890f6f7818fdd2bfbc5f",
+   "tag": "agentproof-ap11-local:rc2-b",
+   "sharp": false,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:62f044518d15808d9fe127d7cb4723a62d1e9da1d5b6da8fd1e3e6a0b6c89d03",
+   "tag": "agentproof-ap11-demo:rc2-a",
+   "sharp": false,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:9dfbe67cf929cd8dc08d6c5115bd9842e84b984e356859864d0569bd8fdb14f4",
+   "tag": "agentproof-ap11-local:rc2-a",
+   "sharp": false,
+   "in_docker": true,
+   "saved_archive": true
+  },
+  {
+   "index": "sha256:ec90f3cbf0d5dd306a8f912f05c5cb1632ac55b8f4a93554fc861fa44461c330",
+   "tag": "agentproof-ap11-local:rc4-a",
+   "sharp": false,
+   "in_docker": false,
+   "saved_archive": true
+  }
+ ]
+}

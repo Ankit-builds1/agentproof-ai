@@ -26,6 +26,7 @@ EXTRAS = (
     "relocation/probe.sh",
     "relocation/native-inputs.json",
     "CLOSURE.md",
+    "supplemental-components.json",
 )
 PRESENCE = {"present", "absent", "build-only", "unknown"}
 # All gates are open in this candidate. No user-supplied flag or checksum waives them.
@@ -129,9 +130,36 @@ def check_grants(files: dict[str, bytes]) -> None:
         raise ValueError("Missing or altered license text")
 
 
+def supplements(files: dict[str, bytes]) -> list[Row]:
+    """Check static components that the original inventory missed against their shipped notices."""
+    rows: list[Row] = json.loads(files["supplemental-components.json"])["components"]
+    parents = json.loads(files["components.json"])["components"]
+    if [r["id"] for r in rows] != ["S1", "S2"]:
+        raise ValueError("Every supplemental component must keep its record")
+    for row in rows:
+        if any(parents[i - 1]["name"] != "busybox" or i not in SUPPLEMENTAL for i in row["inside"]):
+            raise ValueError(f"Wrong parent for {row['name']}")
+        name, _, lines = row["notices"][0].partition(":")
+        first, last = map(int, lines.split("-"))
+        notice = b"\n".join(files[name].split(b"\n")[first - 1 : last]).decode()
+        upstream = row["version"].rpartition("-r")[0]
+        for part in (
+            f"{row['name']} {upstream} | {row['license']}",
+            row["source"],
+            row["source_sha256"],
+            row["recipe"],
+            "Laurent Bercot",
+            "copyright notice and this permission notice appear in all copies",
+        ):
+            if part not in notice:
+                raise ValueError(f"Incomplete notice for {row['name']}")
+    return rows
+
+
 def register(files: dict[str, bytes]) -> list[Row]:
     validate(files)
     check_grants(files)
+    supplements(files)
     components = json.loads(files["components.json"])["components"]
     flags = {str(i) for i, r in enumerate(components, 1) if "review" in r["duties"]}
     observed: dict[str, Row] = {}
@@ -166,7 +194,9 @@ def register(files: dict[str, bytes]) -> list[Row]:
     return result
 
 
-def report(rows: list[Row], counts: dict[str, int], cache: bool) -> tuple[bytes, bytes]:
+def report(
+    rows: list[Row], counts: dict[str, int], cache: bool, static: list[Row]
+) -> tuple[bytes, bytes]:
     flagged = [r for r in rows if "assessment" in r]
     totals = Counter(r["assessment"]["presence"] for r in flagged)
     missing = missing_evidence(rows, cache)
@@ -193,6 +223,13 @@ def report(rows: list[Row], counts: dict[str, int], cache: bool) -> tuple[bytes,
         "## Additional findings outside the original flags",
         "",
         *[f"- Record {k} · {v}" for k, v in SUPPLEMENTAL.items()],
+        "",
+        "## Static components missing from the package database",
+        "",
+        *[
+            f"- {r['id']} · {r['name']} {r['version']} · {r['license']} · {r['source_duty']}"
+            for r in static
+        ],
         "",
         "## Missing production materials",
         "",
@@ -234,6 +271,7 @@ def report(rows: list[Row], counts: dict[str, int], cache: bool) -> tuple[bytes,
         "source_cache_verified": cache,
         "source_cache_complete": False,
         "records": rows,
+        "supplemental_components": static,
     }
     return encoded(summary), ("\n".join(lines) + "\n").encode()
 
@@ -271,7 +309,9 @@ def prepare(local: Path, demo: Path, cache: Path | None) -> dict[str, bytes]:
         scanned = inventory(path, target, expected)
         counts[target] = len(json.loads(scanned))
         files[target + "-inventory.json"] = scanned
-    files["compliance.json"], files["compliance.md"] = report(rows, counts, cache is not None)
+    files["compliance.json"], files["compliance.md"] = report(
+        rows, counts, cache is not None, supplements(files)
+    )
     return files
 
 

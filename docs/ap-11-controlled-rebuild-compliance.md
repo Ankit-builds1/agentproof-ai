@@ -6,6 +6,8 @@
 
 AP-11 cannot pass because no qualified open-source licensing professional has reviewed the project. That review is **MISSING**. Nothing was merged, tagged, released, published as an image or deployed. The [22 December report](https://github.com/Ankit-builds1/agentproof-ai/blob/cbcd53aab7bbce35fac38bf43cab5cf630797db9/docs/ap-11-controlled-rebuild-compliance.md) records the earlier state.
 
+**Later work.** The [release-readiness report](release/release-readiness.md) covers what followed: frozen rc4 evidence, supplemental records for `utmps` and `skalibs`, and a newer source archive that also holds the supporting toolchain sources.
+
 ## Result
 
 | Question | 22 December | Now |
