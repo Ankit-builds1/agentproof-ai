@@ -1,6 +1,6 @@
 # Static demo
 
-**The website is not live. Deployment status: NOT DEPLOYED, waiting for the owner's separate authorization.**
+**Live since 23 December 2026 at https://agentproof-demo.onrender.com.** The [live verification report](AGENTPROOF-LIVE-VERIFICATION.md) has the deployment record and results.
 
 23 December 2026. This is a technical report, not licensing clearance. The professional licensing review is still **MISSING**.
 
@@ -37,7 +37,7 @@ GitHub's test machines still build the containers for the existing checks. This 
 
 ## Sections
 
-VERIFIED means tested on the finished files with a local file server. Nothing has been checked on Render.
+VERIFIED means tested on the finished files with a local file server and again on the live site.
 
 | Section | Address | Status |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ VERIFIED means tested on the finished files with a local file server. Nothing ha
 
 One difference from the server version: an unknown run address shows "Page not found".
 
-## Checks
+## Checks before deployment
 
 | Check | Result |
 | --- | --- |
@@ -79,16 +79,27 @@ The Blueprint also sets a content security policy that allows only the site's ow
 
 Static sites use the workspace's shared [bandwidth and build minutes](https://render.com/docs/free), so heavy traffic could still reach a limit.
 
-## Checks after deployment
+## Checks after a deployment
+
+Repeat these after any change to the live site.
 
 1. Confirm that Render deployed the approved `demo-site` commit, created one static site and changed no other service.
 2. Confirm HTTPS and the redirect from HTTP.
-3. Run `uv run --locked python -m release.static_site probe https://<assigned name>`. It compares every file and page with the list, checks the headers and the not-found page, confirms that no server route exists, tries write requests and then compares the files again.
+3. Run `uv run --locked python -m release.static_site probe https://<assigned name>`. It compares every file and page with the list, checks the headers and the not-found page, confirms that no server route exists, tries write requests and then compares the files again. Allow six minutes, because it waits for caches to expire.
 4. Open all seven sections on a desktop and a phone, including `/findings` without the final slash.
 5. Read the Render build log and confirm that nothing was installed.
 6. Suspend the site if anything unsafe appears.
 
-How Render answers write requests and addresses without a final slash is unknown until then. No program can receive a write in any case.
+### A reply is not a change
+
+Render answers POST, PUT, PATCH and DELETE with an empty 200, even though nothing on a static site can act on them. That reply proves neither that a write worked nor that it was refused. A refusal such as 405 would not prove much either, because a faulty host could refuse a request and still change a file.
+
+The probe therefore only records the replies. It decides from the files:
+
+- **Files unchanged after writes.** All 104 files are read again and must match the list. A copy counts only if it is newer than the last write attempt, so an old cached copy cannot hide a change. If some copies stay too old, the check fails.
+- **No file created by writes.** The new addresses that the probe tried to create must return 404.
+
+Connection faults are retried, and the number of retries is reported.
 
 ## Remaining limits
 

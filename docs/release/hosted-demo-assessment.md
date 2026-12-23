@@ -1,6 +1,8 @@
 # Hosted demo deployment assessment
 
-**Technical assessment, 23 December 2026. Not legal advice and not licensing clearance. Nothing is deployed.**
+**Technical assessment, 23 December 2026. Not legal advice and not licensing clearance. The container described here has not been deployed.**
+
+The owner later chose the [static demo](static-demo.md), which is [live](AGENTPROOF-LIVE-VERIFICATION.md) and sends no container to Render.
 
 This covers one route only: a public, read-only website run by Render. It does not cover container images or a GitHub Release. Those stay under their own [blockers](release-readiness.md#remaining-external-requirements). The professional licensing review is still **MISSING**.
 

@@ -38,7 +38,7 @@ docker compose up --build -d --wait
 
 Open [the local dashboard](http://127.0.0.1:3000). Select **New run** and confirm Reference, then Faulty. Stop with `docker compose down` to keep history. Building requires network access to the pinned package and base image sources. See the [installation guide](../ap-08-release.md) for port changes, storage and troubleshooting.
 
-Original code uses Apache-2.0. See the [third-party notices and conditions](../../release/compliance/REDISTRIBUTION.md). This draft includes no prebuilt images or hosted demo URL.
+Original code uses Apache-2.0. See the [third-party notices and conditions](../../release/compliance/REDISTRIBUTION.md). This draft release text includes no prebuilt images or hosted demo URL. The [static demo](https://agentproof-demo.onrender.com) is live separately.
 
 ## Maintainer verification before publication
 
@@ -48,6 +48,7 @@ For candidate testing today use `docker compose up --build` from the reviewed ch
 - [ ] After merge, verify clean synchronized `main`, all seven jobs against the merge and the report's source and tested revisions. Repeat [the local and demo smoke checks](../ap-08-release.md) and verify the [decision pins](../../ci/controls.py). Preserve new digests and screenshots separately from this candidate.
 - [ ] Review source-only distribution permissions, version labels, lockfiles, notices, changes and security support. Verify the repository archive and all links. Resolve applicable blockers before requesting separate approval to create the annotated tag. Verify the resulting tag targets the approved SHA.
 - [ ] Complete [the image checklist](../../release/compliance/REDISTRIBUTION.md#binary-release-checklist-and-unresolved-work) separately for each platform and image. **Binary publication is blocked.** Use only the digests in the [rc4 manifest](../release/rc4-manifest.json), never an image from the [historical register](../release/image-register.json). Follow the [source delivery proposal](../release/source-delivery-proposal.md) once a reviewer has approved it. Exclude Docker layers, private scans, local source caches, credentials, databases and raw traces from the release. Obtain separate authorization for any registry push or other binary distribution.
-- [ ] Obtain separate approval for a Render deployment. Follow the [environment matrix and twelve hosted acceptance checks](render.md) before requesting permission to publicize a URL. Never substitute the local target.
+- [x] Publish the static demo with the owner's approval. See the [live verification report](../release/AGENTPROOF-LIVE-VERIFICATION.md).
+- [ ] Obtain separate approval for a container deployment on Render. Follow the [environment matrix and twelve hosted acceptance checks](render.md) before requesting permission to publicize a URL. Never substitute the local target.
 - [ ] Before publishing the GitHub Release, verify the tag, release text, links, approved assets and checksums. Obtain separate publication approval. Confirm installation from the published source in an empty workspace.
 - [ ] Review the [eight-stage competition evidence index](../../codex-evidence/README.md) and [candidate screenshots](../../codex-evidence/07-ship/launch.md#screenshots) for privacy and accuracy. Submit only with separate authorization.

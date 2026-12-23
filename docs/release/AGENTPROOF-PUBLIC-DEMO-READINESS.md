@@ -1,10 +1,8 @@
 # Public demo readiness
 
-**The website is not live. Deployment status: NOT DEPLOYED, waiting for the owner's separate authorization.**
+**This container version is NOT DEPLOYED.** The public demo at https://agentproof-demo.onrender.com uses the [static version](static-demo.md) instead. See the [live verification report](AGENTPROOF-LIVE-VERIFICATION.md).
 
 23 December 2026 · branch `codex/hosted-demo` · [draft PR #16](https://github.com/Ankit-builds1/agentproof-ai/pull/16)
-
-**Newer route:** the [static demo](static-demo.md) shows the same sections without sending a container to Render. This report describes the container version.
 
 This report covers the read-only demo only. It does not clear container images or a GitHub Release, and it is not licensing clearance. The professional licensing review is still **MISSING**.
 
@@ -133,4 +131,4 @@ No licence problem specific to visitors was found. The browser files use MIT, IS
 3. Approve the plan and record the deployment ID, commit and address.
 4. Run the [twelve hosted checks](../launch/render.md#hosted-acceptance-after-deployment), restart the service and run them again.
 5. Suspend the service if anything unsafe appears.
-6. Add the address and results here. Until then, the website is not live.
+6. Add the address and results here. Until then, no container version is live.

@@ -4,13 +4,13 @@
 
 ## The project
 
-AgentProof AI tests AI agents against synthetic data. The project's original work is licensed under Apache-2.0, and the source is public in this repository. No release, container image or hosted service has been published. This brief makes no statement about present or future commercial use. Please ask the project if that affects the review.
+AgentProof AI tests AI agents against synthetic data. The project's original work is licensed under Apache-2.0, and the source is public in this repository. No release or container image has been published. A [static demo](https://agentproof-demo.onrender.com) went live on 23 December 2026 at the owner's decision and without this review. This brief makes no statement about present or future commercial use. Please ask the project if that affects the review.
 
 ## What might be made available
 
 | Route | What a recipient gets |
 | --- | --- |
-| A. Hosted demo | A website run by Render from the public source. Visitors download only the browser files. Render builds and runs the container |
+| A. Hosted demo | A website run by Render from the public source. Visitors download only the browser files. Render builds and runs the container. Not deployed. The live site is a static alternative that sends Render only finished browser files. See the [static demo report](static-demo.md) |
 | B. Source release | A Git tag. Users build the container themselves, and the build downloads third-party packages from their usual sources |
 | C. Published container images | Complete images with Alpine Linux, Python, Node.js and all packages |
 

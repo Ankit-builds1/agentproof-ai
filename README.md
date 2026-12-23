@@ -24,7 +24,7 @@ The dashboard shows the application version. The tag and GitHub Release are pend
 
 Run both packaged agents on the same suite and policy. The Reference run passes at 100%. Faulty scores 79.41% and is blocked. Open a failing check to see the recorded event, then download and replay the report. These results describe the packaged synthetic examples only.
 
-The Render demo awaits separate approval. No public release is implied by the version number. See the [release checklist](docs/verification.md#release-readiness).
+The [read-only demo](https://agentproof-demo.onrender.com) is live. It serves fixed files with two recorded synthetic runs and has no server. See the [live verification report](docs/release/AGENTPROOF-LIVE-VERIFICATION.md). The professional licensing review is still missing, and no release is implied by the version number. See the [release checklist](docs/verification.md#release-readiness).
 
 ## CLI quickstart
 
