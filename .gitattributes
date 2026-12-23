@@ -10,3 +10,7 @@ release/compliance/*.mjs text eol=lf
 release/compliance/RUST-SUPPLEMENT.txt -text whitespace=-trailing-space
 release/compliance/relocation/*.sh text eol=lf
 release/compliance/relocation/*.json text eol=lf
+frontend/recorded/*.json -text
+release/static/SHA256SUMS text eol=lf
+release/static/README.md text eol=lf
+release/static/render.yaml text eol=lf

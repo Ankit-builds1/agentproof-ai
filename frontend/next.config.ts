@@ -1,22 +1,28 @@
 import type { NextConfig } from "next";
 
-const demo = process.env.AGENTPROOF_MODE === "demo";
+const files = process.env.AGENTPROOF_MODE === "static";
+const demo = files || process.env.AGENTPROOF_MODE === "demo";
 const container = process.env.AGENTPROOF_CONTAINER === "1";
+if (container && files) throw new Error("The static site does not run in a container.");
 if (container && !demo && process.env.AGENTPROOF_MODE !== "local") {
   throw new Error("Choose local or demo when building the container.");
 }
 
 const config: NextConfig = {
   output: container ? "standalone" : undefined,
+  // Every API route and the request proxy are .ts files. Reading only .tsx leaves them out of the static site.
+  // The fixed build ID keeps repeat builds identical.
+  ...(files && { output: "export" as const, trailingSlash: true, pageExtensions: ["tsx", "jsx"], generateBuildId: () => "static" }),
   // Bake the non-secret view into both bundles. A runtime flag cannot unlock a demo.
-  env: { AGENTPROOF_VIEW: demo ? "demo" : "local" },
+  env: { AGENTPROOF_VIEW: demo ? "demo" : "local", AGENTPROOF_STATIC: files ? "1" : "" },
   // No view uses next/image, so neither image ships sharp or its LGPL libvips library.
   images: { unoptimized: true },
   outputFileTracingExcludes: { "*": ["node_modules/sharp/**", "node_modules/@img/**"] },
   poweredByHeader: false,
   devIndicators: false,
   logging: false,
-  async headers() {
+  // The static host sets these from its own configuration.
+  headers: files ? undefined : async () => {
     return [{
       source: "/:path*",
       headers: [

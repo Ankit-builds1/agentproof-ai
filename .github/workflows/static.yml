@@ -1,0 +1,58 @@
+name: Static demo
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: static-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Static files match source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      AGENTPROOF_SITE: ${{ github.workspace }}/../first
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24.14.0"
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.11.12"
+          require-checksums: true
+          enable-cache: false
+      - name: Install locked dependencies
+        run: |
+          uv sync --locked
+          npm --prefix frontend ci --no-audit
+      - name: Build twice and compare every file with the manifest
+        run: |
+          for name in first second; do
+            uv run --locked python -m release.static_site build "../$name"
+            uv run --locked python -m release.static_site check "../$name"
+          done
+          diff --recursive ../first ../second
+      - name: Compare with the published files-only branch
+        run: |
+          uv run --locked python -m release.static_site publish ../first ../expected
+          git clone --quiet --depth 1 --branch demo-site "https://github.com/$GITHUB_REPOSITORY" ../demo-site
+          diff --recursive --exclude=.git ../expected ../demo-site
+      - name: Test all seven sections on the finished files
+        working-directory: frontend
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          npx --no-install playwright test --config playwright.static.config.ts
+      - name: Probe the finished files as a visitor
+        run: |
+          uv run --locked python -m release.static_site serve ../first --port 3212 &
+          sleep 3
+          uv run --locked python -m release.static_site probe http://127.0.0.1:3212
