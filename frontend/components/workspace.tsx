@@ -3,7 +3,7 @@
 import { Activity, ArrowRight, Check, CircleAlert, KeyRound, LoaderCircle, RefreshCw, Server } from "lucide-react";
 import Link from "next/link";
 import { messages } from "../lib/connection";
-import { isDemo } from "../lib/mode";
+import { isDemo, isStatic } from "../lib/mode";
 import { useStatus } from "./status";
 import { RunOverview } from "./run-overview";
 import { Guide } from "./guide";
@@ -18,6 +18,12 @@ function Title({ title, subtitle }: { title: string; subtitle: string }) {
     </button>
   </div>;
 }
+
+// Only the first row is a live check. The second describes how the site is built.
+const siteFacts = [
+  { title: "Run history", label: "Recorded data loaded" },
+  { title: "Site type", label: "Static files, no API" },
+];
 
 const checks = [
   { title: "API health", label: "Healthy", path: "/healthz", Icon: Activity },
@@ -41,6 +47,11 @@ function Checks({ detailed = false }) {
 
 export function Health() {
   const { state } = useStatus();
+  if (isStatic) return <dl className="facts">{siteFacts.map(({title,label}, i) => {
+    const known = i > 0 || state.status === "connected";
+    return <div key={title}><dt>{title}</dt><dd data-good={known}>{known ? label :
+      state.status === "loading" ? "Checking" : "Not loaded"}</dd></div>;
+  })}</dl>;
   return <dl className="facts">{checks.map(({title,label}) => <div key={title}><dt>{title}</dt>
     <dd data-good={state.status === "connected"}>{state.status === "connected" ? label : state.status === "loading" ? "Checking" : "Unverified"}</dd>
   </div>)}</dl>;
@@ -53,7 +64,7 @@ export function Notice() {
   </div>;
   if (state.status === "error") return <div role="alert" className="notice">
     <CircleAlert size={32} className="text-amber-300"/>
-    <h2>Connection unavailable</h2><p>{messages[state.code]}</p>
+    <h2>{isStatic ? "Recorded data unavailable" : "Connection unavailable"}</h2><p>{messages[state.code]}</p>
     <div className="flex gap-3 flex-wrap justify-center">
       <button className="btn" onClick={refresh}>Try again</button>
       <Guide className="btn primary">Setup guide<ArrowRight size={16}/></Guide>
@@ -68,6 +79,15 @@ export function Overview() {
 
 export function ConnectionPanel() {
   const { state } = useStatus();
+  if (isStatic) return <>
+    <Title title="Site status" subtitle="Check that your browser can read the recorded runs."/>
+    <section className="panel">
+      <h2 className="panel-title"><Server size={18}/>Recorded data</h2>
+      {state.status === "connected" ? <><Health/>
+        <div className="details pt-0"><p>This site is a set of fixed files. It has no server program, database or API, so nothing here can run an agent or change a record.</p>
+          <Link className="btn" href="/">Back to overview<ArrowRight size={16}/></Link></div></> : <Notice/>}
+    </section>
+  </>;
   return <>
     <Title title="Connection" subtitle={isDemo ? "Check access to the read-only snapshot." : "Check the dashboard’s access to the local API."}/>
     <Checks detailed/>

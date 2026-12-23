@@ -1,3 +1,5 @@
+import { isStatic } from "./mode";
+import { recorded } from "./recorded";
 import { isConnection, type Failure } from "./connection";
 import { object, validId, type Submission } from "./runs";
 
@@ -7,7 +9,7 @@ export async function readResult<T>(
   path: string, valid: (data: unknown) => data is T, signal: AbortSignal, submission?: Submission,
 ): Promise<Result<T>> {
   try {
-    const response = await fetch(path, {
+    const response = await fetch(isStatic ? recorded(path) : path, {
       signal, cache:"no-store", credentials:"omit", redirect:"error",
       ...(submission ? {
         method:"POST", headers:{"Content-Type":"application/json","X-AgentProof-Action":"submit"},

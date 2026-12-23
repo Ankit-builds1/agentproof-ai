@@ -3,6 +3,9 @@ import { inspectPage } from "../e2e/accessibility";
 
 test.use({baseURL: "http://127.0.0.1:3211", viewport: {width:1440, height:990}});
 
+// The static site uses folder addresses, preloads pages with HEAD and has no page for an unknown run.
+const files = process.env.AGENTPROOF_STATIC_TEST === "1";
+
 // Every page the demo offers, with its heading and a fact that only recorded data can supply.
 const sections = [
   ["/","Overview","Overview","Integrity verified"],
@@ -11,7 +14,8 @@ const sections = [
   ["/findings","Findings & Evidence","Findings and evidence","7 critical checks failed."],
   ["/compare","Compare Runs","Compare runs","7 checks with a different result"],
   ["/reports","Reports & Replay","Reports and replay","Same decision digest"],
-  ["/connection","Connection","Connection","All checks passed"],
+  files ? ["/connection","Site Status","Site status","Recorded data loaded"]
+    : ["/connection","Connection","Connection","All checks passed"],
   ["/licences","Licences & Notices","Licences and notices","lucide-react"],
 ] as const;
 
@@ -34,7 +38,7 @@ test("every section opens from the navigation with recorded data and no errors",
   for (const [path,link,heading,fact] of sections) {
     await page.getByRole("navigation").getByRole("link",{name:link,exact:true}).click();
     await expect(page.getByRole("heading",{level:1,name:heading})).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe(path);
+    expect(new URL(page.url()).pathname).toBe(files && path !== "/" ? path+"/" : path);
     await expect(page.locator("main").getByText(fact).first()).toBeVisible();
     await expect(page.locator('main [role=alert]')).toHaveCount(0);
     await expect(page.locator("input[type=file]")).toHaveCount(0);
@@ -56,7 +60,7 @@ test("every internal link leads to a working page", async ({page,request}) => {
     expect(response!.status(),path).toBe(200);
     // One evidence link per page is followed. The next test checks what they all open.
     if (path.includes("&case=")) continue;
-    await expect(page.locator(".indicator")).toHaveText("Connected");
+    await expect(page.locator(".indicator")).toHaveText(files ? "Data loaded" : "Connected");
     await expect(page.locator("main").getByText("Loading runs…")).toHaveCount(0);
     const links = await page.locator("a[href^='/']").evaluateAll(items=>items.map(item=>item.getAttribute("href")!));
     const evidence = links.filter(link=>link.includes("&case="));
@@ -97,13 +101,26 @@ test("unknown pages and runs show plain messages", async ({page}) => {
   await expect(page.getByRole("heading",{name:"Page not found"})).toBeVisible();
   await page.goto("/unknown");
   await expect(page.getByRole("heading",{name:"Page not found"})).toBeVisible();
-  for (const path of ["/runs/","/trace?id=","/findings?id="]) {
+  for (const path of [...(files ? [] : ["/runs/"]),"/trace?id=","/findings?id="]) {
     await page.goto(path+"00000000-0000-4000-8000-000000000000");
     await expect(page.getByRole("heading",{name:"Run data unavailable"})).toBeVisible();
     await expect(page.locator("main")).not.toContainText(/traceback|\bat \w+ \(|\.py|node_modules/i);
   }
   await page.goto("/findings?id=%3Cscript%3E");
   await expect(page.getByRole("heading",{name:"Invalid run ID"})).toBeVisible();
+});
+
+test("the status describes files, not an API", async ({page}) => {
+  test.skip(!files,"Static site only");
+  await page.goto("/");
+  await expect(page.getByLabel("Platform health")).toContainText("Recorded data loaded");
+  await expect(page.locator("body")).not.toContainText(/API health|Healthy|Demo API|Connected/);
+  await page.route("**/data/runs.json",route=>route.fulfill({status:404,body:"missing"}));
+  await page.goto("/connection/");
+  await expect(page.getByRole("heading",{name:"Recorded data unavailable"})).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("Recorded data loaded");
+  await page.goto("/");
+  await expect(page.getByLabel("Platform health")).toContainText("Not loaded");
 });
 
 test("the mobile menu reaches the new pages", async ({page}) => {
@@ -120,7 +137,7 @@ test("the mobile menu reaches the new pages", async ({page}) => {
 test("browses the read-only demo without sending credentials or uploads", async ({page}) => {
   const unexpected: string[] = [];
   page.on("request", request => {
-    if (request.headers().authorization || request.method() !== "GET" ||
+    if (request.headers().authorization || !(files ? ["GET","HEAD"] : ["GET"]).includes(request.method()) ||
         new URL(request.url()).origin !== "http://127.0.0.1:3211") unexpected.push(request.method());
   });
   await page.goto("/");
