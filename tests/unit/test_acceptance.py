@@ -10,7 +10,7 @@ import pytest
 
 from ci.controls import EXPECTED
 from ci.edge import edge
-from release.acceptance import NOTICES, Site, accept
+from release.acceptance import NOTICES, PAGES, Site, accept
 
 HOST = "agentproof-demo.onrender.com"
 FAILURES = {
@@ -19,6 +19,7 @@ FAILURES = {
     "backend": {"backend_hidden"},
     "digest": {"synthetic_history", "sample"},
     "leak": {"no_private_data"},
+    "page": {"no_private_data"},
     "origin": {"foreign_origin_denied"},
 }
 
@@ -40,13 +41,14 @@ def handler(fault: str) -> type[BaseHTTPRequestHandler]:
     }
     pages = {
         "/": page,
-        "/runs": page,
-        "/compare": page,
-        "/reports": page,
+        **dict.fromkeys(PAGES, page),
         **dict.fromkeys(names, ""),
     }
     if fault == "leak":
         pages[names[2]] = 'fetch("C:/Users/someone/trace")'
+
+    if fault == "page":
+        pages["/findings"] = "Traceback (most recent call last)"
 
     class Demo(BaseHTTPRequestHandler):
         def answer(self) -> None:
