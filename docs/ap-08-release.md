@@ -58,6 +58,8 @@ Validate locally from a checkout with uv and network access.
 uv run --locked python -c "import json,jsonschema,yaml,urllib.request; jsonschema.validate(yaml.safe_load(open('render.yaml')),json.load(urllib.request.urlopen('https://render.com/schema/render.yaml.json',timeout=20)))"
 ```
 
+This section covers the container demo, which has not been deployed. The [live demo](release/AGENTPROOF-LIVE-VERIFICATION.md) is a static site.
+
 Schema validation does not reserve a service, test plan eligibility or prove live proxy behavior. Creating a Blueprint can initiate an initial deployment even with automatic updates disabled. Wait for explicit deployment approval before creating anything. Confirm the reviewed main commit, image inventories, free-plan availability and hostname. Stop if payment or extra permissions are requested. After approved deployment, verify health, mobile and desktop browsing, both sample digests, rejection of writes and the absence of an external API. Suspend a failing service or roll back to an approved demo revision.
 
 ## Troubleshooting
