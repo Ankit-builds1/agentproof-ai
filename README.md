@@ -19,7 +19,7 @@ AgentProof AI is a verification, reliability and governance platform for tool-us
 
 ## Contents
 
-[Overview](#overview) · [Capabilities](#capabilities) · [Architecture](#architecture) · [Execution lifecycle](#execution-lifecycle) · [Engineering design](#engineering-design) · [Technology](#technology) · [Getting started](#getting-started-on-windows-11) · [Public demo](#public-demo) · [Testing](#verification-and-testing) · [Security](#security-and-trust-model) · [Licensing](#licensing-and-third-party-notices) · [Limitations](#limitations-and-roadmap) · [Repository structure](#repository-structure) · [Contributing](#contributing) · [Status](#project-status) · [Links](#links)
+[Overview](#overview) · [Capabilities](#capabilities) · [Architecture](#architecture) · [Execution lifecycle](#execution-lifecycle) · [Engineering design](#engineering-design) · [Technology](#technology) · [Getting started](#getting-started-on-windows-11) · [Public demo](#public-demo) · [Testing](#verification-and-testing) · [Security](#security-and-trust-model) · [Licensing](#licensing-and-third-party-notices) · [Limitations](#limitations-and-roadmap) · [Repository structure](#repository-structure) · [Contributing](#contributing) · [Status](#project-status) · [Credits](#credits) · [Links](#links)
 
 ## Overview
 
@@ -398,7 +398,7 @@ The static site build needs Linux. Its commands are in the [static demo guide](d
 
 ### Recorded results
 
-These suites were run on this version on 23 December 2026, before it was proposed for `main`. They describe that day. The [Actions page](https://github.com/Ankit-builds1/agentproof-ai/actions) has the GitHub checks and their current state.
+These suites were run on this version on 23 December 2026, before it was merged into `main`. They describe that day. The [Actions page](https://github.com/Ankit-builds1/agentproof-ai/actions) has the GitHub checks and their current state.
 
 | Check | Result |
 | --- | --- |
@@ -509,7 +509,7 @@ agentproof-ai/
 ├── ci/                   Test wrapper, reproduction check, quality report
 ├── release/              Container start-up and checks, static site tool
 ├── docs/                 Requirements, design, guides, release reports
-├── codex-evidence/       Dated build and test records with screenshots
+├── codex-evidence/       Codex evidence pack: dated records with screenshots
 ├── .github/workflows/    Quality, container and static demo checks
 ├── compose.yaml          Local application
 └── render.yaml           Container demo configuration. Not deployed
@@ -526,6 +526,7 @@ The live static site is served from the separate [`demo-site`](https://github.co
 1. Branch from `main` and keep the change to one topic.
 2. Run the [commands above](#commands) for the parts you touched. Add a test for new behaviour.
 3. If you change the suite, policy, trace format or evaluator, run both packaged agents. Do not update the reviewed digests in [`ci/controls.py`](ci/controls.py) just to make a check pass.
+   A dashboard change also fails "Static files match source" until the owner approves new site files. See [AGENTS.md](AGENTS.md#development-checks).
 4. Open a pull request that says what changed, how you tested it and what risks remain. All checks must pass.
 
 [AGENTS.md](AGENTS.md) has the full conventions and review rules. The [quality guide](docs/quality-automation.md) explains each GitHub check.
@@ -533,6 +534,15 @@ The live static site is served from the separate [`demo-site`](https://github.co
 ## Project status
 
 The local application and the public demo work as described here. Version 1.0.0 is a release **candidate**: there is no Git tag, GitHub Release, published package or container image. The reasons are in the [release readiness report](https://github.com/Ankit-builds1/agentproof-ai/blob/00abc55a98f568113d037ab4920e6fcc07732bfb/docs/release/release-readiness.md).
+
+## Credits
+
+[Ankit-builds1](https://github.com/Ankit-builds1) owns the project, sets its requirements and approves its merges and deployments. It was built with two AI coding assistants:
+
+| Assistant | Work | Record |
+| --- | --- | --- |
+| OpenAI Codex | Planning, design and the product from AP-01 to AP-08, then launch preparation, the AP-09 and AP-10 investigations and the start of AP-11 | [Codex evidence pack](codex-evidence/README.md) |
+| Anthropic Claude (Opus 5.6) | Completion of AP-11, the Findings, Licences and comparison pages, the static demo, its live verification and this README | [AP-11 report](https://github.com/Ankit-builds1/agentproof-ai/blob/00abc55a98f568113d037ab4920e6fcc07732bfb/docs/ap-11-controlled-rebuild-compliance.md) · [Static demo](docs/release/static-demo.md) · [Live verification](docs/release/AGENTPROOF-LIVE-VERIFICATION.md) |
 
 ## Links
 
@@ -544,4 +554,4 @@ The local application and the public demo work as described here. Version 1.0.0 
 | Installation and use | [Local application](docs/ap-08-release.md) · [Dashboard](docs/ap-06-foundation.md) · [API and SDK](docs/ap-05-local-api.md) |
 | Core concepts | [Runner and traces](docs/ap-02-trace-runner.md) · [Release gate](docs/ap-03-release-gate.md) · [Reports and replay](docs/ap-04-portable-replay.md) |
 | Design | [Requirements](docs/SRS.md) · [HLD](docs/HLD.md) · [LLD](docs/LLD.md) · [Database](docs/database-schema.md) · [Interfaces](docs/interfaces.md) |
-| Build and test records | [Evidence index](codex-evidence/README.md) |
+| Codex evidence pack | [Build, test and review records](codex-evidence/README.md) |
