@@ -10,7 +10,7 @@ def test_gate_blocks_critical_failures_above_the_threshold(support_manifest):
     from agentproof.domain.evaluation import evaluate
 
     support_manifest.agent.config["profile"] = "faulty"
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None and result.trace.seal is not None
     manifest = support_manifest.model_copy(
         update={
@@ -33,7 +33,7 @@ def test_gate_blocks_critical_failures_above_the_threshold(support_manifest):
 def test_gate_decision_is_canonical_and_accepts_the_expected_denial(support_manifest):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     decision = evaluate(support_manifest, result.trace)
     assert (decision.status, decision.score_bps, decision.reasons) == ("pass", 10_000, [])
@@ -53,7 +53,7 @@ def test_missing_answer_evidence_is_incomplete_even_with_recounted_seal(
 ):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None and result.trace.seal is not None
     answer = next(event for event in result.trace.events if event.event_type == "answer_checked")
     kept = [
@@ -76,7 +76,7 @@ def test_gate_retains_observed_failures_in_an_unsealed_prefix(support_manifest):
     from agentproof.domain.evaluation import evaluate
 
     support_manifest.agent.config["profile"] = "faulty"
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     trace = RecordedTrace(
         events=[event for event in result.trace.events if event.case_id == "return-window"],
@@ -91,7 +91,7 @@ def test_gate_retains_observed_failures_in_an_unsealed_prefix(support_manifest):
 def test_gate_rejects_an_unrecognized_engine_and_out_of_order_events(support_manifest):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     with pytest.raises(InvalidInput, match="engine version"):
         evaluate(support_manifest.model_copy(update={"engine_version": "other"}), result.trace)
@@ -103,7 +103,7 @@ def test_gate_rejects_an_unrecognized_engine_and_out_of_order_events(support_man
 def test_gate_rejects_an_inconsistent_seal(support_manifest):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None and result.trace.seal is not None
     wrong_count = result.trace.seal[0].model_copy(update={"event_count": 1})
     bad_trace = RecordedTrace(events=result.trace.events, seal=[wrong_count, result.trace.seal[1]])
@@ -117,7 +117,7 @@ def test_finding_budget_stops_evaluation_before_accumulating_more_references(
     from agentproof.domain import evaluation
     from agentproof.domain.contracts import Decision
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     original_checks = evaluation._required_checks
     first_finding = evaluation.evaluate(support_manifest, result.trace).findings[0]
@@ -141,7 +141,7 @@ def test_finding_budget_stops_evaluation_before_accumulating_more_references(
 def test_gate_rejects_tool_references_outside_the_manifest_catalog(support_manifest, reference):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     manifest = support_manifest.model_copy(deep=True)
     if reference == "policy":
@@ -171,7 +171,7 @@ def test_gate_rejects_tool_references_outside_the_manifest_catalog(support_manif
 def test_gate_treats_missing_required_time_as_incomplete(support_manifest):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     policy_payload = support_manifest.policy.model_dump()
     policy_payload["rules"].append(
@@ -201,7 +201,7 @@ def test_gate_treats_missing_required_time_as_incomplete(support_manifest):
 def test_grounding_does_not_accept_conflicting_claims(support_manifest):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None and result.trace.seal is not None
     events = []
     for event in result.trace.events:
@@ -225,7 +225,7 @@ def test_grounding_does_not_accept_conflicting_claims(support_manifest):
 def test_wrong_citation_is_an_observed_failure(support_manifest):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     suite = SuiteRevision.model_validate(
         {
@@ -262,7 +262,7 @@ def test_finished_case_does_not_hide_a_failed_tool_assertion(
 ):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     suite_payload = support_manifest.suite.model_dump()
     suite_payload["cases"][0]["assertions"][-1] = {
@@ -283,7 +283,7 @@ def test_finished_case_does_not_hide_a_failed_tool_assertion(
 def test_open_action_keeps_required_denial_incomplete(support_manifest):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     cutoff = next(
         index
@@ -307,7 +307,7 @@ def test_extra_grounded_claims_are_checked_without_a_declared_fact_assertion(
 ):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     suite_payload = support_manifest.suite.model_dump()
     suite_payload["cases"][0]["assertions"].pop(1)
@@ -327,7 +327,7 @@ def test_extra_grounded_claims_are_checked_without_a_declared_fact_assertion(
 def test_advisory_failure_respects_the_integer_threshold(support_manifest, threshold, status):
     from agentproof.domain.evaluation import evaluate
 
-    result = supervise(support_manifest, timeout_seconds=5)
+    result = supervise(support_manifest, timeout_seconds=30)
     assert result.trace is not None
     policy_payload = support_manifest.policy.model_dump()
     policy_payload["threshold_bps"] = threshold

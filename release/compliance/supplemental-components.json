@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "reason": "Found on 23 December 2026, after the 639-record inventory was fixed. components.json stays unchanged, so these records are kept here.",
+  "evidence": "The Alpine build links BusyBox with -Bstatic -lutmps -lskarnet. Rebuilding both libraries from these sources gives the same archive files as Alpine's packages.",
+  "components": [
+    {
+      "id": "S1",
+      "name": "utmps",
+      "version": "0.1.3.4-r1",
+      "ecosystem": "alpine-static",
+      "license": "ISC",
+      "targets": [
+        "local",
+        "demo"
+      ],
+      "inside": [
+        10,
+        44
+      ],
+      "duties": [
+        "retain"
+      ],
+      "scope": "Static code in /bin/busybox 1.38.0-r13 (running system) and 1.38.0-r9 (lower image layer). Alpine's package database does not list it.",
+      "source_duty": "ISC asks for the copyright and permission notice only. BusyBox is GPL-2.0 and contains this code, so its complete source includes these files.",
+      "source": "https://skarnet.org/software/utmps/utmps-0.1.3.4.tar.gz",
+      "source_sha256": "12dcc102ad6ac81f81aecc4950733db94f35081947054b9b1473cac5c90810bc",
+      "recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/70e2e5769c11eff1784e7dc16be166c23f0c13e2/main/utmps",
+      "library": "/usr/lib/libutmps.a",
+      "library_sha256": "d88866df1679446da3c7e81137a10e10752aac1444d610efb5d30d341c8e9b49",
+      "notices": [
+        "OS-NOTICES.txt:19348-19365"
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "skalibs",
+      "version": "2.16.0.0-r0",
+      "ecosystem": "alpine-static",
+      "license": "ISC",
+      "targets": [
+        "local",
+        "demo"
+      ],
+      "inside": [
+        10,
+        44
+      ],
+      "duties": [
+        "retain"
+      ],
+      "scope": "Static code in /bin/busybox 1.38.0-r13 (running system) and 1.38.0-r9 (lower image layer). Alpine's package database does not list it.",
+      "source_duty": "ISC asks for the copyright and permission notice only. BusyBox is GPL-2.0 and contains this code, so its complete source includes these files.",
+      "source": "https://skarnet.org/software/skalibs/skalibs-2.16.0.0.tar.gz",
+      "source_sha256": "90a3deda94a40d7d6a4495fe6feaf91c0185e0428d59cbd150a1a468741269aa",
+      "recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/b37afefa12a610b37018c8e62e5f52bd57951932/main/skalibs",
+      "library": "/usr/lib/libskarnet.a",
+      "library_sha256": "5c625eba468550cda34e61e9a24b0fe8871a619f6f82d70baf2cf2152a8d50bf",
+      "notices": [
+        "OS-NOTICES.txt:19367-19384"
+      ]
+    }
+  ]
+}

@@ -11,6 +11,12 @@
 - `NODE-NOTICES.txt` is `frontend/public/third-party-notices.txt` in the repository. It includes Node.js, bundled and vendored JavaScript, fonts and native inputs. Keep it reachable through the dashboard's Third-party notices link wherever browser assets are served. Review those assets before enabling public access.
 - The archive contains separate local and demo package lists from the scanners. Both include the first-party dashboard. Only local includes the AgentProof Python distribution. Apache-2.0 applies to original work. The example runs use project-authored synthetic fixtures. No external dataset or model weights are needed.
 
+- [supplemental-components.json](supplemental-components.json) records `utmps` and `skalibs`, two ISC libraries inside `/bin/busybox` that the 639 records missed. Their notices are at the end of `OS-NOTICES.txt`. The checks fail if a record or its notice is incomplete.
+
+## Packages removed after the review
+
+[excluded.json](excluded.json) lists six npm packages that the images no longer contain, including sharp and its LGPL libvips library. The dashboard never used them. The checks fail if any of them returns. All original records, flags and [relinking findings](native-relink.md) are kept and describe the earlier images. This removes one relinking question. It does not clear the images for distribution.
+
 ## Actions by component
 
 Apply all relevant rows in the action column to each component. Flags identify terms to check, including alternatives in multi-license expressions. Review the chosen grant, version, exceptions and actual files before deciding which obligations apply. Do not infer an SPDX identifier from a package name.
@@ -34,7 +40,7 @@ Repeat for **each** target and platform. A source URL, successful build or passe
 
 - [ ] Freeze the approved commit, image manifest and all layer hashes. Compare files, base images and lockfiles, including earlier BusyBox, SQLite and Kerberos copies. Resolve every `review` and `special` entry, including any generic license template without an identified copyright holder. Reconcile those against package-specific notices and source headers. Establish the exact inclusion and licensing of bundled code that lacks standalone version metadata.
 - [ ] Follow [SOURCES.md](SOURCES.md) and [source-map.json](source-map.json). Verify complete source bundles against built files, including Alpine packaging directories, certificate inputs, GCC toolchains, wheel repairs and upstream modifications. Capture changed-file disclosures. Verify permissions to convey each bundle.
-- [ ] Rebuild and relink a modified covered static library in sharp-libvips. Supply the required archives, object files, scripts, flags and installation information. Test recipient replacement of affected system and wheel libraries. Loading an external copy of the same libvips tests a narrower property.
+- [ ] For any image that includes sharp, rebuild and relink a modified covered static library in sharp-libvips. Supply the required archives, object files, scripts, flags and installation information. Test recipient replacement of affected system and wheel libraries. Loading an external copy of the same libvips tests a narrower property.
 - [ ] Choose an appropriate source delivery method for each grant and distribution channel. Test access as a recipient and document retention, availability and responsibility. An upstream URL list cannot stand in for a required offer.
 - [ ] Review the final browser assets and their attributions, preserve the project LICENSE and applicable upstream terms, attach the verified notices and source materials to the exact artifacts, and verify checksums after transfer to a private staging area.
 - [ ] Repeat scans and functional checks. Resolve remaining findings with the owner and obtain separate written approval before any binary distribution. A different platform, base, dependency or bundle requires a new assessment.

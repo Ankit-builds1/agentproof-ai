@@ -17,6 +17,9 @@ def status(path: str, method: str = "GET") -> int:
 assert os.getuid() == os.getgid() == 10001
 assert not os.access("/srv", os.W_OK)
 assert not Path("/var/run/docker.sock").exists()
+modules = Path("/srv/web/node_modules")
+assert (modules / "next").is_dir()
+assert not (modules / "sharp").exists() and not (modules / "@img").exists()
 assert not any(key in os.environ for key in ("AGENTPROOF_API_TOKEN", "AGENTPROOF_DATABASE_URL"))
 for table in ("tcp", "tcp6"):
     for row in Path("/proc/net", table).read_text().splitlines()[1:]:

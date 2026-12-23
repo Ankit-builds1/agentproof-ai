@@ -1,0 +1,298 @@
+{
+ "schema": 1,
+ "candidate": "rc3",
+ "status": "local candidate, never published",
+ "source_commit": "22e3a30ecf320254393fac97d781625686ebccea",
+ "context_files": 108,
+ "images": {
+  "local-a": {
+   "tag": "agentproof-ap11-local:rc3-a",
+   "index": "sha256:44ea6b1281fad31d50216835180646547d5b0a06e6604a9f441088830d69e9b2",
+   "platform": "sha256:7fcebba19d145ab609ec378ff4e650f419960009bae5ffb1b1a360cb86766911",
+   "config": "sha256:7d4dab95b5a3c385d5bf5a7646fd821bf7243b959c72bbc29e425897e3b42955",
+   "layers": 18,
+   "compressed_bytes": 87239939,
+   "attestation": "sha256:8a694f58f43acb0194a5f16f45d7969b594ae5208dda54117d2c441064432ad7",
+   "user": "10001:10001",
+   "files": 5776,
+   "archive_sha256": "bc05979aec1f0acd8b797cf32038d55932282baf367233a5140c5939b5215cd4",
+   "invocation": "e86l18xs4ukyk18vkny9iosse",
+   "sbom_sha256": "aaf570e9032d36d2b65370f47fb76c55359c26cc9ffbac5e35f780833fb1b6b4",
+   "provenance_sha256": "a7b65ca85092c117e5353ca2e71e7e7b65b0c5f7a45897a258a97810551dee2b",
+   "scan_sha256": "1fd349932123c32571a8880d034aea12e86e1b929bd0960bf24846d86e2add63"
+  },
+  "local-b": {
+   "tag": "agentproof-ap11-local:rc3-b",
+   "index": "sha256:d67b8b07eccb3901b8ad6bd0a28a3c0a55d2a5e2070b0ee5a74bc6bc678dcea3",
+   "platform": "sha256:fa1be9310bb610f00062885bfffd1ea9eb50e7c3461daf94a10f6014c51bbb79",
+   "config": "sha256:367a8106984be96d635a5bb5ff7969d88c10e02546ee32f891bf3a7f62d68aba",
+   "layers": 18,
+   "compressed_bytes": 87240110,
+   "attestation": "sha256:ccd68aab918fa4e27540638473c9611b188ee83554ef85d48d6edc8a08c620b1",
+   "user": "10001:10001",
+   "files": 5776,
+   "archive_sha256": "9f749a48ddf65ca069da530dda2b04a31ea2551760f8d684edb2353f9a2857c8",
+   "invocation": "pato7na6o0c4oln87jx13j1lh"
+  },
+  "demo-a": {
+   "tag": "agentproof-ap11-demo:rc3-a",
+   "index": "sha256:e8a596dd6966a4beb2a737e24d8fba870dfc442ab41e7eb74be82b085d920991",
+   "platform": "sha256:e7035daa6c183f1ec19432107ac7b5f478433dd2f9b74374f055d992b3f5f06e",
+   "config": "sha256:9ee62c4c5db6795a3b8e8a23f72486251e2933275e87c60374cc95fded71029e",
+   "layers": 17,
+   "compressed_bytes": 87194110,
+   "attestation": "sha256:fbde49238a0cf9a29763b3a47622b3f9ab63970f213e961c19e88c56f9d71a6f",
+   "user": "10001:10001",
+   "files": 5725,
+   "archive_sha256": "68919c498ed4c92d8294433909f3237ec230b666beca9dcf3223bc55594a3e4a",
+   "invocation": "4jq614g4k42juy7l8yp4fdxb6",
+   "sbom_sha256": "e759ff5b3772b0633feed1cdb61ebd56589e86ee20bfce5afe0d04ad76e6a46a",
+   "provenance_sha256": "d51ed68fd03a1b040515859d31a7cc8462ed16f2614daee0a92672f705ee1a02",
+   "scan_sha256": "55d184dc76189b127409ecbd53270ae9f399dcc7a79c5034ceca2da9919b905e"
+  },
+  "demo-b": {
+   "tag": "agentproof-ap11-demo:rc3-b",
+   "index": "sha256:54db76e78c919236e50ccb957fa833afe9fae65096894b10e93ff4478ad54522",
+   "platform": "sha256:7952a3b4286cfc0f57c8a06be1570b433133f7c84c9a45c93b29d567d0466c78",
+   "config": "sha256:46b7de30e82bceb9a79f9898ec6f0c9fe7c9b34385be228a1682ca9fdd316761",
+   "layers": 17,
+   "compressed_bytes": 87194370,
+   "attestation": "sha256:ab813f2a5b758b13fb8d6bfe17ab79d32c738b9673fe516bf8a8a99a9ab168af",
+   "user": "10001:10001",
+   "files": 5725,
+   "archive_sha256": "b192c639d1a32ec32a5c45a1d50837a38680cd4b6c75c8160340a2cb8cf614db",
+   "invocation": "s0inf7bpz185132qoenh840d5"
+  }
+ },
+ "tools": {
+  "docker": "29.9.2",
+  "buildx": "0.38.1",
+  "python": "3.12.16",
+  "node": "24.24.0",
+  "rustc_for_graph": "1.100.0 (0ef1bc386)",
+  "trivy": "aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36"
+ },
+ "suite_first_run_exit_codes": {
+  "ruff": 0,
+  "format": 0,
+  "mypy": 0,
+  "openapi": 0,
+  "upgrade": 2,
+  "schema": 2,
+  "controls": 0,
+  "python": 0,
+  "windows": 0,
+  "export": 0,
+  "pip-audit": 2,
+  "npm-audit": 0,
+  "typecheck": 0,
+  "vitest": 1,
+  "webbuild": 0,
+  "playwright": 0,
+  "gitleaks": 0
+ },
+ "suite_reruns": {
+  "alembic_upgrade": 0,
+  "alembic_check": 0,
+  "pip_audit": 0,
+  "vitest": {
+   "code": 0,
+   "tail": [
+    "vitest {\"passed\":86,\"failed\":0,\"skipped\":0,\"missing_controls\":0}"
+   ]
+  },
+  "playwright": {
+   "code": 0,
+   "tail": [
+    "playwright {\"passed\":10,\"failed\":0,\"skipped\":0,\"missing_controls\":0}"
+   ]
+  },
+  "note": "upgrade, schema and pip-audit first failed because the launcher programs were missing from the local environment. vitest first failed because the shell set NODE_ENV=production. All four passed when run correctly."
+ },
+ "linux_pytest": "280 passed, 1 warning in 78.40s (0:01:18)",
+ "container_checks": {
+  "oci-local-a": 0,
+  "oci-demo-a": 0,
+  "oci-local-b": 0,
+  "oci-demo-b": 0,
+  "scan-local-a": 0,
+  "sbom-local-a": 0,
+  "scan-demo-a": 0,
+  "sbom-demo-a": 0,
+  "assess": 0,
+  "up": 0,
+  "demo": 0,
+  "ready": 0,
+  "browser": 0,
+  "image-endpoint": 0,
+  "verify": 0
+ },
+ "reproducibility": {
+  "local": {
+   "files": 5776,
+   "one_sided": 6,
+   "different": 56,
+   "only_build_id": 25,
+   "other": [
+    "/srv/.venv/lib/python3.12/site-packages/agentproof_ai-1.0.0.dist-info/RECORD",
+    "/srv/.venv/lib/python3.12/site-packages/agentproof_ai-1.0.0.dist-info/uv_cache.json",
+    "/srv/web/.next/app-path-routes-manifest.json",
+    "/srv/web/.next/build-manifest.json",
+    "/srv/web/.next/prerender-manifest.json",
+    "/srv/web/.next/server/app-paths-manifest.json",
+    "/srv/web/.next/server/app/_global-error.html",
+    "/srv/web/.next/server/app/_global-error/page_client-reference-manifest.js",
+    "/srv/web/.next/server/app/_not-found.html",
+    "/srv/web/.next/server/app/_not-found/page_client-reference-manifest.js",
+    "/srv/web/.next/server/app/compare.html",
+    "/srv/web/.next/server/app/compare/page_client-reference-manifest.js",
+    "/srv/web/.next/server/app/connection.html",
+    "/srv/web/.next/server/app/connection/page_client-reference-manifest.js",
+    "/srv/web/.next/server/app/index.html",
+    "/srv/web/.next/server/app/page_client-reference-manifest.js",
+    "/srv/web/.next/server/app/reports.html",
+    "/srv/web/.next/server/app/reports/page.js",
+    "/srv/web/.next/server/app/reports/page_client-reference-manifest.js",
+    "/srv/web/.next/server/app/runs.html",
+    "/srv/web/.next/server/app/runs/[id]/page.js",
+    "/srv/web/.next/server/app/runs/[id]/page_client-reference-manifest.js",
+    "/srv/web/.next/server/app/runs/page_client-reference-manifest.js",
+    "/srv/web/.next/server/app/trace.html",
+    "/srv/web/.next/server/app/trace/page_client-reference-manifest.js",
+    "/srv/web/.next/server/middleware-build-manifest.js",
+    "/srv/web/.next/server/pages/404.html",
+    "/srv/web/.next/server/pages/500.html",
+    "/srv/web/.next/server/preview-props.json",
+    "/srv/web/.next/server/server-reference-manifest.json",
+    "/var/log/apk.log"
+   ]
+  },
+  "demo": {
+   "files": 5725,
+   "one_sided": 4,
+   "different": 43,
+   "only_build_id": 37,
+   "other": [
+    "/srv/demo.db",
+    "/srv/demo.sha256",
+    "/srv/web/.next/prerender-manifest.json",
+    "/srv/web/.next/server/preview-props.json",
+    "/srv/web/.next/server/server-reference-manifest.json",
+    "/var/log/apk.log"
+   ]
+  }
+ },
+ "free_tier_simulation": [
+  {
+   "cpus": "1.0",
+   "ready_seconds": 4.6,
+   "state": "running 0",
+   "requests": [
+    [
+     "/api/connection",
+     200,
+     0.02
+    ],
+    [
+     "/api/connection",
+     200,
+     0.02
+    ],
+    [
+     "/api/connection",
+     200,
+     0.01
+    ],
+    [
+     "/api/connection",
+     200,
+     0.02
+    ],
+    [
+     "/api/connection",
+     200,
+     0.02
+    ],
+    [
+     "/",
+     200,
+     0.06
+    ],
+    [
+     "/api/runs",
+     200,
+     0.02
+    ]
+   ],
+   "memory": "96.07MiB / 512MiB"
+  },
+  {
+   "cpus": "0.1",
+   "ready_seconds": 30.3,
+   "state": "running 0",
+   "requests": [
+    [
+     "/api/connection",
+     200,
+     0.5
+    ],
+    [
+     "/api/connection",
+     200,
+     0.3
+    ],
+    [
+     "/api/connection",
+     200,
+     0.2
+    ],
+    [
+     "/api/connection",
+     200,
+     0.2
+    ],
+    [
+     "/api/connection",
+     200,
+     0.1
+    ],
+    [
+     "/",
+     200,
+     0.5
+    ],
+    [
+     "/api/runs",
+     200,
+     0.2
+    ]
+   ],
+   "memory": "87.18MiB / 512MiB"
+  }
+ ],
+ "publication_gate_exit": 2,
+ "review_zip_sha256": "93cf2b1f2c344b9f49a808031ac98bc3a18cbaa327103ed44e1bdfd713f14459",
+ "source_bundle": {
+  "description": "Private source bundle for review. Not published.",
+  "sha256": "652e30c294a790f8fbda1dc830f38cec00bce25b23b8fb8f8b0f00c197882230",
+  "components": 27,
+  "files": 325
+ },
+ "preservation": {
+  "manifest_sha256": "f6d499afe930bd52e2be1f85c920f13f0e83cebfb81de047a6e1550e5d3be61c",
+  "files": 14417,
+  "unchanged_count": 14409,
+  "changed_count": 8,
+  "missing": [],
+  "changed": [
+   "docs/licensing.md",
+   "frontend/next.config.ts",
+   "release/closure.py",
+   "release/compliance/REDISTRIBUTION.md",
+   "release/inside.py",
+   "release/notices.py",
+   "tests/unit/test_compliance.py",
+   "tests/unit/test_launch.py"
+  ]
+ }
+}

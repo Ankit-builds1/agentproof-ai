@@ -4,12 +4,13 @@ import io
 import json
 import sys
 import tarfile
+from collections import Counter
 from zipfile import ZipFile
 
 import pytest
 
 from release import closure, sources
-from release.notices import bundle, digest
+from release.notices import ROOT, bundle, digest, excluded
 
 
 def test_register_retains_all_review_flags():
@@ -20,11 +21,12 @@ def test_register_retains_all_review_flags():
     for row, prior in zip(rows, original, strict=True):
         assert prior.items() <= row.items()
         assert ("assessment" in row) == ("review" in prior["duties"])
-    results, document = closure.report(rows, {"local": 85, "demo": 84}, False)
+    static = closure.supplements(files)
+    results, document = closure.report(rows, {"local": 85, "demo": 84}, False, static)
     summary = json.loads(results)
     assert summary["review_flags"] == 316
     assert summary["observed"] == {"present": 109, "unknown": 198, "absent": 3, "build-only": 6}
-    assert summary["missing"]["grant_review"] == [619, 624, 634]
+    assert summary["missing"]["grant_review"] == [10, 44, 619, 624, 634]
     assert summary["missing"]["cache_missing"]
     assert len(summary["missing"]["unknown_inclusion"]) == 198
     assert 635 in summary["missing"]["replacement_review"]
@@ -32,6 +34,50 @@ def test_register_retains_all_review_flags():
     assert summary["status"] == "BLOCKED" and b"BLOCKED" in document
     assert len(sources.sources()) == 821
     assert len(set(sources.sources().values())) == 728
+
+
+def test_static_busybox_components_keep_their_notices():
+    files = closure.inputs()
+    rows = closure.supplements(files)
+    assert [(r["name"], r["inside"]) for r in rows] == [("utmps", [10, 44]), ("skalibs", [10, 44])]
+    original = files["supplemental-components.json"]
+    for old, new, message in (
+        (b"19348-19365", b"19367-19384", "Incomplete notice for utmps"),
+        (b'"S2"', b'"S3"', "keep its record"),
+        (b"10,", b"11,", "Wrong parent"),
+        (b"90a3deda", b"00000000", "Incomplete notice for skalibs"),
+    ):
+        assert old in original
+        files["supplemental-components.json"] = original.replace(old, new)
+        with pytest.raises(ValueError, match=message):
+            closure.supplements(files)
+    data = json.loads(original)
+    data["reason"] = "changed"
+    files["supplemental-components.json"] = closure.encoded(data)
+    with pytest.raises(ValueError, match="Review changes to supporting materials"):
+        closure.register(files)
+
+
+def test_individual_review_keeps_every_original_classification():
+    original = json.loads(closure.inputs()["components.json"])["components"]
+    path = ROOT / "docs/release/component-reconciliation.json"
+    records = json.loads(path.read_text(encoding="utf-8"))["records"]
+    assert [r["id"] for r in records] == list(range(1, 640))
+    for record, prior in zip(records, original, strict=True):
+        assert all(record[key] == prior[key] for key in ("ecosystem", "name", "version", "duties"))
+        assert (record["original"] == "unflagged") == ("review" not in prior["duties"])
+        assert record["basis"].strip()
+    assert Counter(r["original"] for r in records) == {
+        "unflagged": 323,
+        "unknown": 198,
+        "present": 109,
+        "build-only": 6,
+        "absent": 3,
+    }
+    earlier = Counter(r["previous"]["rc3"] for r in records if "previous" in r)
+    assert earlier == {"not-individually-assessed": 244, "uncertain": 32}
+    settled = {"verified-present", "verified-absent", "build-only", "compiled-input"}
+    assert {r["rc3"] for r in records} == settled
 
 
 @pytest.mark.parametrize(
@@ -123,6 +169,7 @@ def test_private_cache_checks_every_member(tmp_path, monkeypatch):
 def test_publication_remains_blocked_after_integrity_passes(tmp_path, monkeypatch):
     inputs = closure.inputs()
     original = closure.register(inputs)
+    removed = excluded(inputs)
     local = tmp_path / "local.json"
     demo = tmp_path / "demo.json"
     for output in (local, demo):
@@ -131,7 +178,7 @@ def test_publication_remains_blocked_after_integrity_passes(tmp_path, monkeypatc
             pkgs = [
                 {"Name": r["name"], "Version": r["version"]}
                 for r in original
-                if r["ecosystem"] == eco
+                if r["ecosystem"] == eco and (eco, r["name"], r["version"]) not in removed
             ]
             if eco == "node-pkg":
                 pkgs.append({"Name": "agentproof-dashboard", "Version": "1.0.0"})

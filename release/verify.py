@@ -10,6 +10,8 @@ from http.client import HTTPConnection
 from pathlib import Path
 
 from ci.controls import EXPECTED
+from ci.edge import edge
+from release.acceptance import Site, accept
 
 LOCAL = "ap08verify-agentproof-1"
 DEMO = "ap08demo"
@@ -52,6 +54,33 @@ def records(port: int) -> dict[str, str]:
         decisions[item["id"]] = data["decision_digest"]
     assert set(decisions.values()) == {control["digest"] for control in EXPECTED.values()}
     return decisions
+
+
+def cold_start() -> None:
+    """Check the demo over HTTPS with the CPU and memory of a free Render instance."""
+    name, host = "ap08cold", "agentproof-demo.onrender.com"
+    settings = ("AGENTPROOF_MODE=demo", "RENDER=true", "PORT=10000")
+    flags = [arg for s in (*settings, "RENDER_EXTERNAL_HOSTNAME=" + host) for arg in ("-e", s)]
+    limits = ("--cpus=0.1", "--memory=512m", "--read-only", "--tmpfs", "/tmp:rw,noexec")
+    docker(
+        "run",
+        "-d",
+        "--name",
+        name,
+        *limits,
+        *flags,
+        "-p",
+        "127.0.0.1:3212:10000",
+        "ap08demo:verify",
+    )
+    try:
+        with edge(host, 3212) as (address, trusted):
+            results = accept(Site(host, address, trusted), 240)
+        print("Staged acceptance at 0.1 CPU " + json.dumps(results))
+        assert not any(value is False for value in results.values())
+        assert docker("inspect", "-f", "{{.RestartCount}} {{.State.OOMKilled}}", name) == "0 false"
+    finally:
+        docker("rm", "-f", name)
 
 
 def verify() -> None:
@@ -144,6 +173,7 @@ def verify() -> None:
     docker("stop", "-t", "30", DEMO)
     assert docker("inspect", "-f", "{{.State.ExitCode}}", DEMO) == "0"
     print("Both child failure paths and graceful demo shutdown verified")
+    cold_start()
 
 
 if __name__ == "__main__":

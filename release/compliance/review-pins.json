@@ -8,6 +8,7 @@
   "relocation/probe.sh": "8c5e9c80ff5b445311d1c2e791a027a3ce5c3e625e0b09af1f10dc5f70f34557",
   "runtime-evidence.json": "a51d2bd9b87b1750771ec999676e88e9a8f5082fa57b8b3f5e34d1ff95446324",
   "rust-evidence.json": "67406d28a8cdc8d2ed5b83754f46120fb3f5616992e66e87dcd1461b888aa010",
+  "supplemental-components.json": "0fd239535a4828570ffce6734afa4c1823962cd3d8d6a5ef4cc3007e0cdc85ed",
   "web-evidence.json": "355ff0a6a6aca3df9b8445dc27ef1ddf198157f02924b96bd306f598c46f647a",
   "wheel-comparison.json": "c0104e241042bfc83896fd1fefbbc8f19394c1db3dd47e954dd08809064ca892"
 }
