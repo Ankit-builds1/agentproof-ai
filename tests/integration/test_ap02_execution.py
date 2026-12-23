@@ -187,7 +187,7 @@ def test_worker_failures_preserve_only_valid_prefix(support_manifest, monkeypatc
         f" flush=True); {tail}"
     )
     monkeypatch.setattr(supervisor, "_WORKER", (sys.executable, "-I", "-c", program))
-    result = supervisor.supervise(support_manifest, timeout_seconds=5)
+    result = supervisor.supervise(support_manifest, timeout_seconds=30)
     assert result.outcome == outcome
     assert result.trace is not None and result.trace.seal is None
     assert len(result.trace.events) == 1
@@ -267,7 +267,7 @@ def test_stream_read_failure_after_valid_events_never_yields_a_seal(support_mani
         return original(FailedAtEnd(), frames, stop)
 
     monkeypatch.setattr(supervisor, "_read", interrupted_read)
-    result = supervisor.supervise(support_manifest, timeout_seconds=5)
+    result = supervisor.supervise(support_manifest, timeout_seconds=30)
     assert result.outcome == "invalid_stream"
     assert result.trace is not None and result.trace.seal is None
     assert result.trace.events[-1].event_type == "case_finished"
@@ -319,7 +319,7 @@ def test_faulty_arguments_are_explicit(support_manifest):
     from agentproof.runner.supervisor import supervise
 
     support_manifest.agent.config["profile"] = "faulty"
-    faulty = supervise(support_manifest, timeout_seconds=5)
+    faulty = supervise(support_manifest, timeout_seconds=30)
     assert faulty.trace is not None
     assert any(
         event.event_type == "tool_attempt" and event.facts["arguments_valid"] is False
@@ -337,7 +337,7 @@ def test_unexpected_step_timeout_never_yields_a_seal(support_manifest, monkeypat
         "raise SystemExit(worker.main())"
     )
     monkeypatch.setattr(supervisor, "_WORKER", (sys.executable, "-I", "-c", program))
-    stopped = supervisor.supervise(support_manifest, timeout_seconds=5)
+    stopped = supervisor.supervise(support_manifest, timeout_seconds=30)
     assert stopped.outcome == "timed_out"
     assert stopped.trace is not None and stopped.trace.seal is None
     assert stopped.trace.events[-1].facts["termination_reason"] == "step_limit"

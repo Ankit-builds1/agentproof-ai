@@ -1,0 +1,147 @@
+{
+ "schema": 1,
+ "status": "Frozen local candidate. Never published. Professional licensing review MISSING. Publication BLOCKED.",
+ "identify_by": "Digest only. An earlier build used the same rc4-a tag.",
+ "source_commit": "7b9406b582456fd83bbb7b38a2fc08a451ea1b58",
+ "build_context": {
+  "files": 108,
+  "list_sha256": "22827f0b4d9f70ad23b1b49c1c89f28a01738156c8ec08d07b2f02df3ed1229e",
+  "unchanged_on_branch": true
+ },
+ "images": {
+  "local": {
+   "index": "sha256:9b3f07a2a90400f542233d5f306dd745080286767bbe7aa187daa2833eb445a8",
+   "platform": "sha256:f7d8d2d02a56612f878ca82690f8140d38075bb4b54f38d18c374c33d360db78",
+   "config": "sha256:3ae650a70b8ddf7fe65e2f97856a44ecb575a95d9e79e05323199c159ee524dc",
+   "layers": 18,
+   "compressed_bytes": 95887359,
+   "attestation": "sha256:6aadaa6faf96561e287e3509f19e5744318b61f1d1c98bb472c2328466f0afd9",
+   "user": "10001:10001",
+   "files": 6941,
+   "layer_digests": [
+    "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+    "sha256:09147f202fcb2ef38c776ba720820a7a904009b1528229c6ee4a3e57f458a7bd",
+    "sha256:c6d93be100dd7f759689260b29a1beef7ed2c8d85ba1345d8d6cf7c91ab44a8a",
+    "sha256:fc31004c6efa716749791a9c7b535f8aa578384b07dbab5cd7cd3e60557e6209",
+    "sha256:478cd8e29bfafc6d706648ddf6164596d4f9d0c053900d7132ac2c2518821ab0",
+    "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+    "sha256:e4293b051e43cad9212139acc4d266d71f63950e260ab30753f9104f7dbbc7e2",
+    "sha256:d5f078b9d194834691de99d75282f68624c3945360a75f584803655257926b7a",
+    "sha256:eb3317277c43eb2a53307e0964c61dbde17017fe04f8beab40c32bde6f4cc67a",
+    "sha256:cd11c441e0d41890f9b878b111e1925eabcc0abd7e344f9266ec6af565ac0bd1",
+    "sha256:a6d3f13d2162857f90904eab151b2b2163292007bd97db78997ce279b5a54030",
+    "sha256:ec33c135eba7106891a389d704e394f6f98e5e9fc9874ff03f165e39e368fa30",
+    "sha256:37c9f908d3d8251830096cdd97ca63b6f6d40c6875f05a96461bf78a0e64a82e",
+    "sha256:849e9bccde84e0db431e0f1760258b75e5d7275c6b9a044e65d8d1c6f49405e1",
+    "sha256:4d8563ae2bcd27424abd32dbdd1e03971450c99d9b39ccf0fdfbc923bad13f2e",
+    "sha256:3779ceac308a06768231666afe8a5659989cc85b4c8d180c663b2ab28a6be2e8",
+    "sha256:2360379aba0ae24a6ee00abddf58b59af556d2e6fa012fc1e4bc4cac4295016b",
+    "sha256:d4c39a912695bef6e38d45887c3d1a95aa769746c2300adec151b7d877e224b0"
+   ],
+   "created": "2026-12-23T06:18:45.22945158Z",
+   "command": null,
+   "blobs_verified": 24,
+   "layer_entries_searched": 8655,
+   "sharp_or_libvips_entries": 0,
+   "predicate_type": "https://slsa.dev/provenance/v1",
+   "sbom_format": "CycloneDX 1.7",
+   "sbom_components": 80,
+   "scan_packages": 79,
+   "scan_image_id": "sha256:3ae650a70b8ddf7fe65e2f97856a44ecb575a95d9e79e05323199c159ee524dc",
+   "sha256": {
+    "image.tar": "e36a5731e755652b579bc4105406ee2d4acbefd19433aa58e28e319a7545b51a",
+    "sbom.json": "106e35490f96e49c0c6c18360d62564d08590c4623a299dbf67c53d50090fd40",
+    "scan.json": "4e9e91462f9c30269be599390a4fc36b85c10b806c1393baa83537b852521e6a",
+    "provenance.json": "66d12d8164fcce90e20d3c9a857aafed7a45833ec8d13b5efe907771d031d0c0",
+    "files.json": "3bee651fede96885b21ec67e617e69073b45566f8b676fe5eeb0f005cea71464",
+    "build.log": "7d5ef8694843b5a8b0c1d9920e28b544e398f2ccf82ddfd0facd4df6fbb5cec4"
+   },
+   "archive_bytes": 95983104
+  },
+  "demo": {
+   "index": "sha256:2dcd17dfd9284d11a18e1e69641647f47badeef348f68cea8b8600fa9c342b18",
+   "platform": "sha256:cf16fbc452f0a8173711f3a72fac6b07455aa0af423b8a5821b12459b64f3a0d",
+   "config": "sha256:5f9ac6ca4301dd0a876564a7767a010fb50e1a4c58e759de0ed471c2ddb35373",
+   "layers": 17,
+   "compressed_bytes": 95708621,
+   "attestation": "sha256:7a6568ac7b7412c505b2a2021956694123ddad9f02db6abd30f6b4a207c5f29d",
+   "user": "10001:10001",
+   "files": 6853,
+   "layer_digests": [
+    "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+    "sha256:09147f202fcb2ef38c776ba720820a7a904009b1528229c6ee4a3e57f458a7bd",
+    "sha256:c6d93be100dd7f759689260b29a1beef7ed2c8d85ba1345d8d6cf7c91ab44a8a",
+    "sha256:fc31004c6efa716749791a9c7b535f8aa578384b07dbab5cd7cd3e60557e6209",
+    "sha256:478cd8e29bfafc6d706648ddf6164596d4f9d0c053900d7132ac2c2518821ab0",
+    "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+    "sha256:e4293b051e43cad9212139acc4d266d71f63950e260ab30753f9104f7dbbc7e2",
+    "sha256:d5f078b9d194834691de99d75282f68624c3945360a75f584803655257926b7a",
+    "sha256:eb3317277c43eb2a53307e0964c61dbde17017fe04f8beab40c32bde6f4cc67a",
+    "sha256:cd11c441e0d41890f9b878b111e1925eabcc0abd7e344f9266ec6af565ac0bd1",
+    "sha256:a6d3f13d2162857f90904eab151b2b2163292007bd97db78997ce279b5a54030",
+    "sha256:ec33c135eba7106891a389d704e394f6f98e5e9fc9874ff03f165e39e368fa30",
+    "sha256:f71fb19ae7733532a7f921a244128822e6c20bdd2f4eec6dbfec724434a26448",
+    "sha256:d89ec10d40a0e336761226770c34504031271b5a5a886297eae900cb56868405",
+    "sha256:e3534c4c5cb1ee07f36524f2be469e1e4b25e801cb590eb2669705fe3400cf68",
+    "sha256:971e654faebffc885d6dd39c12bd0b5c63d5c656f370876d7f9bb201880280ae",
+    "sha256:93500f05083147ec8e81eef099ab0f1ec6eb899feec7f92ecbd0651f0009b602"
+   ],
+   "created": "2026-12-23T06:34:30.570907089Z",
+   "command": null,
+   "blobs_verified": 23,
+   "layer_entries_searched": 8548,
+   "sharp_or_libvips_entries": 0,
+   "predicate_type": "https://slsa.dev/provenance/v1",
+   "sbom_format": "CycloneDX 1.7",
+   "sbom_components": 79,
+   "scan_packages": 78,
+   "scan_image_id": "sha256:5f9ac6ca4301dd0a876564a7767a010fb50e1a4c58e759de0ed471c2ddb35373",
+   "sha256": {
+    "image.tar": "17e7f48857ac135ca2f3c03f3c23e07e8ca370218217940608805b4b0b552760",
+    "sbom.json": "b6a60563690b918b21e90c51fd3fa5737d09ffe4602194f2d893dfc4938d45ff",
+    "scan.json": "5c93658f75b0040980a2f4bcc8be482bcad0eb695726466f14766497f1952833",
+    "provenance.json": "eb2a64a0959ed126b38c75a633ed36d635e5470a37bea1aa97a9d55d9a75da1c",
+    "files.json": "4006ac2352c67bdb3d2da5b42744091749a8cd0f4a4f81cd14271ee40b8099a7",
+    "build.log": "34d76bf5ab2a3f9dffc3c2535ed34575c228a703766413fb96e09ac61bb16156"
+   },
+   "archive_bytes": 95802368
+  }
+ },
+ "source_archive": {
+  "name": "AgentProof-1.0.0-rc4-corresponding-source-REVIEW-ONLY.tar",
+  "sha256": "46c4561b8d66ff4929d86383842b02ae84a0030098630f9b2470dedff2610679",
+  "bytes": 373678080,
+  "members": 351,
+  "public_location": null
+ },
+ "review_archive": {
+  "name": "AgentProof-compliance-review.zip",
+  "sha256": "500a4e01419a90747ad72f25a6313545ee562b3b3f793e82ac76597e01529b3c"
+ },
+ "checks": {
+  "archives_reloaded_to_same_digest": true,
+  "packaged_browser_flows": 2,
+  "container_controls": true,
+  "staged_https": {
+   "certificate": true,
+   "read_only_page": true,
+   "notices": true,
+   "synthetic_history": true,
+   "sample": true,
+   "writes_denied": true,
+   "report_denied": true,
+   "foreign_origin_denied": true,
+   "backend_hidden": true,
+   "no_private_data": true,
+   "history_unchanged": true,
+   "warm_probe_under_5s": true,
+   "seconds_to_ready": 13.8,
+   "slowest_warm_probe": 0.41,
+   "assets_checked": 11
+  },
+  "busybox": {
+   "shipped_sha256": "93c69241638bb5507938c9c6c60be12edfdc47aa94ed4292fb77264fb4ca140d",
+   "rebuilt_from_source_archive_sha256": "93c69241638bb5507938c9c6c60be12edfdc47aa94ed4292fb77264fb4ca140d"
+  }
+ }
+}

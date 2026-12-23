@@ -1,9 +1,11 @@
+previews:
+  generation: "off"
 services:
   - type: web
     name: agentproof-demo
     runtime: docker
     plan: free
-    branch: main
+    region: singapore
     autoDeployTrigger: "off"
     dockerfilePath: ./Dockerfile
     dockerContext: .

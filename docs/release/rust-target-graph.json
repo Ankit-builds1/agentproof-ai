@@ -1,0 +1,2814 @@
+{
+ "target": "x86_64-unknown-linux-musl",
+ "toolchain": [
+  "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "binary: rustc"
+ ],
+ "features": "all features enabled, as an upper bound",
+ "inputs_sha256": {
+  "rust-src.tar.xz": "107afa7819b500c573b21a160b08f1a20bc2dfd99550717e1ffbbdb09da7ec6e",
+  "core.tar.gz": "1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d",
+  "core/Cargo.lock": "1ddf927d1c3788643c4b92a25060ef5bea64d0b081bda7c517193fb531506444",
+  "rs/library/Cargo.lock": "45e36114b9fbeb1a778c470ea4e3a6e31b9ac2029de0d9a7077abac757ec0b29",
+  "rs/library/stdarch/Cargo.lock": "6ffb0d0946f89093cb2310a300029163585e60c1cf2dc04b529b1336d1fa3f7e"
+ },
+ "records": [
+  {
+   "id": 117,
+   "name": "arrayvec",
+   "version": "0.7.8",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 118,
+   "name": "autocfg",
+   "version": "1.3.0",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 120,
+   "name": "bitflags",
+   "version": "2.9.1",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 122,
+   "name": "bumpalo",
+   "version": "3.19.0",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 123,
+   "name": "cfg-if",
+   "version": "1.0.0",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 124,
+   "name": "displaydoc",
+   "version": "0.2.5",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 125,
+   "name": "enum_dispatch",
+   "version": "0.3.13",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 126,
+   "name": "equivalent",
+   "version": "1.0.3",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 128,
+   "name": "form_urlencoded",
+   "version": "1.2.2",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 130,
+   "name": "getrandom",
+   "version": "0.3.3",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 132,
+   "name": "heck",
+   "version": "0.5.0",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core",
+    "stdarch"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 145,
+   "name": "idna_adapter",
+   "version": "1.2.0",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 147,
+   "name": "itoa",
+   "version": "1.0.11",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 149,
+   "name": "js-sys",
+   "version": "0.3.77",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 151,
+   "name": "lexical-parse-integer",
+   "version": "1.0.6",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 152,
+   "name": "lexical-util",
+   "version": "1.0.7",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 153,
+   "name": "libc",
+   "version": "0.2.185",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 155,
+   "name": "log",
+   "version": "0.4.27",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 160,
+   "name": "num-traits",
+   "version": "0.2.19",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 163,
+   "name": "portable-atomic",
+   "version": "1.6.0",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 164,
+   "name": "proc-macro2",
+   "version": "1.0.107",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 166,
+   "name": "pyo3-build-config",
+   "version": "0.30.1",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 168,
+   "name": "pyo3-macros",
+   "version": "0.30.1",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 169,
+   "name": "pyo3-macros-backend",
+   "version": "0.30.1",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 170,
+   "name": "quote",
+   "version": "1.0.44",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 171,
+   "name": "r-efi",
+   "version": "5.2.0",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "lgpl",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 176,
+   "name": "serde",
+   "version": "1.0.229",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 177,
+   "name": "serde_core",
+   "version": "1.0.229",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 178,
+   "name": "serde_derive",
+   "version": "1.0.229",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 182,
+   "name": "stable_deref_trait",
+   "version": "1.2.0",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 185,
+   "name": "syn",
+   "version": "2.0.82",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 186,
+   "name": "syn",
+   "version": "3.0.6",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 191,
+   "name": "unicode-ident",
+   "version": "1.0.12",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 193,
+   "name": "utf16_iter",
+   "version": "1.0.5",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 194,
+   "name": "utf8_iter",
+   "version": "1.0.4",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 196,
+   "name": "version_check",
+   "version": "0.9.5",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 197,
+   "name": "wasi",
+   "version": "0.14.2+wasi-0.2.4",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 198,
+   "name": "wasm-bindgen",
+   "version": "0.2.100",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 199,
+   "name": "wasm-bindgen-backend",
+   "version": "0.2.100",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 200,
+   "name": "wasm-bindgen-macro",
+   "version": "0.2.100",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 201,
+   "name": "wasm-bindgen-macro-support",
+   "version": "0.2.100",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 202,
+   "name": "wasm-bindgen-shared",
+   "version": "0.2.100",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 203,
+   "name": "wit-bindgen-rt",
+   "version": "0.39.0",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 204,
+   "name": "write16",
+   "version": "1.0.0",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 209,
+   "name": "zerocopy",
+   "version": "0.8.25",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 210,
+   "name": "zerocopy-derive",
+   "version": "0.8.25",
+   "group": "cargo",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 217,
+   "name": "aho-corasick",
+   "version": "1.1.4",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 218,
+   "name": "anstream",
+   "version": "1.0.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 219,
+   "name": "anstyle",
+   "version": "1.0.14",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 220,
+   "name": "anstyle-parse",
+   "version": "1.0.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 221,
+   "name": "anstyle-query",
+   "version": "1.1.5",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 222,
+   "name": "anstyle-wincon",
+   "version": "3.0.11",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 223,
+   "name": "anyhow",
+   "version": "1.0.102",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 224,
+   "name": "autocfg",
+   "version": "1.5.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 225,
+   "name": "bitflags",
+   "version": "2.11.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 226,
+   "name": "bstr",
+   "version": "1.13.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 227,
+   "name": "cc",
+   "version": "1.2.59",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 228,
+   "name": "cc",
+   "version": "1.4.3",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 229,
+   "name": "cfg-if",
+   "version": "1.0.4",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library",
+    "stdarch"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 230,
+   "name": "clap",
+   "version": "4.6.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 231,
+   "name": "clap_builder",
+   "version": "4.6.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 232,
+   "name": "clap_derive",
+   "version": "4.6.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 233,
+   "name": "clap_lex",
+   "version": "1.1.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 234,
+   "name": "colorchoice",
+   "version": "1.0.5",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 235,
+   "name": "crossbeam-deque",
+   "version": "0.8.6",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 236,
+   "name": "crossbeam-epoch",
+   "version": "0.9.18",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 237,
+   "name": "crossbeam-utils",
+   "version": "0.8.21",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 241,
+   "name": "dlmalloc",
+   "version": "0.2.14",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 242,
+   "name": "either",
+   "version": "1.15.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 243,
+   "name": "env_filter",
+   "version": "1.0.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 244,
+   "name": "env_logger",
+   "version": "0.10.2",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 245,
+   "name": "env_logger",
+   "version": "0.11.10",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 246,
+   "name": "equivalent",
+   "version": "1.0.2",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 247,
+   "name": "errno",
+   "version": "0.3.14",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 248,
+   "name": "fastrand",
+   "version": "2.4.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 249,
+   "name": "find-msvc-tools",
+   "version": "0.1.11",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 250,
+   "name": "find-msvc-tools",
+   "version": "0.1.9",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 254,
+   "name": "getopts",
+   "version": "0.2.24",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 255,
+   "name": "getrandom",
+   "version": "0.3.4",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 256,
+   "name": "getrandom",
+   "version": "0.4.2",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 257,
+   "name": "gimli",
+   "version": "0.34.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "linked-candidate",
+   "default_features": false
+  },
+  {
+   "id": 258,
+   "name": "hashbrown",
+   "version": "0.12.3",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 259,
+   "name": "hashbrown",
+   "version": "0.15.5",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 260,
+   "name": "hashbrown",
+   "version": "0.16.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 261,
+   "name": "hashbrown",
+   "version": "0.17.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core",
+    "library"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 262,
+   "name": "heck",
+   "version": "0.5.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "core",
+    "stdarch"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 263,
+   "name": "hermit-abi",
+   "version": "0.5.2",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 264,
+   "name": "hermit-abi",
+   "version": "0.5.3",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 265,
+   "name": "humantime",
+   "version": "2.3.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 266,
+   "name": "id-arena",
+   "version": "2.3.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 267,
+   "name": "ident_case",
+   "version": "1.0.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 268,
+   "name": "indexmap",
+   "version": "1.9.3",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 269,
+   "name": "indexmap",
+   "version": "2.13.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 271,
+   "name": "is_terminal_polyfill",
+   "version": "1.70.2",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 272,
+   "name": "itertools",
+   "version": "0.15.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 273,
+   "name": "itoa",
+   "version": "1.0.18",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 274,
+   "name": "leb128fmt",
+   "version": "0.1.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 275,
+   "name": "libc",
+   "version": "0.2.184",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 276,
+   "name": "libc",
+   "version": "0.2.189",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 277,
+   "name": "linked-hash-map",
+   "version": "0.5.6",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 278,
+   "name": "linux-raw-sys",
+   "version": "0.12.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 279,
+   "name": "log",
+   "version": "0.4.29",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 280,
+   "name": "memchr",
+   "version": "2.8.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 281,
+   "name": "moto-rt",
+   "version": "0.17.4",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 282,
+   "name": "once_cell",
+   "version": "1.21.4",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 283,
+   "name": "once_cell_polyfill",
+   "version": "1.70.2",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 284,
+   "name": "ppv-lite86",
+   "version": "0.2.21",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 285,
+   "name": "pretty_env_logger",
+   "version": "0.5.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 286,
+   "name": "prettyplease",
+   "version": "0.2.37",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 287,
+   "name": "proc-macro2",
+   "version": "1.0.106",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 290,
+   "name": "quickcheck",
+   "version": "1.1.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 291,
+   "name": "quote",
+   "version": "1.0.45",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 292,
+   "name": "r-efi",
+   "version": "5.3.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "lgpl",
+    "review"
+   ],
+   "locks": [
+    "library",
+    "stdarch"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 293,
+   "name": "r-efi",
+   "version": "6.0.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "lgpl",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 294,
+   "name": "r-efi-alloc",
+   "version": "2.1.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "lgpl",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 295,
+   "name": "rand",
+   "version": "0.10.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 296,
+   "name": "rand",
+   "version": "0.9.4",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 297,
+   "name": "rand",
+   "version": "0.9.5",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 298,
+   "name": "rand_chacha",
+   "version": "0.9.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 299,
+   "name": "rand_core",
+   "version": "0.10.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 300,
+   "name": "rand_core",
+   "version": "0.9.5",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library",
+    "stdarch"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 301,
+   "name": "rand_xorshift",
+   "version": "0.4.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 302,
+   "name": "rayon",
+   "version": "1.11.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 303,
+   "name": "rayon-core",
+   "version": "1.13.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 304,
+   "name": "regex",
+   "version": "1.12.3",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 305,
+   "name": "regex-automata",
+   "version": "0.4.14",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 306,
+   "name": "regex-syntax",
+   "version": "0.8.10",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 307,
+   "name": "rustc-demangle",
+   "version": "0.1.28",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library",
+    "stdarch"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 308,
+   "name": "rustc-literal-escaper",
+   "version": "0.0.8",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "linked-candidate",
+   "default_features": true
+  },
+  {
+   "id": 309,
+   "name": "rustix",
+   "version": "1.1.4",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 310,
+   "name": "ryu",
+   "version": "1.0.23",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 311,
+   "name": "same-file",
+   "version": "1.0.6",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 312,
+   "name": "semver",
+   "version": "1.0.28",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 313,
+   "name": "serde",
+   "version": "1.0.228",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 314,
+   "name": "serde_core",
+   "version": "1.0.228",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 315,
+   "name": "serde_derive",
+   "version": "1.0.228",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 316,
+   "name": "serde_json",
+   "version": "1.0.149",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 317,
+   "name": "serde_with",
+   "version": "3.18.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 318,
+   "name": "serde_with_macros",
+   "version": "3.18.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 319,
+   "name": "serde_yaml",
+   "version": "0.8.26",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 320,
+   "name": "shlex",
+   "version": "1.3.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 321,
+   "name": "shlex",
+   "version": "2.0.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "build-only",
+   "default_features": false
+  },
+  {
+   "id": 324,
+   "name": "syn",
+   "version": "2.0.117",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 326,
+   "name": "tempfile",
+   "version": "3.27.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 327,
+   "name": "termcolor",
+   "version": "1.4.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 328,
+   "name": "unicode-ident",
+   "version": "1.0.24",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 329,
+   "name": "unicode-xid",
+   "version": "0.2.6",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 330,
+   "name": "unwinding",
+   "version": "0.2.10",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 331,
+   "name": "utf8parse",
+   "version": "0.2.2",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 333,
+   "name": "walkdir",
+   "version": "2.5.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 334,
+   "name": "wasip1",
+   "version": "1.0.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 335,
+   "name": "wasip2",
+   "version": "1.0.2+wasi-0.2.9",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 336,
+   "name": "wasip2",
+   "version": "2.0.1+wasi-0.2.12",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 337,
+   "name": "wasip3",
+   "version": "0.4.0+wasi-0.3.0-rc-2026-01-06",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 338,
+   "name": "wasip3",
+   "version": "0.9.0+wasi-0.3.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 339,
+   "name": "wasm-encoder",
+   "version": "0.244.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 340,
+   "name": "wasm-metadata",
+   "version": "0.244.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 341,
+   "name": "wasmparser",
+   "version": "0.235.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 342,
+   "name": "wasmparser",
+   "version": "0.244.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 343,
+   "name": "wasmprinter",
+   "version": "0.235.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 344,
+   "name": "winapi-util",
+   "version": "0.1.11",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 345,
+   "name": "windows-link",
+   "version": "0.2.1",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 346,
+   "name": "windows-sys",
+   "version": "0.61.2",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 347,
+   "name": "wit-bindgen",
+   "version": "0.51.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 348,
+   "name": "wit-bindgen",
+   "version": "0.62.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "library"
+   ],
+   "result": "not-selected",
+   "default_features": false
+  },
+  {
+   "id": 349,
+   "name": "wit-bindgen-core",
+   "version": "0.51.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 350,
+   "name": "wit-bindgen-rust",
+   "version": "0.51.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 351,
+   "name": "wit-bindgen-rust-macro",
+   "version": "0.51.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 352,
+   "name": "wit-component",
+   "version": "0.244.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 353,
+   "name": "wit-parser",
+   "version": "0.244.0",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "special",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 354,
+   "name": "yaml-rust",
+   "version": "0.4.5",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 355,
+   "name": "zerocopy",
+   "version": "0.8.48",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  },
+  {
+   "id": 356,
+   "name": "zerocopy-derive",
+   "version": "0.8.48",
+   "group": "rust-stdlib",
+   "duties": [
+    "retain",
+    "apache",
+    "review"
+   ],
+   "locks": [
+    "stdarch"
+   ],
+   "result": "separate-workspace",
+   "default_features": false
+  }
+ ]
+}

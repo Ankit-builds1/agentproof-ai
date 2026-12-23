@@ -22,7 +22,9 @@ RUN --network=none AGENTPROOF_MODE=demo npm run build
 FROM python AS deps
 WORKDIR /srv
 COPY --from=uv /uv /bin/uv
-ENV UV_PYTHON_DOWNLOADS=never UV_NO_CACHE=1
+# Ship bytecode. Without it every start recompiles all imports. Hash-based files stay reproducible.
+ENV UV_PYTHON_DOWNLOADS=never UV_NO_CACHE=1 UV_COMPILE_BYTECODE=1 \
+    PYC_INVALIDATION_MODE=UNCHECKED_HASH
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 
@@ -43,8 +45,10 @@ WORKDIR /srv
 ENV PATH="/srv/.venv/bin:${PATH}" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
-RUN node --version
+RUN node --version && python -m compileall -q --invalidation-mode unchecked-hash \
+    -x '/(ensurepip|idlelib|lib2to3|site-packages|test|tests|tkinter|turtledemo)/' /usr/local/lib/python3.12
 COPY LICENSE ./
+COPY release/compliance/OS-NOTICES.txt release/compliance/PYTHON-NOTICES.txt notices/
 COPY frontend/public web/public
 COPY release/start.py release/
 HEALTHCHECK --interval=15s --timeout=6s --start-period=30s --retries=3 CMD ["python","-m","release.start","check"]

@@ -30,6 +30,14 @@ This is a first-party source review of planned direct dependencies. The AP-01 lo
 
 Pin versions and image digests when implementing. Before release, inventory direct and transitive packages, base images and OS packages, fonts, browser binaries and redistributed assets. Verify actual packaged licenses and preserve required license texts, attribution and applicable NOTICE entries. Escalate unknown or conflicting terms to the owner before inclusion.
 
+## Candidate image review
+
+The [compliance review](../release/compliance/CLOSURE.md) retains every original flag and records source gaps, evidence and remaining decisions. See the [verification record](../codex-evidence/07-ship/compliance.md) for local results and package hashes.
+
+See the [component register](../release/compliance/components.json), [obligations and publication checklist](../release/compliance/REDISTRIBUTION.md) and [source and replacement guide](../release/compliance/SOURCES.md). The notice archive is a review aid. Binary publication for both targets remains blocked.
+
+The [AP-11 report](ap-11-controlled-rebuild-compliance.md) covers the rebuilt candidate without sharp, the reconciled inventory and the [brief for the licensing reviewer](release/licensing-review-brief.md). The [release-readiness report](release/release-readiness.md) lists what is still required.
+
 ## Dataset and model acceptance
 
 Use project-authored synthetic fixtures for P0. Before adding any other dataset, embedding or pretrained weight, record the exact artifact revision, origin, license text, upstream data terms where relevant, permitted uses and redistribution rights. Keep data cards or model cards with the approved inventory. Review whether cached embeddings, derived artifacts and public benchmark disclosures are permitted. If redistribution is prohibited but local use is permitted, keep the asset out of source, images and release bundles and use an owner-supplied path only after review. Exclude assets with unclear rights. Provider API access and credit eligibility are separate from permission to publish data or outputs. [Hugging Face repository license guidance](https://huggingface.co/docs/hub/repositories-licenses)

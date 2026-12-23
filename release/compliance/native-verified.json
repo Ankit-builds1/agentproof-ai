@@ -1,0 +1,34 @@
+{
+  "libgcc_s-0cd532bd.so.1": {
+    "hash": "42b5f2c8ca13e5e173d837f5117a04b6c042437548112bde7879251ae8dcff8f",
+    "text_sha256": "28959b5fcd7e90262595dfa32be00196887346c38864eb5eff619ae13575e2e1",
+    "before": "0cd532bd6739a5419c5a14e8897ad4e9de0df77c9f4e8e6ba202e369a8c8b4e5",
+    "changed_sections": [
+      ".dynsym",
+      ".dynstr",
+      ".dynamic"
+    ]
+  },
+  "libstdc++-5d72f927.so.6.0.33": {
+    "hash": "28c43a1f2578b73358b8b63b4bc6f0a8ceaa34b0151d42d049b518d8337c930f",
+    "text_sha256": "d5b081772c46270a1332302cf10dee8fc9dc5681d0d0dfc4a35482b0e97e30d0",
+    "before": "5d72f927924ae6b0b27febbab7598e0684b3cce9b377ef93315be96e11812f3a",
+    "changed_sections": [
+      ".dynsym",
+      ".dynstr",
+      ".gnu.version_r",
+      ".dynamic"
+    ]
+  },
+  "libgcc_s-f685abf1.so.1": {
+    "hash": "91a43de5877248a317d14faa35490ef474a1b33a83e235b52fb1eabf7108108e",
+    "text_sha256": "25ee21d06147990a448b90e37c203b0dc9a48c599705bc0db4386b2767a4fbe1",
+    "before": "f685abf10f5e598c5fe7869915bfe476984bb73bee0fbf11a9c2bbb4ebd8a32e",
+    "changed_sections": [
+      ".dynsym",
+      ".dynstr",
+      ".dynamic",
+      ".symtab"
+    ]
+  }
+}

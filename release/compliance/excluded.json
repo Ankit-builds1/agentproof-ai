@@ -1,0 +1,37 @@
+{
+  "reason": "The dashboard never imports sharp or next/image. Next.js traced sharp only for its image optimizer, which both builds now disable. detect-libc and semver were traced only through sharp.",
+  "changed_in": "frontend/next.config.ts",
+  "review_records": "The original components.json rows, review flags and native-relink.md stay unchanged and describe the earlier images.",
+  "packages": [
+    {
+      "ecosystem": "node-pkg",
+      "name": "@img/colour",
+      "version": "1.1.0"
+    },
+    {
+      "ecosystem": "node-pkg",
+      "name": "@img/sharp-libvips-linuxmusl-x64",
+      "version": "1.3.5"
+    },
+    {
+      "ecosystem": "node-pkg",
+      "name": "@img/sharp-linuxmusl-x64",
+      "version": "0.35.6"
+    },
+    {
+      "ecosystem": "node-pkg",
+      "name": "detect-libc",
+      "version": "2.1.2"
+    },
+    {
+      "ecosystem": "node-pkg",
+      "name": "semver",
+      "version": "7.8.6"
+    },
+    {
+      "ecosystem": "node-pkg",
+      "name": "sharp",
+      "version": "0.35.6"
+    }
+  ]
+}
