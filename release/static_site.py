@@ -5,22 +5,25 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import shutil
 import sqlite3
 import subprocess
 import sys
-from collections.abc import Iterator
+import time
+from collections import Counter
 from contextlib import closing, suppress
-from http.client import HTTPConnection, HTTPSConnection
+from http.client import HTTPConnection, HTTPException, HTTPSConnection
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import yaml
 
 from agentproof.domain.canonical import bytes_digest, canonical_bytes
 from ci.controls import EXPECTED
 
+Reply = tuple[int, dict[str, str], bytes]
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "frontend"
 RECORDED = FRONTEND / "recorded"
@@ -185,7 +188,7 @@ def handler(site: Path) -> type[SimpleHTTPRequestHandler]:
     headers = response_headers()
 
     class Files(SimpleHTTPRequestHandler):
-        """A stand-in for a static host. It sends files and refuses every other method."""
+        """A stand-in for a static host. It refuses writes, unlike Render."""
 
         def __init__(self, *args: object, **kwargs: object) -> None:
             super().__init__(*args, directory=str(site), **kwargs)  # type: ignore[arg-type,misc]
@@ -229,63 +232,130 @@ def handler(site: Path) -> type[SimpleHTTPRequestHandler]:
     return Files
 
 
-def probe(url: str) -> Iterator[tuple[str, bool]]:
-    """Compare a running site with the manifest. Sends only synthetic requests."""
-    origin = urlsplit(url)
-    kind = HTTPSConnection if origin.scheme == "https" else HTTPConnection
+class Visitor:
+    """Plain requests to one origin. Connection faults are retried and counted, never hidden."""
 
-    def call(path: str, method: str = "GET") -> tuple[int, dict[str, str], bytes]:
-        connection = kind(origin.netloc, timeout=30)
-        body = b"{}" if method in WRITES else None
-        connection.request(method, path, body=body, headers={"Content-Type": "application/json"})
-        reply = connection.getresponse()
-        headers = {name.lower(): value for name, value in reply.getheaders()}
-        data = reply.read()
-        connection.close()
-        return reply.status, headers, data
+    def __init__(self, url: str, pause: float = 1) -> None:
+        self.origin = urlsplit(url)
+        self.pause = pause
+        self.retries = 0
 
-    def same(path: str, digest: str) -> bool:
-        status, _, data = call(path)
-        return status == 200 and hashlib.sha256(data).hexdigest() == digest
+    def call(self, path: str, method: str = "GET", body: bytes | None = None) -> Reply:
+        kind = HTTPSConnection if self.origin.scheme == "https" else HTTPConnection
+        for attempt in range(8):
+            connection = kind(self.origin.netloc, timeout=30)
+            try:
+                connection.request(method, path, body, {"Content-Type": "application/json"})
+                reply = connection.getresponse()
+                headers = {name.lower(): value for name, value in reply.getheaders()}
+                return reply.status, headers, reply.read()
+            except (OSError, HTTPException):
+                if attempt == 7:
+                    raise
+                self.retries += 1
+                time.sleep(self.pause)
+            finally:
+                connection.close()
+        raise AssertionError("unreachable")
 
+
+def attempt_writes(visitor: Visitor, token: str) -> tuple[Counter[str], list[str]]:
+    """Try to change, delete and create files. The replies are only recorded.
+
+    A host may answer a write with an empty 200 and do nothing, or refuse it and still act. Neither
+    reply says what happened to the files, so the caller has to read the files again.
+    """
+    replies: Counter[str] = Counter()
+    created = []
+    body = json.dumps({"probe": token}).encode()
+    existing = ("/", "/data/runs.json", "/data/sample.json", "/findings/", "/api/runs")
+    for method in WRITES:
+        new = [f"/probe-{token}-{method}.txt", f"/data/probe-{token}-{method}.json"]
+        created += new
+        for path in (*existing, *new):
+            status, _, data = visitor.call(path, method, body)
+            replies[f"{method} {status} {'with a body' if data else 'empty'}"] += 1
+    return replies, created
+
+
+def probe(url: str, settle: float = 330, pause: float = 1) -> dict[str, dict[str, object]]:
+    """Compare a running site with the manifest before and after synthetic write attempts.
+
+    A shared cache can hide a change, so a copy counts only if it is newer than the last write.
+    Copies that are too old are read again until `settle` seconds have passed.
+    """
+    visitor = Visitor(url, pause)
+    call = visitor.call
     expected = manifest()
+    address = {name: "/" + quote(name) for name in expected}
+    pages = ["index.html", *(name for name in expected if name.endswith("/index.html"))]
+    address |= {name: "/" + quote(name.removesuffix("index.html")) for name in pages}
 
-    def intact() -> bool:
-        return all(
-            same("/" + name.replace("[", "%5B").replace("]", "%5D"), digest)
-            for name, digest in expected.items()
-            if not name.endswith(".html")
-        )
+    def same(name: str, status: int, data: bytes) -> bool:
+        missing = name in {"404.html", "404/index.html", "_not-found/index.html"}
+        good = status == 200 or (missing and status == 404)
+        return good and hashlib.sha256(data).hexdigest() == expected[name]
 
-    yield "every file matches", intact()
-    routes = [*PAGES, *(f"/{n.removesuffix('index.html')}" for n in expected if n[:5] == "runs/")]
-    pages = [p for p in dict.fromkeys(routes) if p.endswith("/")]
-    yield "every page matches", all(same(p, expected[p[1:] + "index.html"]) for p in pages)
+    def differs(name: str) -> bool:
+        status, _, data = call(address[name])
+        return not same(name, status, data)
+
+    checks: dict[str, object] = {"every file matches": not [n for n in expected if differs(n)]}
     headers = call("/")[1]
     wanted = response_headers()
-    yield "security headers", all(headers.get(k.lower()) == v for k, v in wanted.items())
+    checks["security headers"] = all(headers.get(k.lower()) == v for k, v in wanted.items())
     status, _, body = call("/not-a-page")
-    missing = hashlib.sha256(body).hexdigest() == expected["404.html"]
-    yield "unknown address", status == 404 and missing
+    checks["unknown address"] = status == 404 and same("404.html", status, body)
     hidden = ("/api/runs", "/api/reports/replay", "/readyz", "/v1/runs", "/demo.db", "/.env")
-    yield "no server route", all(call(path)[0] == 404 for path in hidden)
-    # A static host has no handler to run. Accept any refusal, and require unchanged files after it.
-    targets = ("/", "/data/runs.json", "/api/runs", "/api/reports/inspect")
-    yield "writes refused", all(call(p, m)[0] >= 400 for p in targets for m in WRITES)
-    yield "unchanged after writes", intact()
+    checks["no server route"] = all(call(path)[0] == 404 for path in hidden)
+
+    token = secrets.token_hex(8)
+    replies, created = attempt_writes(visitor, token)
+    written = time.monotonic()
+    waiting, changed = set(expected), set()
+    while waiting:
+        for name in sorted(waiting):
+            status, headers, data = call(address[name])
+            elapsed = time.monotonic() - written
+            if not same(name, status, data):
+                changed.add(name)
+            # The Age header is how long a cache has held this copy. Without it, the copy is new.
+            if name in changed or "age" not in headers or int(headers["age"]) + 1 < elapsed:
+                waiting.discard(name)
+        if not waiting or time.monotonic() - written >= settle:
+            break
+        time.sleep(min(15, settle))
+    appeared = [path for path in created if call(path)[0] != 404]
+    checks["files unchanged after writes"] = not changed and not waiting
+    checks["no file created by writes"] = not appeared
+    return {
+        "checks": checks,
+        "observed": {
+            "files compared": len(expected),
+            "write attempts": sum(replies.values()),
+            "write replies, not proof of anything": dict(sorted(replies.items())),
+            "changed files": sorted(changed),
+            "created files": appeared,
+            "files seen only as older cached copies": sorted(waiting),
+            "seconds until every copy was newer than the writes": round(time.monotonic() - written),
+            "connection retries": visitor.retries,
+        },
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("record", "build", "seal", "check", "publish", "serve"))
-    parser.add_argument("paths", nargs="+", type=Path)
+    actions = ("record", "build", "seal", "check", "publish", "serve", "probe")
+    parser.add_argument("action", choices=actions)
+    parser.add_argument("paths", nargs="+", help="Files or folders. For probe, the site address")
     parser.add_argument("--port", type=int, default=3212)
-    if sys.argv[1:2] == ["probe"]:
-        results = dict(probe(sys.argv[2]))
-        print(json.dumps(results, indent=1))
-        return int(not all(results.values()))
+    parser.add_argument("--settle", type=float, default=330, help="Seconds to outwait a cache")
     args = parser.parse_args()
-    first = args.paths[0]
+    if args.action == "probe":
+        report = probe(args.paths[0], args.settle)
+        print(json.dumps(report, indent=1))
+        return int(not all(report["checks"].values()))
+    first = Path(args.paths[0])
     if args.action == "record":
         record(first)
     elif args.action == "build":
@@ -297,7 +367,7 @@ def main() -> int:
     elif args.action == "check":
         print(check(first), "files match the manifest and contain only public content")
     elif args.action == "publish":
-        publish(first, args.paths[1])
+        publish(first, Path(args.paths[1]))
     else:
         ThreadingHTTPServer(("127.0.0.1", args.port), handler(first.resolve())).serve_forever()
     return 0
