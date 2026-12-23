@@ -117,7 +117,7 @@ Bytecode makes the start faster, but a loaded machine can still take over a minu
 
 [release/acceptance.py](../release/acceptance.py) automates the read-only checks in the [Render guide](launch/render.md). The container workflow runs it through a local HTTPS edge at 0.1 CPU and 512 MB on every push. All checks passed for rc3, rc4 and the GitHub build. They cover the certificate, read-only page, notices, synthetic history, sample, denied writes and uploads, foreign origins, hidden backend and private data. Tests confirm the script reports injected faults.
 
-[render.yaml](../render.yaml) is valid against Render's schema as downloaded on 23 December. **This is staging evidence, not a hosted result.** Real TLS, routing, build limits and wake-up time can only be checked after an approved deployment. Use the Render guide's remaining manual checks then.
+[render.yaml](../render.yaml) is valid against Render's schema as downloaded on 23 December. **This is staging evidence for the container, not a hosted result.** The [live demo](release/AGENTPROOF-LIVE-VERIFICATION.md) is a separate static site. Real TLS, routing, build limits and wake-up time can only be checked after an approved deployment. Use the Render guide's remaining manual checks then.
 
 ## Tests
 

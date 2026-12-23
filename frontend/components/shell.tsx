@@ -8,7 +8,7 @@ import { useState } from "react";
 import { StatusProvider, useStatus } from "./status";
 import { Guide } from "./guide";
 import metadata from "../package.json";
-import { isDemo } from "../lib/mode";
+import { isDemo, isStatic } from "../lib/mode";
 import { ClipboardCheck, ListChecks, Workflow, GitCompare, Files } from "lucide-react";
 
 function Brand() {
@@ -30,7 +30,7 @@ const pages = [
   { href: "/findings", title: "Findings & Evidence", Icon: ClipboardCheck },
   { href: "/compare", title: "Compare Runs", Icon: GitCompare },
   { href: "/reports", title: isDemo ? "Reports & Replay" : "Reports", Icon: Files },
-  { href: "/connection", title: "Connection", Icon: Cable },
+  { href: "/connection", title: isStatic ? "Site Status" : "Connection", Icon: Cable },
 ];
 
 const licences = { href: "/licences", title: "Licences & Notices" };
@@ -39,8 +39,13 @@ function place(path: string) {
     ?? (path.startsWith("/runs/") ? "Run details" : "Page not found");
 }
 
+// The static site uses folder addresses, such as /findings/.
+function useRoute() {
+  return usePathname().replace(/(.)\/$/, "$1");
+}
+
 function Navigation({ onNavigate }: { onNavigate?: () => void }) {
-  const path = usePathname();
+  const path = useRoute();
   return <>
     <Brand />
     <nav aria-label="Workspace" className="flex flex-1 flex-col">
@@ -70,7 +75,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
 function TopBar({ toggle, expanded }: { toggle: () => void; expanded: boolean }) {
   const [open, setOpen] = useState(false);
   const { state } = useStatus();
-  const path = usePathname();
+  const path = useRoute();
   return <header className="flex items-center gap-3">
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger className="icon mobile" aria-label="Open navigation"><Menu size={20}/></Dialog.Trigger>
@@ -96,7 +101,7 @@ function TopBar({ toggle, expanded }: { toggle: () => void; expanded: boolean })
       <span className="desktop divider"/>
       <span role="status">
         <Link href="/connection" className={"indicator " + state.status}>
-          <i/>{state.status === "connected" ? "Connected" : state.status === "loading" ? "Checking" : "Unavailable"}
+          <i/>{state.status === "connected" ? (isStatic ? "Data loaded" : "Connected") : state.status === "loading" ? "Checking" : "Unavailable"}
         </Link>
       </span>
     </div>

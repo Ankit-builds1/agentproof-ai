@@ -1,11 +1,11 @@
-import { isDemo } from "./mode";
+import { isDemo, isStatic } from "./mode";
 
 export const messages = {
   configuration: isDemo ? "The demo is misconfigured." : "Check the dashboard’s local API address and owner token.",
   unauthorized: isDemo ? "The demo denied access." : "The API rejected the dashboard’s owner token.",
   unavailable: isDemo ? "The demo could not be reached." : "The local API could not be reached. Check that it is running.",
   not_ready: isDemo ? "The demo snapshot is unavailable." : "The local service is unavailable. Check the runner and database.",
-  invalid_response: "The API returned an unexpected response.",
+  invalid_response: isStatic ? "A recorded file could not be read." : "The API returned an unexpected response.",
   timeout: "The request timed out. Try again.",
   missing_reference: "A finding refers to missing evidence. This record cannot be verified.",
   report_unavailable: "Only packaged blocked or incomplete runs with recorded traces can be exported.",

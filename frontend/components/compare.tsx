@@ -17,7 +17,7 @@ import { score, State, Verdict } from "./run-table";
 
 function pick(left:string,right:string) {
   const params = new URLSearchParams({left,right});
-  window.history.replaceState(null,"","/compare?" + params);
+  window.history.replaceState(null,"",window.location.pathname + "?" + params);
 }
 
 function DemoPair({auto}:{auto:boolean}) {

@@ -33,7 +33,7 @@ Never force-push, bypass a check or push `codex/ap-11-controlled-rc`.
 | --- | --- | --- |
 | Annotated tag `v1.0.0` | `main` verified, tag name unused | Tag points to the approved commit |
 | GitHub Release | Reviewer cleared route B. [Release text](../launch/README.md) links checked | Install from the tag in an empty folder |
-| Render demo | Reviewer cleared route A. [Render guide](../launch/render.md) | Twelve hosted checks, then share the link |
+| Container demo on Render | Reviewer cleared route A. [Render guide](../launch/render.md). Not needed for the [static demo](AGENTPROOF-LIVE-VERIFICATION.md), which is already live | Twelve hosted checks, then share the link |
 | Container images | Reviewer cleared route C and the [source delivery](source-delivery-proposal.md). Source published first | Pulled digests equal the [rc4 manifest](rc4-manifest.json) |
 
 On the release day, rerun the container workflow first. It rebuilds from pinned Alpine package versions, which Alpine can remove from its mirrors, and scans with a current vulnerability database. If a pin has gone or a fix is listed, make a new candidate. Do not change rc4.

@@ -1,6 +1,6 @@
 # Read-only Render demo
 
-**Preparation only. Hosted acceptance is pending.** Do not create or sync a Blueprint until the owner approves deployment of a specific commit after reading the [hosted demo assessment](../release/hosted-demo-assessment.md). Use [local Compose](../ap-08-release.md#install-and-run-locally) for execution, private history, report import, export and replay.
+**This guide covers the container version, which has not been deployed.** The public demo is a [static site](../release/static-demo.md) with its own [live checks](../release/AGENTPROOF-LIVE-VERIFICATION.md). Do not create or sync a Blueprint until the owner approves deployment of a specific commit after reading the [hosted demo assessment](../release/hosted-demo-assessment.md). Use [local Compose](../ap-08-release.md#install-and-run-locally) for execution, private history, report import, export and replay.
 
 ## Service and data flow
 
@@ -60,7 +60,7 @@ See the [launch evidence](../../codex-evidence/07-ship/launch.md) for actual out
 
 ## Hosted acceptance after deployment
 
-All checks below are pending. Use only the approved service's assigned HTTPS origin, a clean browser profile and synthetic requests. Never send a local token, real report or private trace. Record the revision, UTC time, status codes, decision digests and sanitized observations. Keep raw headers, payloads and network captures out of evidence.
+All checks below are pending for the container version. Use only the approved service's assigned HTTPS origin, a clean browser profile and synthetic requests. Never send a local token, real report or private trace. Record the revision, UTC time, status codes, decision digests and sanitized observations. Keep raw headers, payloads and network captures out of evidence.
 
 | Check | Action and expected result |
 | --- | --- |

@@ -4,9 +4,9 @@
 
 23 December 2026 · candidate **rc4** · [draft PR #15](https://github.com/Ankit-builds1/agentproof-ai/pull/15)
 
-Nothing has been merged, tagged, released, published as an image or deployed. This report claims no licensing clearance.
+Nothing has been merged, tagged, released or published as an image, and rc4 has not been deployed. This report claims no licensing clearance.
 
-**Hosted demo.** See the [demo readiness report](AGENTPROOF-PUBLIC-DEMO-READINESS.md). The [separate assessment](hosted-demo-assessment.md) replaces this report's statements about that route. It found missing notices in rc4's browser files and a corrected build. The same notices are missing from both rc4 images, so container images need them too.
+**Hosted demo.** A [static demo](https://agentproof-demo.onrender.com) has been live since 23 December 2026. It is separate from rc4 and contains no container. See the [live verification report](AGENTPROOF-LIVE-VERIFICATION.md). The points below cover the container route, which has not been deployed. See the [container demo report](AGENTPROOF-PUBLIC-DEMO-READINESS.md). The [separate assessment](hosted-demo-assessment.md) replaces this report's statements about that route. It found missing notices in rc4's browser files and a corrected build. The same notices are missing from both rc4 images, so container images need them too.
 
 ## Release candidate
 
@@ -27,7 +27,7 @@ Built from [7b9406b](https://github.com/Ankit-builds1/agentproof-ai/commit/7b940
 | 2. Private review package | **Ready, not sent.** Built from the committed files. Each member was read back and matched its checksum |
 | 3. Source delivery | **Proposal ready.** [Location, retention and draft texts](source-delivery-proposal.md) for the reviewer. Not in effect |
 | 4. rc4 evidence | **Frozen.** Every blob, digest link and provenance subject checked. Reloading the archives gives the same digests |
-| 5. Render | **Ready to deploy after approval.** Staging passes. No Render service exists |
+| 5. Render | **Ready to deploy after approval.** Staging passes. No Render service runs this container |
 | 6. Merge plan | **Rehearsed.** [Order and checks](merge-plan.md). No conflicts, and `main` ends with the reviewed files |
 | 7. Historical images | **Separated.** [Register](image-register.json) of 11 images with sharp and 10 other old builds. Neither rc4 image has a sharp or libvips file in any layer |
 
@@ -40,6 +40,8 @@ Built from [7b9406b](https://github.com/Ankit-builds1/agentproof-ai/commit/7b940
 - The scanner's SBOM cannot see code that is compiled into other files. Read it with the [reconciled inventory](component-reconciliation.json) and the two supplemental records.
 
 ## Render
+
+This section covers the container route. The live static demo does not use it.
 
 [render.yaml](../../render.yaml) now sets the Singapore region and turns preview deployments off. The region cannot be changed after the service is created, so confirm it before approval. The file is valid against Render's schema.
 
@@ -62,7 +64,7 @@ These cannot be met by more engineering.
 | 6 | Separate approvals for each merge, the tag, the release, each image and the Render deployment | Owner | Each step |
 | 7 | Twelve [hosted checks](../launch/render.md#hosted-acceptance-after-deployment) on the live demo | Project, after deployment | Sharing the demo link |
 
-**Shortest path to a public demo:** ask for the hosted demo and source release to be assessed first, and leave container images out of v1.0.0.
+**Shortest path to a public demo:** ask for the live static demo and source release to be assessed first, and leave container images out of v1.0.0.
 
 ## Known limits
 
