@@ -4,12 +4,13 @@ import io
 import json
 import sys
 import tarfile
+from collections import Counter
 from zipfile import ZipFile
 
 import pytest
 
 from release import closure, sources
-from release.notices import bundle, digest, excluded
+from release.notices import ROOT, bundle, digest, excluded
 
 
 def test_register_retains_all_review_flags():
@@ -32,6 +33,28 @@ def test_register_retains_all_review_flags():
     assert summary["status"] == "BLOCKED" and b"BLOCKED" in document
     assert len(sources.sources()) == 821
     assert len(set(sources.sources().values())) == 728
+
+
+def test_individual_review_keeps_every_original_classification():
+    original = json.loads(closure.inputs()["components.json"])["components"]
+    path = ROOT / "docs/release/component-reconciliation.json"
+    records = json.loads(path.read_text(encoding="utf-8"))["records"]
+    assert [r["id"] for r in records] == list(range(1, 640))
+    for record, prior in zip(records, original, strict=True):
+        assert all(record[key] == prior[key] for key in ("ecosystem", "name", "version", "duties"))
+        assert (record["original"] == "unflagged") == ("review" not in prior["duties"])
+        assert record["basis"].strip()
+    assert Counter(r["original"] for r in records) == {
+        "unflagged": 323,
+        "unknown": 198,
+        "present": 109,
+        "build-only": 6,
+        "absent": 3,
+    }
+    earlier = Counter(r["previous"]["rc3"] for r in records if "previous" in r)
+    assert earlier == {"not-individually-assessed": 244, "uncertain": 32}
+    settled = {"verified-present", "verified-absent", "build-only", "compiled-input"}
+    assert {r["rc3"] for r in records} == settled
 
 
 @pytest.mark.parametrize(

@@ -594,8 +594,18 @@
     "gpl"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Lower image layer only. The base image installs 1.38.0-r9 and a later layer replaces it, so a published image still carries it. The running system uses the newer version.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "GPL-2.0-only",
+    "upstream_declares": "Alpine package database: GPL-2.0-only",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 45,
@@ -607,8 +617,18 @@
     "gpl"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Lower image layer only. The base image installs 1.38.0-r9 and a later layer replaces it, so a published image still carries it. The running system uses the newer version.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "GPL-2.0-only",
+    "upstream_declares": "Alpine package database: GPL-2.0-only",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 46,
@@ -634,8 +654,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Lower image layer only. The base image installs 3.54.1-r0 and a later layer replaces it, so a published image still carries it. The running system uses the newer version.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "blessing",
+    "upstream_declares": "Alpine package database: blessing",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 48,
@@ -647,8 +677,18 @@
     "gpl"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Lower image layer only. The base image installs 1.38.0-r9 and a later layer replaces it, so a published image still carries it. The running system uses the newer version.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "GPL-2.0-only",
+    "upstream_declares": "Alpine package database: GPL-2.0-only",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 49,
@@ -982,8 +1022,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache Software License",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 73,
@@ -995,8 +1045,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "PSF-2.0",
+    "upstream_declares": "PSF-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 74,
@@ -1008,8 +1068,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache License, Version 2.0",
+    "upstream_declares": "Apache License, Version 2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 75,
@@ -1021,8 +1091,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache 2.0",
+    "upstream_declares": "Apache 2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 76,
@@ -1047,8 +1127,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 78,
@@ -1059,8 +1149,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT License",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 79,
@@ -1072,8 +1172,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 80,
@@ -1085,8 +1195,18 @@
     "mpl"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images. Two of its five files change the import path only, as in the pip source archive.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MPL-2.0",
+    "upstream_declares": "MPL-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 81,
@@ -1097,8 +1217,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "BSD-3-Clause",
+    "upstream_declares": "BSD License",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 82,
@@ -1122,8 +1252,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 84,
@@ -1134,8 +1274,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "BSD-2-Clause",
+    "upstream_declares": "BSD-2-Clause",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 85,
@@ -1147,8 +1297,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "PSF-2.0",
+    "upstream_declares": "Python Software Foundation License",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 86,
@@ -1159,8 +1319,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "ISC License",
+    "upstream_declares": "ISC License",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 87,
@@ -1184,8 +1354,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT License",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 89,
@@ -1196,8 +1376,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in vendor.txt inside Python's bundled pip 25.0.1 archive, in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT License",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 90,
@@ -1456,8 +1646,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "No wheel package in the ensurepip archive. Folded code cannot be ruled out."
+   "rc3": "verified-absent",
+   "basis": "pip's bundled archive takes only pkg_resources from setuptools. Its file list has no wheel package. The supplementary notice stays.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "No wheel package in the ensurepip archive. Folded code cannot be ruled out."
+   }
   },
   {
    "id": 111,
@@ -1555,8 +1749,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "268 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 118,
@@ -1609,8 +1807,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 122,
@@ -1637,8 +1845,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 124,
@@ -1679,8 +1891,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 127,
@@ -1692,8 +1908,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "1,635 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Zlib",
+    "upstream_declares": "Zlib",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 128,
@@ -1706,8 +1932,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "1,856 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 129,
@@ -1718,8 +1948,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 130,
@@ -1732,8 +1972,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "802 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 131,
@@ -1787,8 +2031,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "3,336 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 135,
@@ -1800,8 +2054,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 136,
@@ -1813,8 +2077,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 137,
@@ -1826,8 +2100,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 138,
@@ -1839,8 +2123,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "6,317 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 139,
@@ -1852,8 +2146,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 140,
@@ -1865,8 +2169,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "16 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 141,
@@ -1878,8 +2192,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 142,
@@ -1891,8 +2215,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "137 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 143,
@@ -1904,8 +2238,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "build-only",
+   "basis": "Runs on the build machine only (macro or build-script dependency).",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 144,
@@ -1932,8 +2276,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "231 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 146,
@@ -1960,8 +2308,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "775 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 148,
@@ -1972,8 +2324,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "56,095 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 149,
@@ -2014,8 +2376,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "1,066 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 152,
@@ -2028,8 +2394,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "1,356 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 153,
@@ -2042,8 +2412,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 154,
@@ -2055,8 +2429,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 155,
@@ -2081,8 +2465,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "454 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 157,
@@ -2136,8 +2530,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "96 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 161,
@@ -2303,8 +2701,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 173,
@@ -2359,8 +2767,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 177,
@@ -2373,8 +2785,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "1,667 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 178,
@@ -2427,8 +2843,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "19,774 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 182,
@@ -2441,8 +2867,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 183,
@@ -2453,8 +2883,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 184,
@@ -2465,8 +2905,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "build-only",
+   "basis": "Runs on the build machine only (macro or build-script dependency).",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 185,
@@ -2505,8 +2955,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "build-only",
+   "basis": "Runs on the build machine only (macro or build-script dependency).",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 188,
@@ -2517,8 +2977,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 189,
@@ -2531,8 +3001,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "build-only",
+   "basis": "Runs on the build machine only (macro or build-script dependency).",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0 WITH LLVM-exception",
+    "upstream_declares": "Apache-2.0 WITH LLVM-exception",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 190,
@@ -2544,8 +3024,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 191,
@@ -2587,8 +3077,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 194,
@@ -2601,8 +3095,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "501 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 195,
@@ -2743,8 +3241,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 205,
@@ -2756,8 +3258,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 206,
@@ -2768,8 +3280,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 207,
@@ -2781,8 +3303,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "62 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 208,
@@ -2794,8 +3326,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "build-only",
+   "basis": "Runs on the build machine only (macro or build-script dependency).",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 209,
@@ -2808,8 +3350,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 210,
@@ -2835,8 +3381,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "Compiled into the byte-identical rebuild of pydantic-core, but no machine code traces to it. It can still supply types, macros or data. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 212,
@@ -2848,8 +3404,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "build-only",
+   "basis": "Runs on the build machine only (macro or build-script dependency).",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 213,
@@ -2861,8 +3427,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "427 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 214,
@@ -2874,8 +3450,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "build-only",
+   "basis": "Runs on the build machine only (macro or build-script dependency).",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Unicode-3.0",
+    "upstream_declares": "Unicode-3.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 215,
@@ -2886,8 +3472,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "1,095 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 216,
@@ -3081,8 +3677,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "compiled-input",
+   "basis": "In the standard library graph for this platform, but no machine code traces to it. Treat as present.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 230,
@@ -3205,8 +3805,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 239,
@@ -3217,8 +3827,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 240,
@@ -3229,8 +3849,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 241,
@@ -3382,8 +4012,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Zlib",
+    "upstream_declares": "Zlib",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 252,
@@ -3395,8 +4035,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "compiled-input",
+   "basis": "In the standard library graph for this platform, but no machine code traces to it. Treat as present.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Zlib",
+    "upstream_declares": "Zlib",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 253,
@@ -3408,8 +4058,18 @@
     "mpl"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Only for the x86_64-fortanix-unknown-sgx target. Not in the resolved graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MPL-2.0",
+    "upstream_declares": "MPL-2.0",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 254,
@@ -3422,8 +4082,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-absent",
+   "basis": "Used only by Rust's test library, which pydantic-core does not link. No symbol or code in the verified rebuild.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 255,
@@ -3464,8 +4128,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "30,922 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 258,
@@ -3520,8 +4188,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "55,312 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 262,
@@ -3644,8 +4316,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 271,
@@ -3728,8 +4410,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "91 bytes of machine code trace to it in the verified rebuild of pydantic-core.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 277,
@@ -3894,8 +4580,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 289,
@@ -3906,8 +4602,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 290,
@@ -4160,8 +4866,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-present",
+   "basis": "Its functions are in the symbol table of the verified rebuild, and its source path is in the shipped file.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 308,
@@ -4174,8 +4884,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   "rc3": "verified-absent",
+   "basis": "Used only by Rust's proc_macro library, which pydantic-core does not link. No symbol or code in the verified rebuild.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "In the resolved runtime graph for x86_64-unknown-linux-musl. Final LTO retention is not provable without the producer's link map. Treat as present."
+   }
   },
   {
    "id": 309,
@@ -4370,8 +5084,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 323,
@@ -4382,8 +5106,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 324,
@@ -4408,8 +5142,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "BSD-2-Clause",
+    "upstream_declares": "BSD-2-Clause",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 326,
@@ -4504,8 +5248,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": false
+   }
   },
   {
    "id": 333,
@@ -4867,8 +5621,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the standard library graph for this platform. No code in the verified rebuild.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 358,
@@ -4892,8 +5656,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Shipped as a built-in module: deps/acorn.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 360,
@@ -4904,8 +5678,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 361,
@@ -4916,8 +5700,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 362,
@@ -4930,8 +5724,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "Needs the Node.js upstream link map. No __itt_ marker in the executable per the earlier review."
+   "rc3": "verified-absent",
+   "basis": "V8 is built with node_enable_v8_vtunejit false. No ittapi symbol or string in the shipped binary.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "Needs the Node.js upstream link map. No __itt_ marker in the executable per the earlier review."
+   }
   },
   {
    "id": 363,
@@ -4942,8 +5740,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Shipped as a built-in module: deps/amaro.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 364,
@@ -4955,8 +5763,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 365,
@@ -4996,8 +5814,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No LIEF symbol or string in the shipped node binary.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 368,
@@ -5008,8 +5836,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 369,
@@ -5020,8 +5858,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Corepack is not copied into the images. Only the node binary is.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 370,
@@ -5032,8 +5880,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Shipped as a built-in module: deps/undici.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 371,
@@ -5047,8 +5905,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "Header is referenced by node.gyp. Retained code needs the upstream link map."
+   "rc3": "verified-present",
+   "basis": "postject-api.h is compiled in. The symbol table has postject__dl_iterate_phdr_callback.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "Header is referenced by node.gyp. Retained code needs the upstream link map."
+   }
   },
   {
    "id": 372,
@@ -5060,8 +5922,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 373,
@@ -5072,8 +5944,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Shipped as a built-in module: punycode.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 374,
@@ -5099,8 +5981,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Public-Domain dedication",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 376,
@@ -5112,8 +6004,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Zlib",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 377,
@@ -5125,8 +6027,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 378,
@@ -5137,8 +6049,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 379,
@@ -5149,8 +6071,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 380,
@@ -5162,8 +6094,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Shipped as a built-in module: deps/minimatch.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "BlueOak-1.0.0",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 381,
@@ -5274,8 +6216,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "gtest_prod header is referenced by node.gyp. Retained code needs the upstream link map."
+   "rc3": "build-only",
+   "basis": "The node target uses only the gtest_prod header, which defines macros. No GoogleTest symbol in the shipped binary.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "gtest_prod header is referenced by node.gyp. Retained code needs the upstream link map."
+   }
   },
   {
    "id": 389,
@@ -5286,8 +6232,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 390,
@@ -5298,8 +6254,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 391,
@@ -5311,8 +6277,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Shipped as a built-in module: freeze_intrinsics.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 392,
@@ -5323,8 +6299,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 393,
@@ -5363,8 +6349,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "ISC",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 396,
@@ -5375,8 +6371,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Shipped as a built-in module: fs/rimraf.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "ISC",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 397,
@@ -5387,8 +6393,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Found in the shipped node binary through its reported version, symbols or embedded WebAssembly.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 398,
@@ -5399,8 +6415,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "node_use_quic is false. No symbol and no reported version.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 399,
@@ -5411,8 +6437,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "node_use_quic is false. No symbol and no reported version.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 400,
@@ -5423,8 +6459,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Shipped as a built-in module: fs/cp.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 401,
@@ -5435,8 +6481,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Shipped as a built-in module: process/finalization.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 402,
@@ -5447,8 +6503,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Shipped as a built-in module: fast-utf8-stream.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "Section in the Node.js 24.24.0 LICENSE file",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 403,
@@ -5542,8 +6608,18 @@
     "ofl"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its font files are served as static assets in both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "OFL-1.1",
+    "upstream_declares": "OFL-1.1",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 410,
@@ -5555,8 +6631,18 @@
     "ofl"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its font files are served as static assets in both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "OFL-1.1",
+    "upstream_declares": "OFL-1.1",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 411,
@@ -5672,8 +6758,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 420,
@@ -5684,8 +6780,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 421,
@@ -5696,8 +6802,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 422,
@@ -5708,8 +6824,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 423,
@@ -5720,8 +6846,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 424,
@@ -5732,8 +6868,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 425,
@@ -5744,8 +6890,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 426,
@@ -5756,8 +6912,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 427,
@@ -5768,8 +6934,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 428,
@@ -5780,8 +6956,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 429,
@@ -5792,8 +6978,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 430,
@@ -5804,8 +7000,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 431,
@@ -5816,8 +7022,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 432,
@@ -5828,8 +7044,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 433,
@@ -5840,8 +7066,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 434,
@@ -5852,8 +7088,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 435,
@@ -5928,8 +7174,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the bundler module record or file list of either view.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 441,
@@ -5940,8 +7196,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 442,
@@ -6028,8 +7294,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the bundler module record or file list of either view. Used at build time only.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 449,
@@ -6064,8 +7340,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 452,
@@ -6076,8 +7362,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 453,
@@ -6088,8 +7384,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 454,
@@ -6100,8 +7406,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 455,
@@ -6124,8 +7440,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "Not in the bundler module record or file list of either view. Next.js uses its own copy (record 579).",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 457,
@@ -6174,8 +7500,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its banner and generated rules are in the served stylesheet.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 461,
@@ -6186,8 +7522,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "0BSD",
+    "upstream_declares": "0BSD",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 462,
@@ -6198,8 +7544,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 463,
@@ -6210,8 +7566,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Listed in the bundler module record of both views.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 464,
@@ -6222,8 +7588,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 465,
@@ -6246,8 +7622,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 467,
@@ -6258,8 +7644,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its code is inside the edge-runtime file in both images. 458 of 654 distinctive strings match.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 468,
@@ -6270,8 +7666,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "BSD-3-Clause",
+    "upstream_declares": "BSD-3-Clause",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 469,
@@ -6282,8 +7688,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 470,
@@ -6294,8 +7710,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 471,
@@ -6320,8 +7746,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 473,
@@ -6333,8 +7769,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 474,
@@ -6346,8 +7792,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 475,
@@ -6386,8 +7842,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 478,
@@ -6398,8 +7864,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 479,
@@ -6410,8 +7886,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Inlined in next-devtools/index.js, which names its module path.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 480,
@@ -6422,8 +7908,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 481,
@@ -6434,8 +7930,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 482,
@@ -6446,8 +7952,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 483,
@@ -6458,8 +7974,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 484,
@@ -6496,8 +8022,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 487,
@@ -6508,8 +8044,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 488,
@@ -6520,8 +8066,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 489,
@@ -6545,8 +8101,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 491,
@@ -6557,8 +8123,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 492,
@@ -6569,8 +8145,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 493,
@@ -6581,8 +8167,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 494,
@@ -6593,8 +8189,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 495,
@@ -6605,8 +8211,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 496,
@@ -6617,8 +8233,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 497,
@@ -6629,8 +8255,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 498,
@@ -6654,8 +8290,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 500,
@@ -6666,8 +8312,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 501,
@@ -6678,8 +8334,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 502,
@@ -6690,8 +8356,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 503,
@@ -6702,8 +8378,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 504,
@@ -6714,8 +8400,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 505,
@@ -6726,8 +8422,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 506,
@@ -6738,8 +8444,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 507,
@@ -6750,8 +8466,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 508,
@@ -6762,8 +8488,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 509,
@@ -6774,8 +8510,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 510,
@@ -6786,8 +8532,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 511,
@@ -6799,8 +8555,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 512,
@@ -6811,8 +8577,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 513,
@@ -6823,8 +8599,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 514,
@@ -6835,8 +8621,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "ISC",
+    "upstream_declares": "ISC",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 515,
@@ -6847,8 +8643,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 516,
@@ -6859,8 +8665,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 517,
@@ -6871,8 +8687,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 518,
@@ -6883,8 +8709,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 519,
@@ -6895,8 +8731,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 520,
@@ -6907,8 +8753,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 521,
@@ -6919,8 +8775,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "ISC",
+    "upstream_declares": "ISC",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 522,
@@ -6944,8 +8810,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 524,
@@ -6956,8 +8832,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 525,
@@ -6981,8 +8867,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 527,
@@ -6993,8 +8889,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 528,
@@ -7005,8 +8911,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 529,
@@ -7017,8 +8933,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 530,
@@ -7029,8 +8955,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 531,
@@ -7041,8 +8977,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 532,
@@ -7053,8 +8999,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 533,
@@ -7078,8 +9034,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 535,
@@ -7090,8 +9056,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 536,
@@ -7103,8 +9079,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 537,
@@ -7115,8 +9101,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 538,
@@ -7127,8 +9123,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 539,
@@ -7139,8 +9145,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 540,
@@ -7151,8 +9167,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 541,
@@ -7163,8 +9189,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 542,
@@ -7175,8 +9211,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 543,
@@ -7187,8 +9233,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 544,
@@ -7199,8 +9255,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 545,
@@ -7211,8 +9277,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 546,
@@ -7223,8 +9299,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 547,
@@ -7235,8 +9321,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "ISC",
+    "upstream_declares": "ISC",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 548,
@@ -7247,8 +9343,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 549,
@@ -7259,8 +9365,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "ISC",
+    "upstream_declares": "ISC",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 550,
@@ -7271,8 +9387,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "ISC",
+    "upstream_declares": "ISC",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 551,
@@ -7296,8 +9422,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 553,
@@ -7308,8 +9444,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 554,
@@ -7320,8 +9466,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 555,
@@ -7332,8 +9488,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 556,
@@ -7344,8 +9510,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 557,
@@ -7369,8 +9545,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 559,
@@ -7421,8 +9607,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "No file or module by this name. The related react-dom-experimental files do ship, so folded code is not ruled out."
+   "rc3": "verified-absent",
+   "basis": "Only used by the experimental Next.js runtimes, which are not in the images. No experimental React build string in any web file.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "No file or module by this name. The related react-dom-experimental files do ship, so folded code is not ruled out."
+   }
   },
   {
    "id": 563,
@@ -7497,8 +9687,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "No file or module by this name. The related react-dom-experimental files do ship, so folded code is not ruled out."
+   "rc3": "verified-absent",
+   "basis": "Only used by the experimental Next.js runtimes, which are not in the images. No experimental React build string in any web file.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "No file or module by this name. The related react-dom-experimental files do ship, so folded code is not ruled out."
+   }
   },
   {
    "id": 569,
@@ -7521,8 +9715,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 571,
@@ -7533,8 +9737,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 572,
@@ -7559,8 +9773,12 @@
     "review"
    ],
    "original": "unknown",
-   "rc3": "uncertain",
-   "basis": "No file or module by this name. The related react-dom-experimental files do ship, so folded code is not ruled out."
+   "rc3": "verified-absent",
+   "basis": "Only used by the experimental Next.js runtimes, which are not in the images. No experimental React build string in any web file.",
+   "previous": {
+    "rc3": "uncertain",
+    "basis": "No file or module by this name. The related react-dom-experimental files do ship, so folded code is not ruled out."
+   }
   },
   {
    "id": 574,
@@ -7571,8 +9789,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 575,
@@ -7583,8 +9811,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 576,
@@ -7595,8 +9833,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "ISC",
+    "upstream_declares": "ISC",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 577,
@@ -7607,8 +9855,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 578,
@@ -7619,8 +9877,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 579,
@@ -7631,8 +9899,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its empty module is in the server bundle (430.js).",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 580,
@@ -7643,8 +9921,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 581,
@@ -7655,8 +9943,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 582,
@@ -7667,8 +9965,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "BSD-3-Clause",
+    "upstream_declares": "BSD-3-Clause",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 583,
@@ -7679,8 +9987,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "BSD-3-Clause",
+    "upstream_declares": "BSD-3-Clause",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 584,
@@ -7691,8 +10009,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 585,
@@ -7703,8 +10031,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 586,
@@ -7715,8 +10053,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 587,
@@ -7727,8 +10075,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Inlined in both Next.js runtime files and in the server bundle.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "CC0-1.0",
+    "upstream_declares": "CC0-1.0",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 588,
@@ -7739,8 +10097,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 589,
@@ -7751,8 +10119,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 590,
@@ -7763,8 +10141,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Bundled in the server bundle (430.js).",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 591,
@@ -7776,8 +10164,18 @@
     "special"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "BlueOak-1.0.0",
+    "upstream_declares": "BlueOak-1.0.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 592,
@@ -7788,8 +10186,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "BSD-2-Clause",
+    "upstream_declares": "BSD-2-Clause",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 593,
@@ -7800,8 +10208,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 594,
@@ -7812,8 +10230,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 595,
@@ -7824,8 +10252,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 596,
@@ -7836,8 +10274,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 597,
@@ -7848,8 +10296,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": null,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 598,
@@ -7860,8 +10318,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 599,
@@ -7872,8 +10340,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 600,
@@ -7884,8 +10362,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 601,
@@ -7897,8 +10385,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 602,
@@ -7910,8 +10408,18 @@
     "apache"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "Apache-2.0",
+    "upstream_declares": "Apache-2.0",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 603,
@@ -7935,8 +10443,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 605,
@@ -7947,8 +10465,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-absent",
+   "basis": "No folder, no bundled module and no distinctive text in any web file of either image.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 606,
@@ -7959,8 +10487,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "ISC",
+    "upstream_declares": "ISC",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 607,
@@ -7971,8 +10509,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 608,
@@ -7983,8 +10531,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 609,
@@ -7995,8 +10553,18 @@
     "retain"
    ],
    "original": "unflagged",
-   "rc3": "not-individually-assessed",
-   "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   "rc3": "verified-present",
+   "basis": "Its compiled files are in both images.",
+   "previous": {
+    "rc3": "not-individually-assessed",
+    "basis": "Not flagged in the original review. Notice is shipped and the record is carried forward."
+   },
+   "licence": {
+    "recorded": "MIT",
+    "upstream_declares": "MIT",
+    "upstream_text_in_shipped_notice": true,
+    "notice_matches_recorded_licence": true
+   }
   },
   {
    "id": 610,
@@ -8388,5 +10956,6 @@
    "rc3": "verified-absent",
    "basis": "sharp and its libvips library are not in either rc3 image. Verified by file list and package scan."
   }
- ]
+ ],
+ "method": "Records with a previous field were reviewed individually after AP-11 rc3. original is the first classification and never changes. These are technical findings, not licence clearance."
 }
