@@ -39,6 +39,8 @@ Row = dict[str, Any]
 
 
 SUPPLEMENTAL = {
+    10: "Alpine links utmps and skalibs (ISC) into busybox. Deliver their source with BusyBox.",
+    44: "The earlier busybox has the same static code. Deliver its source for that layer too.",
     619: "Review FreeType's alternate terms, exceptions and credit requirements.",
     624: "Confirm Highway's BSD or Apache option and any file-specific exceptions.",
     634: "The libultrahdr LICENSE states both MIT and Apache 2.0. Reconcile the MIT summary.",

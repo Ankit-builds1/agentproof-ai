@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "release/compliance"
 OUTPUT = ROOT / ".artifacts/launch/AgentProof-1.0.0-notices.zip"
 GRANTS = {
-    "OS-NOTICES.txt": "ae3528a77203282d134cc9a8331943f77b0811470e5b1048e6b2dba7d0558369",
+    "OS-NOTICES.txt": "b1f45866742b13bc4a796e263b2e62ee7e747489522bb43894d5c4f3de1abb59",
     "PYTHON-NOTICES.txt": "e765ea7bddedae1d0be57afe06a694205756163f96e2cda6eca3e07b2c126f16",
     "NODE-NOTICES.txt": "d7a25375f58034d8a625a6bbf4078419ca394e4d0787ab8e0173e13f033f04cd",
 }

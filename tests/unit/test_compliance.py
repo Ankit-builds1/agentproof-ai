@@ -24,7 +24,7 @@ def test_register_retains_all_review_flags():
     summary = json.loads(results)
     assert summary["review_flags"] == 316
     assert summary["observed"] == {"present": 109, "unknown": 198, "absent": 3, "build-only": 6}
-    assert summary["missing"]["grant_review"] == [619, 624, 634]
+    assert summary["missing"]["grant_review"] == [10, 44, 619, 624, 634]
     assert summary["missing"]["cache_missing"]
     assert len(summary["missing"]["unknown_inclusion"]) == 198
     assert 635 in summary["missing"]["replacement_review"]

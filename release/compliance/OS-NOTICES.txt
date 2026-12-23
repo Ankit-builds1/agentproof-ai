@@ -19339,3 +19339,46 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
   This Source Code Form is "Incompatible With Secondary Licenses", as
   defined by the Mozilla Public License, v. 2.0.
+
+
+Static code inside busybox 1.38.0-r9 and 1.38.0-r13
+----------------------------------------------------------------------------
+Alpine links these two libraries into /bin/busybox. The package database does not list them.
+
+utmps 0.1.3.4 | ISC
+https://skarnet.org/software/utmps/utmps-0.1.3.4.tar.gz
+SHA-256 12dcc102ad6ac81f81aecc4950733db94f35081947054b9b1473cac5c90810bc
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/70e2e5769c11eff1784e7dc16be166c23f0c13e2/main/utmps
+
+Copyright (c) 2018-2026 Laurent Bercot <ska-skaware@skarnet.org>
+
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+skalibs 2.16.0.0 | ISC
+https://skarnet.org/software/skalibs/skalibs-2.16.0.0.tar.gz
+SHA-256 90a3deda94a40d7d6a4495fe6feaf91c0185e0428d59cbd150a1a468741269aa
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/b37afefa12a610b37018c8e62e5f52bd57951932/main/skalibs
+
+Copyright (c) 2011-2026 Laurent Bercot <ska-skaware@skarnet.org>
+
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
