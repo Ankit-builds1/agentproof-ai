@@ -1,10 +1,10 @@
 # Read-only Render demo
 
-**Preparation only. Hosted acceptance is pending.** Do not create or sync a Blueprint until the owner approves deployment of a specific reviewed commit and the browser assets have cleared redistribution review. Use [local Compose](../ap-08-release.md#install-and-run-locally) for execution, private history, report import, export and replay.
+**Preparation only. Hosted acceptance is pending.** Do not create or sync a Blueprint until the owner approves deployment of a specific commit after reading the [hosted demo assessment](../release/hosted-demo-assessment.md). Use [local Compose](../ap-08-release.md#install-and-run-locally) for execution, private history, report import, export and replay.
 
 ## Service and data flow
 
-The [Blueprint](../../render.yaml) defines one free Docker web service, `agentproof-demo`, built from `main` in the Singapore region with context `.` and `./Dockerfile`. Preview deployments are off. A service's [region cannot be changed later](https://render.com/docs/regions), so confirm it before approval. The [final stage](../../Dockerfile) is `demo`. Leave the target, build and start commands unset. The image runs `python -m release.start demo` as UID and GID 10001. Never select the `local` target on Render.
+The [Blueprint](../../render.yaml) defines one free Docker web service, `agentproof-demo`, built from the Blueprint's own branch in the Singapore region with context `.` and `./Dockerfile`. Preview deployments are off. A service's [region cannot be changed later](https://render.com/docs/regions), so confirm it before approval. The [final stage](../../Dockerfile) is `demo`. Leave the target, build and start commands unset. The image runs `python -m release.start demo` as UID and GID 10001. Never select the `local` target on Render.
 
 1. During the build, [the seeder](../../release/seed.py) runs both packaged fixtures with networking disabled, a temporary database and a fresh in-memory credential. It checks the [decision pins](../../ci/controls.py) and reproduces the Faulty report digest. Only eight response records enter the snapshot. Run IDs can change between builds. The final demo excludes the owner application, fixture runner, full report and private database.
 2. At startup, [the supervisor](../../release/start.py) validates configuration and starts [the read-only API](../../release/demo_api.py) on `127.0.0.1:8000`. The API checks the snapshot SHA-256 against its packaged sidecar and runs SQLite integrity checks. The sidecar detects damage. Trust in both files depends on the reviewed build. Both files are root-owned with mode `0444`. SQLite uses `mode=ro&immutable=1`, `query_only=ON` and `trusted_schema=OFF`. No migrations or persistent disk are needed.
@@ -50,11 +50,11 @@ See the [launch evidence](../../codex-evidence/07-ship/launch.md) for actual out
 
 ## Dashboard actions after separate approval
 
-- Finish the [merge plan](../release/merge-plan.md) first. Until then, `main` builds an image that includes sharp.
+- Create the Blueprint from the approved branch with Auto Sync off. Do not use `main` until the [merge plan](../release/merge-plan.md) is complete, because its image still includes sharp.
 - Check the hours left this month. [All free services in a workspace share 750 hours](https://render.com/docs/free), and Render suspends them all when the hours run out.
 - Record the image digest that Render builds. It will differ from rc4, because Render builds from source.
 
-- Confirm the intended workspace, repository, reviewed `main` SHA, free plan availability, build minutes, instance memory, CPU and bandwidth allowance. Stop if a charge, additional permission, resource adoption or different revision is proposed. Review the plan for one web service only, with no disk, database, extra environment groups or preview deployments.
+- Confirm the intended workspace, repository, approved commit SHA, free plan availability, build minutes, instance memory, CPU and bandwidth allowance. Stop if a charge, additional permission, resource adoption or different revision is proposed. Review the plan for one web service only, with no disk, database, extra environment groups or preview deployments.
 - Applying a Blueprint can start its first deployment. Keep service `autoDeployTrigger: "off"` and separately set [Blueprint Auto Sync to No](https://render.com/docs/infrastructure-as-code#disabling-automatic-sync). Confirm both settings in the dashboard. Leave the service on its assigned hostname. A verified custom domain can change the probe Host and cause rejection.
 - Confirm the actual deployed SHA, image build result, public port, health path and process startup. Inspect resource use and restart events. The [free service](https://render.com/docs/free) can sleep after 15 idle minutes and lose filesystem changes. Allow for a cold start and verify the packaged snapshot returns unchanged on wake.
 
@@ -65,11 +65,11 @@ All checks below are pending. Use only the approved service's assigned HTTPS ori
 | Check | Action and expected result |
 | --- | --- |
 | 1. HTTPS | Verify a valid certificate, HTTP redirection to the same host and no mixed content. |
-| 2. Overview | Open the dashboard on desktop and mobile. Confirm **Read-only demo**, connected status and no **New run** control. Open **Third-party notices** and check that `/third-party-notices.txt` returns the reviewed plain text. |
+| 2. Overview | Open the dashboard on desktop and mobile. Confirm **Read-only demo**, connected status and no **New run** control. Open **Licences & Notices**, then **Third-party notices**, and check that `/third-party-notices.txt` returns the reviewed plain text. |
 | 3. Synthetic history | `GET /api/runs` must return exactly Reference and Faulty. Check that both `/api/runs/<id>/evidence` responses are sealed and match the pinned decision digests. |
-| 4. Comparison | Choose **Compare Runs** then **Reference vs Faulty**. Expect Reference to pass at 100% and Faulty to block at 79.41% with seven nonpassing checks out of 34. |
-| 5. Trace | Follow a **Tool activity** evidence link. Verify the matching event is selected and belongs to the synthetic run. |
-| 6. Sample | In **Reports**, check **Faulty sample report** and **Integrity verified**. Match `GET /api/sample` to the Faulty decision digest. No file picker or execution control should appear. |
+| 4. Comparison | Choose **Compare Runs**. It opens on Reference and Faulty. Expect Reference to pass at 100% and Faulty to block at 79.41% with seven nonpassing checks out of 34. |
+| 5. Trace and findings | Open **Findings & Evidence** and expect seven failed checks. Follow an evidence link. Verify the matching event is selected and belongs to the synthetic run. |
+| 6. Sample | In **Reports & Replay**, check **Faulty sample report** and **Integrity verified**. Match `GET /api/sample` to the Faulty decision digest. No file picker or execution control should appear. |
 | 7. Execution denial | POST an empty JSON object to `/api/runs` with same-origin headers and `X-AgentProof-Action: submit`. Expect 405. Recheck the two run IDs and digests. |
 | 8. Upload denial | POST an empty JSON object to `/api/reports/inspect` and `/api/reports/replay` with their respective action headers. Expect 405 for both. |
 | 9. Other operations | Expect 403 for `GET /api/runs/<id>/report` and for a foreign Origin on `/api/connection`. Expect 405 for PUT, PATCH and DELETE on `/api/runs`. Agent registration must be absent. Recheck the unchanged history. |

@@ -131,27 +131,34 @@ def check_grants(files: dict[str, bytes]) -> None:
 
 
 def supplements(files: dict[str, bytes]) -> list[Row]:
-    """Check static components that the original inventory missed against their shipped notices."""
+    """Check components that the original inventory missed against their shipped notices."""
     rows: list[Row] = json.loads(files["supplemental-components.json"])["components"]
     parents = json.loads(files["components.json"])["components"]
-    if [r["id"] for r in rows] != ["S1", "S2"]:
+    if [r["id"] for r in rows] != [f"S{n}" for n in range(1, 11)]:
         raise ValueError("Every supplemental component must keep its record")
     for row in rows:
-        if any(parents[i - 1]["name"] != "busybox" or i not in SUPPLEMENTAL for i in row["inside"]):
+        static = row["ecosystem"] == "alpine-static"
+        parent = "busybox" if static else "next"
+        if any(parents[i - 1]["name"] != parent for i in row["inside"]):
             raise ValueError(f"Wrong parent for {row['name']}")
         name, _, lines = row["notices"][0].partition(":")
         first, last = map(int, lines.split("-"))
         notice = b"\n".join(files[name].split(b"\n")[first - 1 : last]).decode()
-        upstream = row["version"].rpartition("-r")[0]
+        upstream = row["version"].rpartition("-r")[0] if static else row["version"]
+        terms = (
+            "http://www.apache.org/licenses/LICENSE-2.0"
+            if row["license"] == "Apache-2.0"
+            else "copyright notice and this permission notice"
+        )
+        extra = (row["source_sha256"], row["recipe"]) if static else ()
         for part in (
             f"{row['name']} {upstream} | {row['license']}",
             row["source"],
-            row["source_sha256"],
-            row["recipe"],
-            "Laurent Bercot",
-            "copyright notice and this permission notice appear in all copies",
+            row["credit"],
+            terms,
+            *extra,
         ):
-            if part not in notice:
+            if part not in " ".join(notice.split()):
                 raise ValueError(f"Incomplete notice for {row['name']}")
     return rows
 
@@ -224,7 +231,7 @@ def report(
         "",
         *[f"- Record {k} · {v}" for k, v in SUPPLEMENTAL.items()],
         "",
-        "## Static components missing from the package database",
+        "## Components missing from the package records",
         "",
         *[
             f"- {r['id']} · {r['name']} {r['version']} · {r['license']} · {r['source_duty']}"

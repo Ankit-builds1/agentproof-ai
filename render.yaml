@@ -6,7 +6,6 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    branch: main
     autoDeployTrigger: "off"
     dockerfilePath: ./Dockerfile
     dockerContext: .

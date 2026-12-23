@@ -39,6 +39,13 @@ function Checks({ detailed = false }) {
   </section>;
 }
 
+export function Health() {
+  const { state } = useStatus();
+  return <dl className="facts">{checks.map(({title,label}) => <div key={title}><dt>{title}</dt>
+    <dd data-good={state.status === "connected"}>{state.status === "connected" ? label : state.status === "loading" ? "Checking" : "Unverified"}</dd>
+  </div>)}</dl>;
+}
+
 export function Notice() {
   const { state, refresh } = useStatus();
   if (state.status === "loading") return <div role="status" className="notice">

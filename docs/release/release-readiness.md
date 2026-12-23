@@ -6,6 +6,8 @@
 
 Nothing has been merged, tagged, released, published as an image or deployed. This report claims no licensing clearance.
 
+**Hosted demo.** See the [demo readiness report](AGENTPROOF-PUBLIC-DEMO-READINESS.md). The [separate assessment](hosted-demo-assessment.md) replaces this report's statements about that route. It found missing notices in rc4's browser files and a corrected build. The same notices are missing from both rc4 images, so container images need them too.
+
 ## Release candidate
 
 Identify rc4 by digest only. An earlier build used the same tag.
@@ -15,7 +17,7 @@ Identify rc4 by digest only. An earlier build used the same tag.
 | Local product | `sha256:9b3f07a2a90400f542233d5f306dd745080286767bbe7aa187daa2833eb445a8` |
 | Read-only demo | `sha256:2dcd17dfd9284d11a18e1e69641647f47badeef348f68cea8b8600fa9c342b18` |
 
-Built from [7b9406b](https://github.com/Ankit-builds1/agentproof-ai/commit/7b9406b582456fd83bbb7b38a2fc08a451ea1b58). None of its 108 build-context files has changed on this branch since. The [rc4 manifest](rc4-manifest.json) records platform, config, layer and attestation digests, with checksums for each archive, SBOM, scan and provenance file.
+Built from [7b9406b](https://github.com/Ankit-builds1/agentproof-ai/commit/7b9406b582456fd83bbb7b38a2fc08a451ea1b58). None of its 108 build-context files has changed on `codex/ap-11-public` since. The [rc4 manifest](rc4-manifest.json) records platform, config, layer and attestation digests, with checksums for each archive, SBOM, scan and provenance file.
 
 ## Closure items
 

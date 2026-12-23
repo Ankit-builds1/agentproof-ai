@@ -36,15 +36,28 @@ def test_register_retains_all_review_flags():
     assert len(set(sources.sources().values())) == 728
 
 
-def test_static_busybox_components_keep_their_notices():
+def test_supplemental_components_keep_their_notices():
     files = closure.inputs()
     rows = closure.supplements(files)
-    assert [(r["name"], r["inside"]) for r in rows] == [("utmps", [10, 44]), ("skalibs", [10, 44])]
+    assert [r["name"] for r in rows] == [
+        "utmps",
+        "skalibs",
+        "core-js",
+        "whatwg-fetch",
+        "object-assign",
+        "mitt",
+        "htmlescape",
+        "quicklink",
+        "escape-string-regexp",
+        "modern-normalize",
+    ]
     original = files["supplemental-components.json"]
     for old, new, message in (
         (b"19348-19365", b"19367-19384", "Incomplete notice for utmps"),
         (b'"S2"', b'"S3"', "keep its record"),
         (b"10,", b"11,", "Wrong parent"),
+        (b"445", b"446", "Wrong parent"),
+        (b"Denis Pushkarev", b"Someone else", "Incomplete notice for core-js"),
         (b"90a3deda", b"00000000", "Incomplete notice for skalibs"),
     ):
         assert old in original
