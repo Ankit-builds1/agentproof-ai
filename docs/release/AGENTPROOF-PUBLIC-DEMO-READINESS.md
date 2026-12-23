@@ -4,6 +4,8 @@
 
 23 December 2026 · branch `codex/hosted-demo` · [draft PR #16](https://github.com/Ankit-builds1/agentproof-ai/pull/16)
 
+**Newer route:** the [static demo](static-demo.md) shows the same sections without sending a container to Render. This report describes the container version.
+
 This report covers the read-only demo only. It does not clear container images or a GitHub Release, and it is not licensing clearance. The professional licensing review is still **MISSING**.
 
 ## Sections
