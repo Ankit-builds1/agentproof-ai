@@ -24,7 +24,7 @@ This brief covers rc4. The [manifest](rc4-manifest.json) has its commit, image d
 
 ## Facts to rely on
 
-- Packages that webpack puts in the browser files declare MIT, ISC, Apache-2.0, 0BSD or OFL-1.1. Next.js's React copies carry MIT text in the notice file. No GPL, LGPL or MPL package appears. Next.js's prebuilt polyfill file is delivered too. Its contents were not itemised, so please check it against the notices.
+- Packages that webpack puts in the browser files declare MIT, ISC, Apache-2.0, 0BSD or OFL-1.1. Next.js's React copies carry MIT text in the notice file. No GPL, LGPL or MPL package appears. Next.js's prebuilt polyfill file is delivered too. It contains core-js, whatwg-fetch and object-assign, all MIT. rc4 lacks their notices and those of five smaller items. The [hosted demo assessment](hosted-demo-assessment.md) lists them and the correction.
 - The site serves `/third-party-notices.txt` and links to it.
 - The images contain 27 records with GPL, LGPL, MPL or GCC runtime terms. Most are standard Alpine packages.
 - No layer of either rc4 image has a sharp or libvips file.

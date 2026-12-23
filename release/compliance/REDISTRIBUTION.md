@@ -11,7 +11,7 @@
 - `NODE-NOTICES.txt` is `frontend/public/third-party-notices.txt` in the repository. It includes Node.js, bundled and vendored JavaScript, fonts and native inputs. Keep it reachable through the dashboard's Third-party notices link wherever browser assets are served. Review those assets before enabling public access.
 - The archive contains separate local and demo package lists from the scanners. Both include the first-party dashboard. Only local includes the AgentProof Python distribution. Apache-2.0 applies to original work. The example runs use project-authored synthetic fixtures. No external dataset or model weights are needed.
 
-- [supplemental-components.json](supplemental-components.json) records `utmps` and `skalibs`, two ISC libraries inside `/bin/busybox` that the 639 records missed. Their notices are at the end of `OS-NOTICES.txt`. The checks fail if a record or its notice is incomplete.
+- [supplemental-components.json](supplemental-components.json) records `utmps` and `skalibs`, two ISC libraries inside `/bin/busybox` that the 639 records missed. Their notices are at the end of `OS-NOTICES.txt`. It also records eight pieces of third-party code inside Next.js browser files, with notices at the end of `NODE-NOTICES.txt`. The checks fail if a record or its notice is incomplete.
 
 ## Packages removed after the review
 
