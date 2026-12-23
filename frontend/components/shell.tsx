@@ -1,15 +1,15 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, BookOpen, Cable, ChevronRight, LayoutGrid, Menu, Monitor, PanelLeft, X, LockKeyhole, SquareTerminal } from "lucide-react";
+import { ArrowUpRight, BookOpen, FileText, Cable, ChevronRight, LayoutGrid, Menu, Monitor, PanelLeft, X, LockKeyhole, SquareTerminal } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { StatusProvider, useStatus } from "./status";
 import { Guide } from "./guide";
 import metadata from "../package.json";
-import { isDemo } from "../lib/mode";
-import { ListChecks, Workflow, GitCompare, Files } from "lucide-react";
+import { isDemo, isStatic } from "../lib/mode";
+import { ClipboardCheck, ListChecks, Workflow, GitCompare, Files } from "lucide-react";
 
 function Brand() {
   return <div className="brand flex items-center gap-2.5">
@@ -25,15 +25,27 @@ function Brand() {
 
 const pages = [
   { href: "/", title: "Overview", Icon: LayoutGrid },
-  { href: "/runs", title: "Runs", Icon: ListChecks },
+  { href: "/runs", title: isDemo ? "Run History" : "Runs", Icon: ListChecks },
   { href: "/trace", title: "Trace Explorer", Icon: Workflow },
+  { href: "/findings", title: "Findings & Evidence", Icon: ClipboardCheck },
   { href: "/compare", title: "Compare Runs", Icon: GitCompare },
-  { href: "/reports", title: "Reports", Icon: Files },
-  { href: "/connection", title: "Connection", Icon: Cable },
+  { href: "/reports", title: isDemo ? "Reports & Replay" : "Reports", Icon: Files },
+  { href: "/connection", title: isStatic ? "Site Status" : "Connection", Icon: Cable },
 ];
 
+const licences = { href: "/licences", title: "Licences & Notices" };
+function place(path: string) {
+  return [...pages, licences].find(page => page.href === path)?.title
+    ?? (path.startsWith("/runs/") ? "Run details" : "Page not found");
+}
+
+// The static site uses folder addresses, such as /findings/.
+function useRoute() {
+  return usePathname().replace(/(.)\/$/, "$1");
+}
+
 function Navigation({ onNavigate }: { onNavigate?: () => void }) {
-  const path = usePathname();
+  const path = useRoute();
   return <>
     <Brand />
     <nav aria-label="Workspace" className="flex flex-1 flex-col">
@@ -50,9 +62,12 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
         target="_blank" rel="noopener noreferrer">
         <BookOpen size={18}/>Documentation<ArrowUpRight size={15} className="ml-auto"/>
       </a>
+      <Link className="nav-item" href={licences.href} onClick={onNavigate} aria-current={path === licences.href ? "page" : undefined}>
+        <FileText size={18}/>{licences.title}
+      </Link>
     </nav>
     <div className="side-foot flex items-center gap-3">
-      <Monitor size={19}/>{isDemo ? "Public demo" : "Local workspace"}<span className="ml-auto font-mono text-xs">v{metadata.version}</span>
+      <Monitor size={19}/>{isDemo ? "Public demo" : "Local workspace"}<span title="Application version" className="ml-auto font-mono text-xs">v{metadata.version}</span>
     </div>
   </>;
 }
@@ -60,7 +75,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
 function TopBar({ toggle, expanded }: { toggle: () => void; expanded: boolean }) {
   const [open, setOpen] = useState(false);
   const { state } = useStatus();
-  const path = usePathname();
+  const path = useRoute();
   return <header className="flex items-center gap-3">
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger className="icon mobile" aria-label="Open navigation"><Menu size={20}/></Dialog.Trigger>
@@ -79,14 +94,14 @@ function TopBar({ toggle, expanded }: { toggle: () => void; expanded: boolean })
     <div className="desktop items-center gap-3 text-muted">
       <span className="divider"/>Workspace<ChevronRight size={14}/>
     </div>
-    <span className="desktop">{pages.find(page => page.href === path)?.title ?? "Run details"}</span>
+    <span className="desktop">{place(path)}</span>
     <span className="mobile font-bold">AgentProof AI</span>
     <div className="ml-auto flex items-center gap-4">
       <span className="desktop items-center gap-2 text-muted"><LockKeyhole size={14}/>{isDemo ? "Read only" : "Local only"}</span>
       <span className="desktop divider"/>
       <span role="status">
         <Link href="/connection" className={"indicator " + state.status}>
-          <i/>{state.status === "connected" ? "Connected" : state.status === "loading" ? "Checking" : "Unavailable"}
+          <i/>{state.status === "connected" ? (isStatic ? "Data loaded" : "Connected") : state.status === "loading" ? "Checking" : "Unavailable"}
         </Link>
       </span>
     </div>

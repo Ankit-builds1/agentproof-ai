@@ -335,6 +335,11 @@ test("investigates two real runs and replays the exported failure without changi
     await expect(row).toContainText(run.score_bps/100+"%");
   }
   await inspectPage(page,"runs");
+  await page.getByRole("link",{name:"Findings & Evidence",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Select a run to review"})).toBeVisible();
+  await page.getByLabel("Run",{exact:true}).selectOption(b.id);
+  await expect(page.locator(".fd-row")).toHaveCount(record.decision.findings.filter((f:{outcome:string})=>f.outcome!=="pass").length);
+  await inspectPage(page,"findings");
   await page.getByRole("link",{name:"Compare Runs",exact:true}).click();
   await page.getByRole("button",{name:"Reference vs Faulty"}).click();
   await expect(page.getByRole("region",{name:"Run A summary"})).toContainText(a.id);

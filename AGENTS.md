@@ -26,6 +26,8 @@ AP-03 exposes the same pure evaluator to the reference and faulty CLI profiles. 
 
 For dashboard changes, use the [dashboard verification commands](docs/ap-06-foundation.md#verification-and-production-build) from `frontend/`. Build before Playwright. Keep ports 3210 and 8210 free for its disposable services. Review captures for synthetic data only before adding evidence.
 
+The "Static files match source" check rebuilds the public demo and compares it with [the approved hashes](release/static/SHA256SUMS) and the `demo-site` branch. A dashboard change fails it until the owner approves new site files. Never update the hashes or `demo-site` only to make it pass. [Static demo guide](docs/release/static-demo.md)
+
 For automation changes, run `uv run --locked python -m pytest tests/unit/test_quality_automation.py` and `uv run --locked python -m ci.reproduce`. Check the five producer jobs and the [quality report](docs/quality-automation.md) for the same source and tested commits. Keep decision pins under review.
 
 ## Definition of done

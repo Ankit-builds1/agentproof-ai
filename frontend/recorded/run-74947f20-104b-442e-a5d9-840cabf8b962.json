@@ -1,0 +1,1 @@
+{"id":"74947f20-104b-442e-a5d9-840cabf8b962","created_at":"2026-12-23T09:11:36.640871Z","finished_at":"2026-12-23T09:11:36.788436Z","state":"finalized","decision_status":"pass","score_bps":10000,"agent":{"key":"support","revision":"reference-2"},"suite":{"key":"support-suite","revision":"2"},"policy":{"key":"support-policy","revision":"2"}}

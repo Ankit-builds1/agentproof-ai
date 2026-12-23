@@ -20,6 +20,7 @@
 !frontend/lib/**
 !frontend/proxy.ts
 !frontend/public/layers.svg
+!frontend/public/third-party-notices.txt
 **/.*
 **/*.pem
 **/*.key

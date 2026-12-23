@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Download, FileJson, Fingerprint, RotateCcw, ShieldCheck, Upload } from "lucide-react";
+import { ClipboardCheck, Download, FileJson, Fingerprint, RotateCcw, ShieldCheck, Upload } from "lucide-react";
 import { isConnection, messages } from "../lib/connection";
 import { validId } from "../lib/runs";
 import { isInspection, isReplay, REPORT_LIMIT, type Inspection, type Replay } from "../lib/reports";
@@ -61,7 +61,10 @@ function FindingDetail({item}:{item:Finding}) {
 function Result({report,replay}:{report:Inspection;replay?:Replay}) {
   const [page,setPage] = useState(0);
   const first = page*8;
-  const rows = report.original.findings;
+  // Problems first. Both decisions keep the same recorded order, so an index pairs them.
+  const items = report.original.findings;
+  const order = [true,false].flatMap(open=>items.flatMap((f,i)=>(f.outcome !== "pass") === open ? [i] : []));
+  const rows = order.map(i=>[i,items[i]!] as const);
   const decisions:[string,Decision,string][] = [["Recorded",report.original,report.decision_digest]];
   if (replay) decisions.push(["Reproduced",replay.decision,replay.reproduced_decision_digest]);
   return <section className="panel inspection">
@@ -93,9 +96,9 @@ function Result({report,replay}:{report:Inspection;replay?:Replay}) {
       <p>SHA-256 checks content integrity. It cannot establish who created the report. The portable format omits local run IDs and timestamps.</p>
       <h3>Findings and evidence</h3>
       {!rows.length && <p>No findings recorded.</p>}
-      {rows.slice(first,first+8).map((row,i)=><div key={first+i} className="rp-pair rp-row">
+      {rows.slice(first,first+8).map(([i,row])=><div key={i} className="rp-pair rp-row">
         <div><small>Recorded</small><FindingDetail item={row}/></div>
-        {replay && <div><small>Reproduced</small><FindingDetail item={replay.decision.findings[first+i]!}/></div>}
+        {replay && <div><small>Reproduced</small><FindingDetail item={replay.decision.findings[i]!}/></div>}
       </div>)}
       {rows.length>8 && <div className="flex items-center gap-3">
         <button className="btn" disabled={!page} onClick={()=>setPage(page-1)}>Previous</button>
@@ -174,14 +177,44 @@ function ImportReport() {
 
 const fixed = () => false;
 
+function Record({report}:{report:Inspection}) {
+  const {original,decision_digest,event_count} = report;
+  return <section className="panel" aria-label="Verification record">
+    <h2 className="panel-title"><ClipboardCheck size={18}/>Faulty sample report</h2>
+    <dl className="facts">
+      <div><dt>Contents</dt><dd data-good="true">Match the SHA-256 digest</dd></div>
+      <div><dt>Trace</dt><dd data-good={report.sealed}>{event_count} events · {report.sealed ? "Sealed" : "Unsealed"}</dd></div>
+      <div><dt>Replay at build time</dt><dd data-good="true">Same decision digest</dd></div>
+      <div><dt>Recorded decision</dt><dd>{original.status === "block" ? "Blocked" : original.status} · {original.score_bps === null ? "no score" : original.score_bps/100+"%"}</dd></div>
+      <div><dt>Decision digest</dt><dd><code title={decision_digest}>{decision_digest.slice(0,19)}…</code></dd></div>
+    </dl>
+  </section>;
+}
+
+function OfflineReplay() {
+  return <section className="panel" aria-label="Offline replay">
+    <h2 className="panel-title"><RotateCcw size={18}/>Offline replay</h2>
+    <div className="rp-body">
+      <p>Replay evaluates the recorded events again and compares the new decision with the saved one. It never starts the agent.
+        A changed report fails the check.</p>
+      <p>Replay, export and upload are switched off in this demo. To replay a report on your own computer, run these from the repository:</p>
+      <pre className="rp-code" tabIndex={0} aria-label="Replay commands">{"uv run --locked agentproof run --fixture faulty \\\n  --report-out failure.agentproof.json --json\nuv run --locked agentproof replay \\\n  failure.agentproof.json --json"}</pre>
+    </div>
+  </section>;
+}
+
 function SampleReport() {
   const {result,retry} = useResource("/api/sample",isInspection,fixed);
   return <>
-    <div className="title"><h1>Faulty sample report</h1>
-      <p>AgentProof verified this report when building the demo. Run the local version to export, import and replay reports.</p>
+    <div className="title"><h1>Reports and replay</h1>
+      <p>A portable report from the blocked Faulty run, with the record of how it was checked.</p>
     </div>
     {!result || "error" in result ? <DataNotice result={result} retry={retry}/> :
-      <div className="rp-grid"><Result report={result.data}/></div>}
+      <div className="rp-grid">
+        <Record report={result.data}/>
+        <OfflineReplay/>
+        <Result report={result.data}/>
+      </div>}
   </>;
 }
 

@@ -7,20 +7,21 @@ import { ArrowUpRight, GitCompareArrows, ListFilter } from "lucide-react";
 import { compare, demoPair, type Difference, type Observation } from "../lib/compare";
 import { messages } from "../lib/connection";
 import { isDemo } from "../lib/mode";
-import type { Evidence, EventRef } from "../lib/evidence";
+import type { Evidence, Finding } from "../lib/evidence";
+import { explain, tally } from "../lib/findings";
 import { readResult } from "../lib/run-client";
 import { isPage, validId, type Run } from "../lib/runs";
-import { RunPicker, useEvidence } from "./investigate";
+import { Refs, RunPicker, useEvidence } from "./investigate";
 import { DataNotice } from "./run-data";
 import { score, State, Verdict } from "./run-table";
 
 function pick(left:string,right:string) {
   const params = new URLSearchParams({left,right});
-  window.history.replaceState(null,"","/compare?" + params);
+  window.history.replaceState(null,"",window.location.pathname + "?" + params);
 }
 
-function DemoPair() {
-  const [busy,setBusy] = useState(false);
+function DemoPair({auto}:{auto:boolean}) {
+  const [busy,setBusy] = useState(auto);
   const [notice,setNotice] = useState("");
   useEffect(() => {
     if (!busy) return;
@@ -85,17 +86,6 @@ function Summary({item,other,side}:{item:Evidence;other:Evidence;side:string}) {
   </section>;
 }
 
-function Refs({id,refs}:{id:string;refs:EventRef[]}) {
-  const [limit,setLimit] = useState(6);
-  return <div className="flex flex-wrap gap-2 mt-1">
-    {refs.slice(0,limit).map((ref,i)=><Link key={i} className="inner-link" prefetch={false}
-      href={"/trace?id="+id+"&case="+ref.case_id+"&seq="+ref.seq}>
-      {ref.case_id} #{ref.seq}<ArrowUpRight size={13}/>
-    </Link>)}
-    {refs.length > limit && <button className="inner-link" onClick={()=>setLimit(limit+12)}>More events</button>}
-  </div>;
-}
-
 function Value({item,id,side}:{item?:Observation;id:string;side:string}) {
   return <div className="cmp-value">
     <b className="cmp-side">{side}</b>
@@ -143,8 +133,47 @@ const filters = {
   "B only":(r:Difference)=>!r.a,
 };
 
-function Differences({a,b}:{a:Evidence;b:Evidence}) {
-  const tables = useMemo(()=>compare(a,b),[a,b]);
+const verdicts = {pass:"Passed",block:"Blocked",incomplete:"Incomplete"};
+const percent = (bps:number|null) => bps === null ? "No score" : bps/100+"%";
+
+function Outcome({a,b,rows}:{a:Evidence;b:Evidence;rows:Difference[]}) {
+  const x = a.decision, y = b.decision;
+  if (!x || !y) return null;
+  const p = tally(x), q = tally(y);
+  const changed = rows.filter(row=>{
+    const from = row.a && "outcome" in row.a ? row.a.outcome : null;
+    const to = row.b && "outcome" in row.b ? row.b.outcome : null;
+    return from !== to;
+  });
+  const facts = [
+    ["Release decision",verdicts[x.status],verdicts[y.status]],
+    ["Score",percent(x.score_bps),percent(y.score_bps)],
+    ["Checks passed",p.passed+" of "+p.total,q.passed+" of "+q.total],
+    ["Checks not passing",p.failed,q.failed],
+    ["Critical failures",p.critical,q.critical],
+  ];
+  return <section className="panel activity" aria-label="What changed">
+    <h2 className="panel-title"><GitCompareArrows size={18}/>What changed
+      <span className="count">{changed.length} {changed.length === 1 ? "check" : "checks"} with a different result</span></h2>
+    <table className="cmp-table">
+      <thead><tr><th scope="col">Measure</th><th scope="col">A · {a.run.agent.revision}</th><th scope="col">B · {b.run.agent.revision}</th></tr></thead>
+      <tbody>{facts.map(([name,left,right])=><tr key={name}><th scope="row">{name}</th><td>{left}</td>
+        <td className={left === right ? "" : "text-amber-300"}>{right}</td></tr>)}</tbody>
+    </table>
+    {changed.length > 0 && <ul className="cmp-changes">{changed.map((row,i)=>{
+      const from = row.a as Finding|undefined, to = row.b as Finding|undefined;
+      const item = [to,from].find(f=>f && f.outcome !== "pass") ?? to ?? from!;
+      return <li key={i}>
+        <div><b className="font-mono">{item.check_id}</b><p>{item.case_id ?? "Whole run"}</p></div>
+        <div><b>{explain(item.code)}</b><p>A {from?.outcome ?? "not recorded"} · B {to?.outcome ?? "not recorded"}</p></div>
+        <div>{([["A",a,from],["B",b,to]] as const).map(([side,run,f])=>!!f?.event_refs.length &&
+          <div key={side} className="flex gap-2 items-baseline"><small>{side}</small><Refs id={run.run.id} refs={f.event_refs}/></div>)}</div>
+      </li>;
+    })}</ul>}
+  </section>;
+}
+
+function Differences({a,b,tables}:{a:Evidence;b:Evidence;tables:ReturnType<typeof compare>}) {
   const [mode,setMode] = useState<typeof modes[number]>("Findings");
   const [filter,setFilter] = useState<keyof typeof filters>("Differences");
   const [page,setPage] = useState(0);
@@ -180,6 +209,14 @@ function Differences({a,b}:{a:Evidence;b:Evidence}) {
   </section>;
 }
 
+function Comparison({a,b}:{a:Evidence;b:Evidence}) {
+  const tables = useMemo(()=>compare(a,b),[a,b]);
+  return <>
+    <Outcome a={a} b={b} rows={tables.Findings ?? []}/>
+    <Differences key={a.run.state+b.run.state} a={a} b={b} tables={tables}/>
+  </>;
+}
+
 function Pair({left,right}:{left:string;right:string}) {
   const a = useEvidence(left), b = useEvidence(right);
   if (!a.result || "error" in a.result) return <DataNotice result={a.result} retry={a.retry}/>;
@@ -191,7 +228,7 @@ function Pair({left,right}:{left:string;right:string}) {
       <Summary item={x} other={y} side="A"/>
       <Summary item={y} other={x} side="B"/>
     </div>
-    <Differences key={x.run.state+y.run.state} a={x} b={y}/>
+    <Comparison a={x} b={y}/>
   </>;
 }
 
@@ -205,7 +242,7 @@ export function Compare() {
   return <div className="cmp">
     <div className="title flex flex-wrap justify-between gap-3">
       <div><h1>Compare runs</h1><p>{isDemo ? "Compare the Reference and Faulty fixtures." : "Choose two executions or find a fixture pair in the latest 50 runs."}</p></div>
-      <DemoPair key={left+":"+right}/>
+      <DemoPair key={left+":"+right} auto={isDemo && !(left && right)}/>
     </div>
     <div className="cmp-columns mb-4">
       <RunPicker label="Run A" value={left} exclude={right} onChange={v=>pick(v,right)}/>

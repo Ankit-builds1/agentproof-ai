@@ -1,6 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { isStatic } from "../lib/mode";
+import { readResult } from "../lib/run-client";
+import { isPage } from "../lib/runs";
 import { isConnection, type Connection } from "../lib/connection";
 
 type Snapshot = Connection | { status: "loading" };
@@ -22,6 +25,12 @@ export function StatusProvider({ children }: { children: React.ReactNode }) {
     setState({ status: "loading" });
     const deadline = setTimeout(() => controller.abort(), 8000);
     try {
+      if (isStatic) {
+        const result = await readResult("/api/runs", isPage, controller.signal);
+        if (controller === current.current) setState("data" in result
+          ? { status: "connected", hasRuns: result.data.items.length > 0 } : { status: "error", code: result.error });
+        return;
+      }
       const response = await fetch("/api/connection", {
         signal: controller.signal, cache: "no-store", credentials: "omit", redirect: "error",
       });

@@ -45,3 +45,4 @@ artifacts/
 .vscode/
 .DS_Store
 Thumbs.db
+frontend/out/
