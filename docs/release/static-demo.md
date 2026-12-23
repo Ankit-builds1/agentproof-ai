@@ -30,7 +30,10 @@ GitHub's test machines still build the containers for the existing checks. This 
 
 **Honest status.** "API health: Healthy" is now "Run history: Recorded data loaded". It appears only after the browser has read and validated the run list. The Connection page is now Site status. The server version keeps its own wording.
 
-**Repeat builds.** Next.js derives chunk names from the full folder path, so builds in different folders first gave different files. The tool now always builds a clean copy in one fixed folder.
+**Repeat builds.** Two things made builds differ, and both are fixed.
+
+- Next.js derives chunk names from the full folder path. The tool now always builds a clean copy in one fixed folder.
+- Next.js adds pages in the order that parallel work finishes. The first run of the new GitHub check caught this, after two local builds had matched by chance. The static build now sorts the pages first.
 
 ## Sections
 
@@ -52,7 +55,7 @@ One difference from the server version: an unknown run address shows "Page not f
 
 | Check | Result |
 | --- | --- |
-| Repeat builds | Identical, including one from a separate copy with freshly installed packages |
+| Repeat builds | 16 of 16 identical, across Node 22 and 24, on one processor core and under load |
 | Browser tests on the static files | 7 passed: navigation, links, evidence, errors, status wording, phone menu, no uploads |
 | Accessibility and layout | No axe violations. No sideways scrolling at 1440, 390 or 320 pixels |
 | Python and Vitest | 310 and 141 passed |
@@ -66,7 +69,7 @@ The notice file mentions folder names inside the container, such as `/srv/web`. 
 
 An existing HTTPS test failed at random, in 3 of 8 runs on the parent commit. Its stand-in server used one TLS connection from two threads, which Python 3.12 does not support. The stand-in now uses one thread, and 25 repeat runs passed.
 
-A new GitHub check, **Static files match source**, builds the site twice, compares both with the list and the `demo-site` branch, then runs the browser tests.
+A new GitHub check, **Static files match source**, builds the site three times, compares each build with the list and the `demo-site` branch, then runs the browser tests.
 
 ## Render configuration
 
