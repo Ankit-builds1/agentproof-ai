@@ -2,163 +2,153 @@
 
 **AP-11: PARTIAL. Engineering checks: PASS. Publication clearance: BLOCKED.**
 
-22 December 2026 · branch `codex/ap-11-controlled-rc` · candidate built from [22e3a30](https://github.com/Ankit-builds1/agentproof-ai/commit/22e3a30ecf320254393fac97d781625686ebccea) (local commit, not pushed when this was written) · started by Codex, completed by Claude Opus 5.6.
+23 December 2026 · branch `codex/ap-11-public` · [draft PR #15](https://github.com/Ankit-builds1/agentproof-ai/pull/15) · started by Codex, completed by Claude Opus 5.6.
 
-AP-11 cannot pass because no qualified open-source licensing professional has reviewed the project. That review is **MISSING**. Nothing was pushed, merged, tagged, released, published or deployed.
+AP-11 cannot pass because no qualified open-source licensing professional has reviewed the project. That review is **MISSING**. Nothing was merged, tagged, released, published as an image or deployed. The [22 December report](https://github.com/Ankit-builds1/agentproof-ai/blob/cbcd53aab7bbce35fac38bf43cab5cf630797db9/docs/ap-11-controlled-rebuild-compliance.md) records the earlier state.
 
 ## Result
 
-| Question | Before AP-11 | Now |
+| Question | 22 December | Now |
 | --- | --- | --- |
-| Can both images be traced to one clean commit? | No. Two revisions, contexts unknown | Yes for rc3. All 108 context files equal their Git blobs |
-| Must the sharp/libvips library be relinked? | Yes, and the materials were unavailable | No. rc3 does not contain it |
-| Components with unknown inclusion | 198 | 32, none under GPL, LGPL or MPL terms |
-| Source for delivered copyleft components | Partial private cache | One indexed bundle, tested by rebuilding a library from it |
+| Records without an individual review | 244 | 0 |
+| Components with uncertain inclusion | 32 | 0. 25 are compiled in without traceable code and count as present |
+| The five GPL and MPL records | Not checked | Four delivered, one absent |
+| Can the shipped Rust library be reproduced? | Not attempted | Yes, byte for byte |
+| Can recipients rebuild from the source bundle? | Tested for `xz` only | Yes, for 13 Alpine source packages. Alpine's own GCC packages were not rebuilt |
+| Origin of the wheels' GCC libraries | Unknown | Established by checksum for all three. One was also rebuilt from source, byte for byte |
+| Demo start at 0.1 CPU | 40-second limit, missed once under load | 180-second limit. About a third faster |
 | Qualified licensing review | Missing | **Still missing** |
 
-Machine-readable results are in [rc3-evidence.json](release/rc3-evidence.json). All 639 records are listed in [component-reconciliation.json](release/component-reconciliation.json). The [review brief](release/licensing-review-brief.md) lists the questions for the reviewer.
+Machine-readable results are in [ap11-verification.json](release/ap11-verification.json) and [component-reconciliation.json](release/component-reconciliation.json).
 
-## The candidate
+## Candidates
 
-| | Local product | Read-only demo |
+rc3 was built from [22e3a30](https://github.com/Ankit-builds1/agentproof-ai/commit/22e3a30ecf320254393fac97d781625686ebccea) and is the image the component review inspected. rc4 was built from [7b9406b](https://github.com/Ankit-builds1/agentproof-ai/commit/7b9406b582456fd83bbb7b38a2fc08a451ea1b58). Both are local and unpublished.
+
+| rc4 | Local product | Read-only demo |
 | --- | --- | --- |
-| Tag | `agentproof-ap11-local:rc3-a` | `agentproof-ap11-demo:rc3-a` |
-| Image index | `44ea6b1281fad31d50216835180646547d5b0a06e6604a9f441088830d69e9b2` | `e8a596dd6966a4beb2a737e24d8fba870dfc442ab41e7eb74be82b085d920991` |
-| Linux amd64 manifest | `7fcebba19d145ab609ec378ff4e650f419960009bae5ffb1b1a360cb86766911` | `e7035daa6c183f1ec19432107ac7b5f478433dd2f9b74374f055d992b3f5f06e` |
-| Files | 5,776 | 5,725 |
-| Packages found by the scanner | 79 | 78 |
+| Image index | `9b3f07a2a90400f542233d5f306dd745080286767bbe7aa187daa2833eb445a8` | `2dcd17dfd9284d11a18e1e69641647f47badeef348f68cea8b8600fa9c342b18` |
+| Files | 6,941 | 6,853 |
 
-These are local, unpublished images. Three candidates were built.
+Every file was compared. rc4 adds 1,165 and 1,128 Python bytecode files, longer Alpine notices and a new startup limit. The other differences are Next.js build IDs, per-build keys, the demo snapshot and install logs, which also change between builds of the same commit. Scans list the same 79 and 78 packages with the same versions, so the component findings apply to rc4.
 
-- **rc1** (Codex) is `d589eef` unchanged. It still contains sharp.
-- **rc2** removed sharp but used Windows line endings in its context. It was an experiment.
-- **rc3** is the candidate. It uses repository line endings, as a GitHub or Render checkout would.
+rc4 reused cached layers for steps whose inputs had not changed. GitHub builds both images from a clean checkout on every push. The images are not bit-for-bit reproducible.
 
-BuildKit recorded complete request data and the pinned base images. It marks resolved dependencies as incomplete, and the builder is a personal computer without a signed identity.
+## Component review
 
-### Reproducibility
+All 639 original records and all 316 flags are unchanged. Records reviewed in this round keep their earlier result in a `previous` field. A test enforces both.
 
-**rc3 is not bit-for-bit reproducible.** Each target was built twice from the same context.
-
-- Demo: 43 files differ in content. 37 differ only by Next.js's random build ID. The other six are the snapshot and its checksum, Next.js per-build keys and the package install log.
-- Local: 56 files differ in content. The extra differences come from webpack writing the same modules in a different order, which renames one small runtime file and changes the pages that refer to it.
-
-Per-build Next.js preview and server-action keys are stored inside each image. The dashboard uses neither feature. Anyone who receives a published image could read them.
-
-## What changed in the code
-
-The dashboard never uses `next/image`. Next.js included sharp only for its image optimizer, so [next.config.ts](../frontend/next.config.ts) now disables that optimizer in both views and leaves sharp out. This removes six npm packages, including the libvips library and its LGPL and MPL inputs. Each image is about 8.5 MB smaller when compressed.
-
-[excluded.json](../release/compliance/excluded.json) records the removal. The [inventory check](../release/notices.py) and the [container check](../release/inside.py) fail if sharp returns. The original records, flags and relinking findings are unchanged and still describe the earlier images. The publication gate was not changed and still exits 2.
-
-## Component inclusion
-
-| Status in rc3 | Of the 198 unknown | Of the 316 flagged | Of all 639 |
+| Status | Of the 244 | Of the 32 | Of all 639 |
 | --- | ---: | ---: | ---: |
-| Verified present | 9 | 106 | 164 |
-| Verified absent | 139 | 154 | 175 |
-| Build only | 18 | 24 | 24 |
-| Uncertain | 32 | 32 | 32 |
-| Not individually assessed, never flagged | – | – | 244 |
+| Verified present | 181 | 15 | 360 |
+| Verified absent | 40 | 7 | 222 |
+| Build only | 7 | 1 | 32 |
+| Compiled in, no code found | 16 | 9 | 25 |
 
-**Rust, 173 records.** Cargo resolved the published lock files for `x86_64-unknown-linux-musl` with every feature enabled, which is an upper bound. The compiler commit matches the one AP-10 found in the wheel. See [rust-target-graph.json](release/rust-target-graph.json).
+**The five GPL and MPL records**
 
-- 103 appear only in the lock file of `stdarch`. Rust's `library/Cargo.toml` excludes that workspace from the standard library.
-- 27 are never selected for this target. Examples are WebAssembly and UEFI crates.
-- 18 run only on the build machine.
-- 25 are in the runtime graph. They stay uncertain because link-time optimization may have dropped them, and the producer kept no link map.
-
-As a check, all 22 Rust records already seen in the binary appear in the runtime graph.
-
-**Next.js and React, 12 records.** A recorder listed every module webpack placed in the browser and server bundles. Every delivered browser file matches it by name, except Next.js's prebuilt polyfills and the runtime file whose order varies. `@vercel/og` and `satori`, the two MPL records, are absent from the files, the module lists and the text of delivered web files. Three experimental React records stay uncertain because related prebuilt files ship.
-
-**CPython, Node.js and native inputs, 13 records.** Shipped build settings and recipes settled six CPython records. The two native records left with libvips. `cpplint.py` is absent. One Python and three Node.js records stay uncertain.
-
-Treat all 32 uncertain components as present. Their notices already ship in both images.
-
-### Records without an individual review
-
-**244 of the 639 records have not been individually reviewed.** The original review flagged 316 records and assessed each one. The other 323 were never flagged.
-
-- For 79 of those 323, presence in rc3 was checked with the package scan and file lists. Their licence terms were not reviewed one by one.
-- For the remaining **244**, AP-11 checked neither presence nor licence terms individually. Their original records and notices are carried forward. Five of them list GPL or MPL terms (#44, 45, 48, 80 and 253).
-
-"Verified present" and "verified absent" describe what is in the images. They are not licence approvals. **No part of the 639-record inventory has received professional legal clearance.**
-
-## Relinking and replacement
-
-The production sharp/libvips relink was **not performed**. rc3 avoids the question by not shipping the library. It stays open for any earlier image.
-
-The remaining LGPL system libraries are separate shared files. The replacement path was tested on one of them. A clean Alpine container took `xz` from the source bundle, changed its version string, rebuilt it with its 24 upstream tests passing and installed it into a container made from rc3. Python loaded the changed library and AgentProof still imported. The other libraries use the same mechanism and were not tested one by one.
-
-## Corresponding source
-
-A private source bundle, prepared for review only, holds 325 files for the 27 delivered copyleft records. It includes recipes, patches, install scripts, upstream archives, an index, checksums and rebuild instructions. SHA-256 `652e30c294a790f8fbda1dc830f38cec00bce25b23b8fb8f8b0f00c197882230`.
-
-Still missing are the exact toolchain patches and wheel repair steps for the GCC runtime files inside the pydantic-core and greenlet wheels. No public location or source offer exists.
-
-## Tests
-
-| Check | Result on 22e3a30 |
+| Record | Finding in both images |
 | --- | --- |
-| Python on Windows | 278 passed, 2 skipped (symlinks need extra Windows rights). 88.46% combined coverage |
-| Python on Linux, network off | 280 passed, 0 skipped |
-| Windows fixture lifecycle | 94 passed, 1 skipped |
-| Vitest and Playwright | 86 and 10 passed |
-| Lint, types, OpenAPI, migrations | Passed |
-| Python and npm dependency audits | No known vulnerabilities |
-| Secret scan of the full Git history | No leaks |
-| Image vulnerability and secret scan | No matches. The scanner does not yet list Alpine 3.25's support dates |
-| Packaged browser flows | 2 passed |
-| Persistence, restart, shutdown, write denial, host checks, replay | Passed |
+| #44, #45, #48 BusyBox 1.38.0-r9, GPL-2.0 | Delivered. The running system uses r13, but the base image layer still holds r9. Publishing an image ships both |
+| #80 certifi 2024.8.30, MPL-2.0 | Delivered inside Python's bundled `pip` archive. Two of its five files change only an import path. Source is in the bundle |
+| #253 fortanix-sgx-abi, MPL-2.0 | Absent. It is used only for Intel SGX targets |
 
-Four first attempts failed because of the local environment, not the code. Three command launchers were missing, and the shell had set `NODE_ENV=production`. All passed when run correctly. Codex's earlier Linux run had two failures because the container had no Git. **Hosted CI has not run on this commit.**
+**How presence was settled**
+
+- **Rust.** `pydantic-core` was rebuilt with the producer's container digest, compiler, flags and tools, as recorded in the public build log. The library and its bundled `libgcc` equal the shipped files. A second build kept debug information. It has the same 4,742 functions by size, and 4,719 have identical instructions. It traces 98% of the machine code to source files. The 25 crates without traceable code may still supply types, macros or data, so count them as present.
+- **Node.js.** Symbols, reported versions, build settings and built-in modules of the shipped program.
+- **Web files.** Folders, the bundler's module record and a text search of every web file. Five packages without a folder turned out to be inlined.
+- **Alpine and pip.** Package databases and file lists of every image layer. All 463 files hidden in lower layers of each image belong to recorded packages.
+
+**Licences of the 244.** Each record names its component in the shipped notices. No recorded licence conflicts with what upstream declares. For 225 records, the component's own upstream licence text was found in the notices. The other 19 had no separate upstream text to compare. One of them, #332 `vex-sdk`, has only a licence name in the notices. It is absent from both images.
+
+These are technical findings. **No part of the inventory has received professional legal clearance.**
+
+### New finding: code inside BusyBox
+
+Alpine links `utmps` 0.1.3.4 and `skalibs` 2.16.0.0 into `/bin/busybox`. Its package database does not say so, and the original inventory missed it. Both use the ISC licence. Their notices are now in both images and their source is in the private bundle. The gate lists this as an open finding on records 10 and 44, so it is stricter than before.
+
+## Corresponding source and recipient test
+
+A clean container with no internet access fetched the private source bundle by link, checked it against the published checksum and verified all 327 files. It then rebuilt 13 Alpine source packages, including both versions of BusyBox, with Alpine's own signed build tools.
+
+| Result against the image | Packages |
+| --- | --- |
+| All files identical | xz, gdbm, libnsl, pax-utils, ca-certificates, BusyBox r9 and r13 |
+| Same machine code. Only a build ID, debug link or build date differs | readline, keyutils, apk-tools, e2fsprogs, gettext, musl |
+| Same files, except five account and host files that later steps change | alpine-baselayout |
+
+BusyBox must be built with its tests, because Alpine's test step produces the final program. Without them the program differs from the shipped one. Four network tests and one timezone test failed for both versions in the isolated container, so the test run was set to continue past failures. The resulting programs still equal the shipped files.
+
+Fourteen rebuilt binary packages were then installed in a copy of the rc3 local product. BusyBox and musl itself were not replaced. The new libraries loaded and the product passed its health check.
+
+The bundle now has 344 members, including the `utmps` and `skalibs` sources and the compiler scripts described below. SHA-256 `358c677ae4bb812d62b0acfe65e65243d3cbec1ae14d1272666f563257be3dad`. It is private review material. **No public location or source offer exists.** Alpine's GCC packages were not rebuilt.
+
+## Toolchain provenance
+
+Wheel tools name a bundled library after the first eight digits of its original checksum. That identifies all three GCC files.
+
+| Library | Origin |
+| --- | --- |
+| `libgcc_s` in pydantic-core | GCC 12.4.0 from the producer's container `sha256:3f1010eb…`. Copied by maturin 1.16.0 with patchelf 0.19.3.0. The repair step was repeated with an identical result |
+| `libgcc_s` and `libstdc++` in greenlet | Alpine 3.22 packages 14.2.0-r6. Copied by auditwheel 6.8.2, according to the wheel's own record |
+
+GCC 12.4.0 was then rebuilt offline in the producer's container from the checksummed sources, pinned musl-cross-make revision and recorded settings. All 166 files in the target library folder, including `libgcc_s.so.1`, equal the producer's. The shipped file can therefore be traced from GCC source to the wheel. The bundle holds the GCC source, patches and scripts. The other toolchain sources (binutils, GMP, MPFR, MPC, musl 1.2.5 and kernel headers) are pinned by checksum but not included. The greenlet libraries were matched to Alpine's published packages and were not rebuilt.
+
+BuildKit still marks resolved dependencies as incomplete, and the local builder has no signed identity.
+
+## Startup and Windows failures
+
+**Demo start.** The images shipped no Python bytecode, so each start recompiled every Python module it imported. At 0.1 CPU and under load, this could exceed the supervisor's own 40-second limit. One earlier run exited before it was ready and a retry took 68 seconds. No log of the failed run was kept, so this cause is inferred. Render itself [allows 15 minutes](https://render.com/docs/health-checks) for a deploy to become healthy, so the 40-second limit was ours. rc4 ships bytecode and allows 180 seconds.
+
+| Seconds to ready at 0.1 CPU and 512 MB | rc3 | rc4 |
+| --- | --- | --- |
+| Laptop, no builds, four alternating runs each | 21, 22, 24, 30 | 13, 14, 15, 17 |
+| Laptop during other builds | 50, 68 and one early exit | 35, 39, 65 |
+| GitHub runner, same image inputs as rc4 | Not measured | 10 |
+
+Bytecode makes the start faster, but a loaded machine can still take over a minute. The longer limit is what prevents the early exit.
+
+**Windows test.** `test_stream_read_failure_after_valid_events_never_yields_a_seal` failed once under load. It allowed five seconds for a new process. With 48 busy processes and eight runs at once, 8 of 40 runs timed out. Normal runs timed out the same way. No interrupted stream was sealed in any of 65 runs, and the code has no path that could seal one. This is a slow-machine effect, not a product fault. Nineteen calls that do not test deadlines now allow 30 seconds. The full suite then passed on Windows during two heavy builds.
 
 ## Render readiness
 
-[render.yaml](../render.yaml) is valid against Render's current schema. With 512 MB and 0.1 CPU, the limits [Render lists for its free plan](https://render.com/docs/compute-plans), the demo answered after 30 seconds and used 87 MB. The supervisor allows its internal API 40 seconds to start, so a slower host could miss that limit. This was a simulation on a laptop, not a hosted test.
+[release/acceptance.py](../release/acceptance.py) automates the read-only checks in the [Render guide](launch/render.md). The container workflow runs it through a local HTTPS edge at 0.1 CPU and 512 MB on every push. All checks passed for rc3, rc4 and the GitHub build. They cover the certificate, read-only page, notices, synthetic history, sample, denied writes and uploads, foreign origins, hidden backend and private data. Tests confirm the script reports injected faults.
+
+[render.yaml](../render.yaml) is valid against Render's schema as downloaded on 23 December. **This is staging evidence, not a hosted result.** Real TLS, routing, build limits and wake-up time can only be checked after an approved deployment. Use the Render guide's remaining manual checks then.
+
+## Tests
+
+| Check | Result |
+| --- | --- |
+| GitHub checks on [f0118c2](https://github.com/Ankit-builds1/agentproof-ai/commit/f0118c2fee46e1a3548d35bedb7b0ce33ad06f5f), the commit before this report | All seven passed ([quality](https://github.com/Ankit-builds1/agentproof-ai/actions/runs/51266809690), [containers](https://github.com/Ankit-builds1/agentproof-ai/actions/runs/51266809688)) |
+| Python | 279 passed and 8 skipped on Windows. Two need symlink rights and six need OpenSSL. All 287 passed on GitHub's Linux runner |
+| Image scans of rc4 and the GitHub build | No known vulnerabilities or secrets. The local scan used the database of 22 December |
+| Alpine security feed | No installed package is older than a listed fix, where the feed covers it |
+| Secret scan of new commits | No leaks |
+
+One push failed the container check because of a misspelled bytecode setting. The next commit fixed it.
 
 ## Preservation
 
-The original manifest lists 14,417 files and was not edited or regenerated. Its SHA-256 is still `f6d499afe930bd52e2be1f85c920f13f0e83cebfb81de047a6e1550e5d3be61c`. Every file was hashed again and compared with it.
-
-| Result | Files |
-| --- | ---: |
-| Unchanged | 14,409 |
-| Changed | 8 |
-| Missing | 0 |
-
-The eight changed files are tracked source files that this milestone edited on purpose. Their earlier versions remain in Git at `d589eef`.
-
-- `docs/licensing.md`
-- `frontend/next.config.ts`
-- `release/closure.py`
-- `release/compliance/REDISTRIBUTION.md`
-- `release/inside.py`
-- `release/notices.py`
-- `tests/unit/test_compliance.py`
-- `tests/unit/test_launch.py`
-
-The first version of this report said seven. It was measured before `docs/licensing.md` was edited. The historical images keep their original IDs.
-
-One mistake was made and corrected. Running `release.notices` replaced an archived notice bundle, because the command always writes to the same place. A byte-identical copy was restored and its original SHA-256 confirmed.
+The original manifest is unedited, with SHA-256 `f6d499afe930bd52e2be1f85c920f13f0e83cebfb81de047a6e1550e5d3be61c`. All 14,417 files are present. 14,402 are unchanged. The 15 that differ are tracked source files edited on purpose, and Git keeps their earlier versions.
 
 ## Exit criteria
 
 | Criterion | Status |
 | --- | --- |
-| Candidate provenance documented | Met for rc3, with the limits above |
-| Inclusion resolved or addressed | Partial. 32 uncertain records are treated as present, and 244 unflagged records have no individual review |
-| Production relinking supported by evidence | Not needed for rc3. Not done for earlier images |
-| Source obligations fulfilled | Partial. Two wheel toolchain gaps remain |
-| Source access established | Not met |
+| Candidate provenance documented | Met, with the limits above |
+| Inclusion resolved or addressed | Met for the 639 records |
+| Production relinking | Not needed. rc3 and rc4 contain no sharp or libvips. Open for earlier images |
+| Source obligations | Prepared and tested. A reviewer must confirm they are sufficient |
+| Source access for recipients | Tested privately. No public location |
 | Professional licensing review | **Missing** |
-| Engineering and security tests | Met locally. Hosted CI pending |
+| Engineering and security tests | Met |
 | All publication blockers resolved | Not met |
 
-## Next steps
+## What remains
 
-1. Owner approves pushing this branch so hosted CI can run.
-2. A qualified professional reviews the [brief](release/licensing-review-brief.md) and the private package.
-3. Resolve the findings, choose a source location and update the gate in a reviewed change.
-4. Start AP-12 with separate approval for each merge, tag, release, image and deployment.
+1. A qualified professional reviews the [brief](release/licensing-review-brief.md) and the private package.
+2. The owner chooses a public source location and offer, based on that review.
+3. The findings are resolved and the gate is updated in a reviewed change.
+4. AP-12 starts, with separate approval for each merge, tag, release, image and deployment.
