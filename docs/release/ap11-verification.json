@@ -1,0 +1,336 @@
+{
+ "schema": 1,
+ "date": "2026-12-23",
+ "status": {
+  "ap11": "PARTIAL",
+  "professional_licensing_review": "MISSING",
+  "publication": "BLOCKED",
+  "published": false
+ },
+ "note": "Technical evidence only. Not a licence clearance. Local images were never published.",
+ "rc4": {
+  "source_commit": "7b9406b582456fd83bbb7b38a2fc08a451ea1b58",
+  "images": {
+   "local": {
+    "index": "sha256:9b3f07a2a90400f542233d5f306dd745080286767bbe7aa187daa2833eb445a8",
+    "platform": "sha256:f7d8d2d02a56612f878ca82690f8140d38075bb4b54f38d18c374c33d360db78",
+    "config": "sha256:3ae650a70b8ddf7fe65e2f97856a44ecb575a95d9e79e05323199c159ee524dc",
+    "layers": 18,
+    "compressed_bytes": 95887359,
+    "attestation": "sha256:6aadaa6faf96561e287e3509f19e5744318b61f1d1c98bb472c2328466f0afd9",
+    "user": "10001:10001",
+    "files": 6941,
+    "versus_rc3": {
+     "added_bytecode": 1165,
+     "added_other": 3,
+     "removed": 3,
+     "changed": 58,
+     "same_packages": true
+    },
+    "scan": {
+     "packages": 79,
+     "vulnerabilities": 0,
+     "secrets": 0
+    }
+   },
+   "demo": {
+    "index": "sha256:2dcd17dfd9284d11a18e1e69641647f47badeef348f68cea8b8600fa9c342b18",
+    "platform": "sha256:cf16fbc452f0a8173711f3a72fac6b07455aa0af423b8a5821b12459b64f3a0d",
+    "config": "sha256:5f9ac6ca4301dd0a876564a7767a010fb50e1a4c58e759de0ed471c2ddb35373",
+    "layers": 17,
+    "compressed_bytes": 95708621,
+    "attestation": "sha256:7a6568ac7b7412c505b2a2021956694123ddad9f02db6abd30f6b4a207c5f29d",
+    "user": "10001:10001",
+    "files": 6853,
+    "versus_rc3": {
+     "added_bytecode": 1128,
+     "added_other": 2,
+     "removed": 2,
+     "changed": 45,
+     "same_packages": true
+    },
+    "scan": {
+     "packages": 78,
+     "vulnerabilities": 0,
+     "secrets": 0
+    }
+   }
+  }
+ },
+ "components": {
+  "records": 639,
+  "all": {
+   "verified-present": 360,
+   "build-only": 32,
+   "verified-absent": 222,
+   "compiled-input": 25
+  },
+  "not_individually_assessed_before": {
+   "verified-present": 181,
+   "compiled-input": 16,
+   "build-only": 7,
+   "verified-absent": 40
+  },
+  "uncertain_before": {
+   "verified-absent": 7,
+   "verified-present": 15,
+   "compiled-input": 9,
+   "build-only": 1
+  },
+  "licence_text": {
+   "found_in_notices": 225,
+   "no_upstream_text_to_compare": 19
+  }
+ },
+ "pydantic_core": {
+  "files": {
+   "_pydantic_core.cpython-312-x86_64-linux-musl.so": {
+    "rebuilt_sha256": "1fcb9a8aaeccbebeffef3ad244e1a6df0efa391a3ff2033f371090e087a6aaf4",
+    "equals_rc4_file": true
+   },
+   "libgcc_s-f685abf1.so.1": {
+    "rebuilt_sha256": "91a43de5877248a317d14faa35490ef474a1b33a83e235b52fb1eabf7108108e",
+    "equals_rc4_file": true
+   }
+  },
+  "functions": 4742,
+  "same_sizes": true,
+  "identical_instruction_streams": 4719,
+  "code_bytes": 3905072,
+  "attributed_code_bytes": 3832162
+ },
+ "gcc_12_4_0_rebuild": {
+  "container": "sha256:3f1010eb (prefix)",
+  "libgcc_s_sha256": "f685abf10f5e598c5fe7869915bfe476984bb73bee0fbf11a9c2bbb4ebd8a32e",
+  "equals_producer_file": true,
+  "library_files_identical": 166,
+  "library_files_different": 0
+ },
+ "source_bundle": {
+  "sha256": "358c677ae4bb812d62b0acfe65e65243d3cbec1ae14d1272666f563257be3dad",
+  "members": 344,
+  "public_location": null,
+  "rebuilt_package_files": {
+   "runtime_alpine-baselayout/alpine-baselayout": {
+    "identical": 9
+   },
+   "runtime_alpine-baselayout/alpine-baselayout-data": {
+    "identical": 9,
+    "differs": 5
+   },
+   "runtime_busybox/busybox": {
+    "identical": 7
+   },
+   "runtime_busybox/ssl_client": {
+    "identical": 1
+   },
+   "runtime_gdbm/gdbm": {
+    "identical": 2
+   },
+   "runtime_musl/musl": {
+    "same_code": 1
+   },
+   "runtime_musl/musl-utils": {
+    "identical": 2,
+    "same_code": 3
+   },
+   "superseded_busybox/busybox": {
+    "identical": 7
+   },
+   "superseded_busybox/ssl_client": {
+    "identical": 1
+   },
+   "runtime_apk-tools/apk-tools": {
+    "same_code": 1
+   },
+   "runtime_apk-tools/libapk": {
+    "same_code": 1
+   },
+   "runtime_ca-certificates/ca-certificates": {
+    "identical": 123
+   },
+   "runtime_ca-certificates/ca-certificates-bundle": {
+    "identical": 1
+   },
+   "runtime_e2fsprogs/libcom_err": {
+    "same_code": 1
+   },
+   "runtime_gettext/libintl": {
+    "same_code": 1
+   },
+   "runtime_keyutils/keyutils-libs": {
+    "same_code": 1
+   },
+   "runtime_libnsl/libnsl": {
+    "identical": 1
+   },
+   "runtime_pax-utils/scanelf": {
+    "identical": 1
+   },
+   "runtime_readline/readline": {
+    "identical": 1,
+    "same_code": 1
+   },
+   "runtime_xz/xz-libs": {
+    "identical": 1
+   }
+  }
+ },
+ "startup_seconds_at_0_1_cpu": {
+  "alternating_no_builds": {
+   "rc3": [
+    29.6,
+    21.0,
+    23.5,
+    22.4
+   ],
+   "rc4": [
+    16.8,
+    14.0,
+    14.7,
+    12.8
+   ]
+  },
+  "during_builds": {
+   "rc3": [
+    50.3
+   ],
+   "rc4": [
+    39.0,
+    35.2,
+    65.1
+   ]
+  },
+  "earlier_codex_runs_rc3": {
+   "ready": 68.45,
+   "exited_early": 1
+  }
+ },
+ "staged_https_acceptance": {
+  "rc3": {
+   "certificate": true,
+   "read_only_page": true,
+   "notices": true,
+   "synthetic_history": true,
+   "sample": true,
+   "writes_denied": true,
+   "report_denied": true,
+   "foreign_origin_denied": true,
+   "backend_hidden": true,
+   "no_private_data": true,
+   "history_unchanged": true,
+   "warm_probe_under_5s": true,
+   "seconds_to_ready": 50.3,
+   "slowest_warm_probe": 0.2,
+   "assets_checked": 11
+  },
+  "rc4": {
+   "certificate": true,
+   "read_only_page": true,
+   "notices": true,
+   "synthetic_history": true,
+   "sample": true,
+   "writes_denied": true,
+   "report_denied": true,
+   "foreign_origin_denied": true,
+   "backend_hidden": true,
+   "no_private_data": true,
+   "history_unchanged": true,
+   "warm_probe_under_5s": true,
+   "seconds_to_ready": 65.1,
+   "slowest_warm_probe": 0.69,
+   "assets_checked": 11
+  }
+ },
+ "windows_load_test": {
+  "quiet / read failure": {
+   "runs": 10,
+   "outcomes": {
+    "invalid_stream": 10
+   },
+   "sealed": 0,
+   "seconds": [
+    0.5,
+    0.64
+   ]
+  },
+  "quiet / normal": {
+   "runs": 10,
+   "outcomes": {
+    "completed": 10
+   },
+   "sealed": 10,
+   "seconds": [
+    0.53,
+    0.66
+   ]
+  },
+  "24 busy processes / read failure": {
+   "runs": 15,
+   "outcomes": {
+    "invalid_stream": 15
+   },
+   "sealed": 0,
+   "seconds": [
+    0.7,
+    1.06
+   ]
+  },
+  "24 busy processes / normal": {
+   "runs": 15,
+   "outcomes": {
+    "completed": 15
+   },
+   "sealed": 15,
+   "seconds": [
+    1.38,
+    3.39
+   ]
+  },
+  "48 busy, 8 at once / read failure": {
+   "runs": 40,
+   "outcomes": {
+    "timed_out": 8,
+    "invalid_stream": 32
+   },
+   "sealed": 0,
+   "seconds": [
+    2.67,
+    5.19
+   ]
+  },
+  "48 busy, 8 at once / normal": {
+   "runs": 40,
+   "outcomes": {
+    "timed_out": 4,
+    "completed": 36
+   },
+   "sealed": 36,
+   "seconds": [
+    3.3,
+    5.08
+   ]
+  }
+ },
+ "preservation": {
+  "files": 14417,
+  "missing": 0,
+  "changed_tracked_sources": [
+   "Dockerfile",
+   "docs/launch/render.md",
+   "docs/licensing.md",
+   "frontend/next.config.ts",
+   "release/closure.py",
+   "release/compliance/OS-NOTICES.txt",
+   "release/compliance/REDISTRIBUTION.md",
+   "release/inside.py",
+   "release/notices.py",
+   "release/start.py",
+   "release/verify.py",
+   "tests/integration/test_ap02_execution.py",
+   "tests/unit/test_compliance.py",
+   "tests/unit/test_gate.py",
+   "tests/unit/test_launch.py"
+  ]
+ }
+}

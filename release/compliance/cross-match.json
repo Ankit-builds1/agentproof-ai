@@ -1,0 +1,9 @@
+{
+  "digest": "sha256:ecd1ad45eb5e09ef23da317f0814568fcf3c3c74583a6c730c7ed7f15532b65d",
+  "path": "usr/local/musl/x86_64-unknown-linux-musl/lib/libgcc_s.so.1",
+  "original": "f685abf10f5e598c5fe7869915bfe476984bb73bee0fbf11a9c2bbb4ebd8a32e",
+  "installed": {
+    "hash": "91a43de5877248a317d14faa35490ef474a1b33a83e235b52fb1eabf7108108e",
+    "text_sha256": "25ee21d06147990a448b90e37c203b0dc9a48c599705bc0db4386b2767a4fbe1"
+  }
+}

@@ -6,7 +6,7 @@
 
 ## Why this route
 
-The [container route](https://github.com/Ankit-builds1/agentproof-ai/blob/00abc55a98f568113d037ab4920e6fcc07732bfb/docs/release/AGENTPROOF-PUBLIC-DEMO-READINESS.md) makes Render download, store and run GPL-2.0 packages. Whether that counts as giving Render a copy is an [open legal question](https://github.com/Ankit-builds1/agentproof-ai/blob/00abc55a98f568113d037ab4920e6fcc07732bfb/docs/release/hosted-demo-assessment.md#open-legal-question). This route avoids it: Render receives finished page files and nothing else.
+The [container route](AGENTPROOF-PUBLIC-DEMO-READINESS.md) makes Render download, store and run GPL-2.0 packages. Whether that counts as giving Render a copy is an [open legal question](hosted-demo-assessment.md#open-legal-question). This route avoids it: Render receives finished page files and nothing else.
 
 | Point | Container route | Static route |
 | --- | --- | --- |
@@ -52,8 +52,6 @@ VERIFIED means tested on the finished files with a local file server and again o
 One difference from the server version: an unknown run address shows "Page not found".
 
 ## Checks before deployment
-
-These results come from the development branch `codex/static-demo`. The container acceptance and staged HTTPS tests mentioned here exist only there. The [README](../../README.md#recorded-results) has the results for this version.
 
 | Check | Result |
 | --- | --- |

@@ -1,0 +1,432 @@
+{
+ "schema": 1,
+ "date": "2026-12-23",
+ "status": "Technical assessment. Not legal clearance. Not deployed.",
+ "network_copyleft": {
+  "inventory_records": 639,
+  "sbom_components": 79,
+  "matches": 0
+ },
+ "copyleft_in_server_image": [
+  {
+   "record": 5,
+   "name": "alpine-baselayout",
+   "version": "3.8.0-r0",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 6,
+   "name": "alpine-baselayout-data",
+   "version": "3.8.0-r0",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 9,
+   "name": "apk-tools",
+   "version": "3.0.12-r0",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 10,
+   "name": "busybox",
+   "version": "1.38.0-r13",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 11,
+   "name": "busybox-binsh",
+   "version": "1.38.0-r13",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 12,
+   "name": "ca-certificates",
+   "version": "20261020-r0",
+   "license": "MPL-2.0 AND MIT",
+   "loaded_while_running": false
+  },
+  {
+   "record": 13,
+   "name": "ca-certificates-bundle",
+   "version": "20261020-r0",
+   "license": "MPL-2.0 AND MIT",
+   "loaded_while_running": false
+  },
+  {
+   "record": 14,
+   "name": "gdbm",
+   "version": "1.26-r0",
+   "license": "GPL-3.0-or-later",
+   "loaded_while_running": false
+  },
+  {
+   "record": 15,
+   "name": "keyutils-libs",
+   "version": "1.6.3-r4",
+   "license": "GPL-2.0-or-later AND LGPL-2.0-or-later",
+   "loaded_while_running": false
+  },
+  {
+   "record": 18,
+   "name": "libapk",
+   "version": "3.0.12-r0",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 20,
+   "name": "libcom_err",
+   "version": "1.47.4-r0",
+   "license": "GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT",
+   "loaded_while_running": false
+  },
+  {
+   "record": 23,
+   "name": "libgcc",
+   "version": "15.2.0-r9",
+   "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+   "loaded_while_running": true
+  },
+  {
+   "record": 24,
+   "name": "libintl",
+   "version": "1.0-r0",
+   "license": "LGPL-2.1-or-later",
+   "loaded_while_running": false
+  },
+  {
+   "record": 26,
+   "name": "libnsl",
+   "version": "2.0.1-r2",
+   "license": "LGPL-2.0-or-later",
+   "loaded_while_running": false
+  },
+  {
+   "record": 29,
+   "name": "libstdc++",
+   "version": "15.2.0-r9",
+   "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+   "loaded_while_running": true
+  },
+  {
+   "record": 35,
+   "name": "musl-utils",
+   "version": "1.2.6-r7",
+   "license": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+   "loaded_while_running": false
+  },
+  {
+   "record": 37,
+   "name": "readline",
+   "version": "8.3.3-r1",
+   "license": "GPL-3.0-or-later",
+   "loaded_while_running": false
+  },
+  {
+   "record": 38,
+   "name": "scanelf",
+   "version": "1.3.11-r0",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 40,
+   "name": "ssl_client",
+   "version": "1.38.0-r13",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 42,
+   "name": "xz-libs",
+   "version": "5.8.5-r0",
+   "license": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+   "loaded_while_running": true
+  },
+  {
+   "record": 44,
+   "name": "busybox",
+   "version": "1.38.0-r9",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 45,
+   "name": "busybox-binsh",
+   "version": "1.38.0-r9",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 48,
+   "name": "ssl_client",
+   "version": "1.38.0-r9",
+   "license": "GPL-2.0-only",
+   "loaded_while_running": false
+  },
+  {
+   "record": 80,
+   "name": "certifi",
+   "version": "2024.8.30",
+   "license": "MPL-2.0",
+   "loaded_while_running": false
+  },
+  {
+   "record": 112,
+   "name": "libgcc_s",
+   "version": "12.4.0",
+   "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+   "loaded_while_running": true
+  },
+  {
+   "record": 113,
+   "name": "libgcc_s",
+   "version": "14.2.0-r6",
+   "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+   "loaded_while_running": false
+  },
+  {
+   "record": 114,
+   "name": "libstdc++",
+   "version": "14.2.0-r6",
+   "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+   "loaded_while_running": false
+  }
+ ],
+ "copyleft_in_browser_files": [],
+ "copyleft_used_only_while_building": [
+  "@img/sharp-libvips-linuxmusl-x64 1.3.5 (LGPL-3.0-or-later)",
+  "lightningcss 1.33.0 (MPL-2.0)",
+  "axe-core 4.14.1 (MPL-2.0)"
+ ],
+ "browser": {
+  "packages": [
+   "@fontsource-variable/jetbrains-mono",
+   "@fontsource-variable/manrope",
+   "@radix-ui/react-compose-refs",
+   "@radix-ui/react-context",
+   "@radix-ui/react-dialog",
+   "@radix-ui/react-dismissable-layer",
+   "@radix-ui/react-focus-guards",
+   "@radix-ui/react-focus-scope",
+   "@radix-ui/react-id",
+   "@radix-ui/react-portal",
+   "@radix-ui/react-presence",
+   "@radix-ui/react-primitive",
+   "@radix-ui/react-slot",
+   "@radix-ui/react-use-callback-ref",
+   "@radix-ui/react-use-controllable-state",
+   "@radix-ui/react-use-effect-event",
+   "@radix-ui/react-use-layout-effect",
+   "@radix-ui/utils",
+   "@swc/helpers",
+   "get-nonce",
+   "lucide-react",
+   "next",
+   "path-to-regexp",
+   "process",
+   "react",
+   "react-dom",
+   "react-remove-scroll",
+   "react-remove-scroll-bar",
+   "react-server-dom-webpack",
+   "react-style-singleton",
+   "scheduler",
+   "tslib",
+   "use-callback-ref",
+   "use-sidecar"
+  ],
+  "embedded_without_notice_in_rc4": [
+   "core-js 3.38.1 (MIT)",
+   "whatwg-fetch 3.0.0 (MIT)",
+   "object-assign 4.1.1 (MIT)",
+   "mitt 1.1.3 (MIT)",
+   "htmlescape 0527ca7 (MIT)",
+   "quicklink 453a661 (Apache-2.0)",
+   "escape-string-regexp unversioned (MIT)",
+   "modern-normalize unversioned (MIT)"
+  ],
+  "files_identical_in_rc4_and_corrected_build": 48,
+  "files": {
+   ".next/static/PzZ9a9gIw-LomwHhHXLDF/_buildManifest.js": "4fb8e7ce67063b160a25b15974eb9950b999a42f83d30d974be759a1cdfa6818",
+   ".next/static/PzZ9a9gIw-LomwHhHXLDF/_ssgManifest.js": "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
+   ".next/static/chunks/418-9ce3ab3274c05c9a.js": "2789b222942cbf4dcdef131ecd29cbd3cab5e53bc97f7be7b52c203644c775a9",
+   ".next/static/chunks/4bd1b696-1cc0061d8db089f3.js": "1d9b47e9af51c30baf79009644571d511db19b3c9f78ded3570ebcb4300163a9",
+   ".next/static/chunks/690-c9d61685f4af0394.js": "177b1905cfa49898367bb06a8ceca3106ec9d5bcf4f1a5718cdb0615fcb75bbf",
+   ".next/static/chunks/768-8aa79736798fa29c.js": "2e19af5c84c157527dbd721f6d7dfecf0bf9a2178e1c0fd7a5d9e987e9ac3b52",
+   ".next/static/chunks/794-52f4e7b385e5f54d.js": "49d30bfe301fb3722c35852a842ea428ff3f44577f53223e5747ef01e7ea8266",
+   ".next/static/chunks/app/_global-error/page-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/app/_not-found/page-59082a133c1d1efd.js": "8c849b55b44d9f87ce12171d02cc6b8a900485652490b9a5fff85ac441602f49",
+   ".next/static/chunks/app/api/connection/route-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/app/api/reports/[action]/route-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/app/api/runs/[id]/evidence/route-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/app/api/runs/[id]/report/route-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/app/api/runs/[id]/route-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/app/api/runs/route-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/app/api/sample/route-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/app/compare/page-96486ca6dd3bf650.js": "fcb7baeeb72a9a465a5d916b24bf448bb6327d5e5dea175a68831dd997762d5f",
+   ".next/static/chunks/app/connection/page-275fc5dd2384c3fd.js": "ce3cd00a5aafe9f7b216bc570f9c59432abc791b8964fc5f3e116866008c3e3b",
+   ".next/static/chunks/app/layout-40d6ccf7f31a845f.js": "858ec16f48d8e3a5f36f9844af9eb998d152264e341ff1514d50f5a2d02ef1a2",
+   ".next/static/chunks/app/page-1e26cf02af5e1572.js": "ffe5b8fa2a2ed2f1390e78f069bbe856a9872813a0c7f5064c845a984df48247",
+   ".next/static/chunks/app/reports/page-9d3f1c4aa35250b8.js": "dc568707bf055c0ba40ca280afe46c91e7eb864832d59346e7867e3f7455c1b3",
+   ".next/static/chunks/app/runs/[id]/page-1e527e2e0cd302ac.js": "4b25632857b6228cc0aedd3d4b9460304b9c77ed751f304864812357e7547663",
+   ".next/static/chunks/app/runs/page-78ac7bef952032ac.js": "58fdc14bfe615ad6b96307c4bf2a00ac8d38b96dfda3651fcf2b7703fe27d578",
+   ".next/static/chunks/app/trace/page-bb74b4e1407fcf9c.js": "45eac8b689fd7fd57730380292f46ecd3d4e7273c5581d7bbf6789d911e15d82",
+   ".next/static/chunks/framework-ea4f97ca039bd777.js": "61b92d4a1510be156591a4f12a6b5bcf70f338cf5f8db1d50e2be1305b6b761d",
+   ".next/static/chunks/main-app-97fd3e461bae7290.js": "0903de9daf4d9924469ace0792e2ecb9c5150fe57f03779272ba5398f37c58a5",
+   ".next/static/chunks/main-fafe82ace65eb875.js": "118e378dfe34ead3699ad7617eb81494a1bbacf49da46679601ee3683ab295b4",
+   ".next/static/chunks/next/dist/client/components/builtin/app-error-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/next/dist/client/components/builtin/forbidden-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/next/dist/client/components/builtin/global-error-91fbd11a3010fe97.js": "506f8ddc8ddc97bdea6c3772384dfeefa457ddab40ec20c683be636282aea9df",
+   ".next/static/chunks/next/dist/client/components/builtin/not-found-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/next/dist/client/components/builtin/unauthorized-00ba2c9f12153552.js": "67660dab867902b297b8a62ae18a52f2de5f62ba7fbca40d38eb71e5d97021bb",
+   ".next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+   ".next/static/chunks/webpack-9bd7201a6340ad27.js": "1b8994c53e7e54eba404ae40b2c4ba4846aefbf5db5149573bf4d83b7958e700",
+   ".next/static/css/1b16d3785efca9ff.css": "6784a2ccc723cc4ab5ac4b33c104ec21d95bfe931ffe63b882f8a14541a1cb8a",
+   ".next/static/css/7775f23e2fbbc45a.css": "0a676038eb391c72fce862e2024d32687396ff9aa5481dca7ea913c4337a1025",
+   ".next/static/css/9b15356af81d73e1.css": "46ddb4ce4706f606ae6b7485d169676852c1137d0498a496efbdafbc5e4ffe61",
+   ".next/static/css/e5e5b0f2d4610cc5.css": "c2f7ad1eb6eb4eb96d31b737a12e2d16487eac8aba58ae6389080ecc6a14d72e",
+   ".next/static/media/jetbrains-mono-cyrillic-ext-wght-normal.0d2c2f66.woff2": "593ccd6fe36e299e151aeae4521be9bfe83ac487d96d7cdb44f50be4a04041c7",
+   ".next/static/media/jetbrains-mono-cyrillic-wght-normal.23645aad.woff2": "d274604c40757f98f07df623a8b8fb5194508a6fa4f5413a7a107f09e3b7452a",
+   ".next/static/media/jetbrains-mono-greek-wght-normal.c6c31cb1.woff2": "ee863198077f3093ffa81c072581cc4bd608a04e60a8a9c0b846396ce4f14109",
+   ".next/static/media/jetbrains-mono-latin-ext-wght-normal.9c9751ca.woff2": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e",
+   ".next/static/media/jetbrains-mono-latin-wght-normal.a865edea.woff2": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+   ".next/static/media/jetbrains-mono-vietnamese-wght-normal.93fc40a8.woff2": "2288795da89dd97e648954b96e22b4501bd85dfc453264460b252f888b582ca2",
+   ".next/static/media/manrope-cyrillic-ext-wght-normal.d4955eca.woff2": "3c09135e88bbfcd848e99be137710afbb615a8d9a73c5c48e6cb0245a162af1d",
+   ".next/static/media/manrope-cyrillic-wght-normal.f8afd6a9.woff2": "447c49583b1b735cc6f566151db1d24354cec41076c55dd98455cfbde9e806c1",
+   ".next/static/media/manrope-greek-wght-normal.ebb9a43e.woff2": "e507c109c31789b33994646b457ee288639324516357250607c9b1398186e069",
+   ".next/static/media/manrope-latin-ext-wght-normal.0f19eb8b.woff2": "2f7335119075b2079f1d882530bbc18728461612bf90743203d73a74a48f4d9b",
+   ".next/static/media/manrope-latin-wght-normal.675812cc.woff2": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e",
+   ".next/static/media/manrope-vietnamese-wght-normal.17680625.woff2": "dbf64d973b3987844df30992c93f47d24ac8935ee8c9b1e320942aeb1b367703",
+   "public/layers.svg": "a3890d99cc239639b8549c3ff4196096b726f106456bde854a4b36de4a5b2d8a",
+   "public/third-party-notices.txt": "3cf95148e9920eda48c53d8e0e0bfe82183ccbd8bc5553e7990405eb6d2aab9e"
+  }
+ },
+ "probe": {
+  "rc4": {
+   "image": "sha256:2dcd17dfd9284d11a18e1e69641647f47badeef348f68cea8b8600fa9c342b18",
+   "image_paths_tried_as_urls": 24018,
+   "responses": {
+    "404": 23966,
+    "200": 52
+   },
+   "files_outside_static_or_public": [],
+   "write_attempts": 810,
+   "write_responses": {
+    "POST 405": 126,
+    "POST 400": 9,
+    "PUT 405": 135,
+    "PATCH 405": 135,
+    "DELETE 405": 135,
+    "OPTIONS 405": 81,
+    "OPTIONS 204": 54,
+    "TRACE 500": 135
+   },
+   "database_unchanged": true,
+   "filesystem_changes": [],
+   "user": "uid=10001 gid=10001 groups=10001",
+   "environment_names": [
+    "AGENTPROOF_MODE",
+    "GPG_KEY",
+    "HOME",
+    "HOSTNAME",
+    "LANG",
+    "NEXT_TELEMETRY_DISABLED",
+    "NODE_ENV",
+    "PATH",
+    "PORT",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONUNBUFFERED",
+    "PYTHON_SHA256",
+    "PYTHON_VERSION",
+    "RENDER",
+    "RENDER_EXTERNAL_HOSTNAME"
+   ],
+   "served_notice_sha256": "d7a25375f58034d8a625a6bbf4078419ca394e4d0787ab8e0173e13f033f04cd"
+  },
+  "rc5": {
+   "image": "sha256:5199c4aa32a44714546032a842d92330932b9da957dab439bea81e1de867d8d4",
+   "image_paths_tried_as_urls": 24018,
+   "responses": {
+    "404": 23966,
+    "200": 52
+   },
+   "files_outside_static_or_public": [],
+   "write_attempts": 810,
+   "write_responses": {
+    "POST 405": 126,
+    "POST 400": 9,
+    "PUT 405": 135,
+    "PATCH 405": 135,
+    "DELETE 405": 135,
+    "OPTIONS 405": 81,
+    "OPTIONS 204": 54,
+    "TRACE 500": 135
+   },
+   "database_unchanged": true,
+   "filesystem_changes": [],
+   "user": "uid=10001 gid=10001 groups=10001",
+   "environment_names": [
+    "AGENTPROOF_MODE",
+    "GPG_KEY",
+    "HOME",
+    "HOSTNAME",
+    "LANG",
+    "NEXT_TELEMETRY_DISABLED",
+    "NODE_ENV",
+    "PATH",
+    "PORT",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONUNBUFFERED",
+    "PYTHON_SHA256",
+    "PYTHON_VERSION",
+    "RENDER",
+    "RENDER_EXTERNAL_HOSTNAME"
+   ],
+   "served_notice_sha256": "3cf95148e9920eda48c53d8e0e0bfe82183ccbd8bc5553e7990405eb6d2aab9e"
+  }
+ },
+ "corrected_build": {
+  "commit": "b2fc8474c055ccbd847e99fafe227ef4855fc5fe",
+  "index": "sha256:5199c4aa32a44714546032a842d92330932b9da957dab439bea81e1de867d8d4",
+  "platform": "sha256:c086bf06a582107281348116a55936224acef9b29018660f153a061f14eac4e7",
+  "config": "sha256:9f1c44e97015dfbde5d470b39988e0647594898a0910935360da8abcbb6fb1ad",
+  "layers": 17,
+  "compressed_bytes": 95710487,
+  "attestation": "sha256:29b577c42d9eb825b97bbff261090d397cbfc3bc605df3336f42a9a0b998f90d",
+  "user": "10001:10001",
+  "files": 6853,
+  "image_inputs_changed_from_rc4": [
+   "frontend/public/third-party-notices.txt"
+  ],
+  "scan": {
+   "packages": 78,
+   "vulnerabilities": 0,
+   "secrets": 0
+  },
+  "staged_https": {
+   "certificate": true,
+   "read_only_page": true,
+   "notices": true,
+   "synthetic_history": true,
+   "sample": true,
+   "writes_denied": true,
+   "report_denied": true,
+   "foreign_origin_denied": true,
+   "backend_hidden": true,
+   "no_private_data": true,
+   "history_unchanged": true,
+   "warm_probe_under_5s": true,
+   "seconds_to_ready": 13.5,
+   "slowest_warm_probe": 0.31,
+   "assets_checked": 11
+  },
+  "sbom_sha256": "99ee6c6628939383307fc4ea05993ebc054bcf94eab2b7259a58bd66c741cae9",
+  "provenance_sha256": "9bd99a1881675e8b5990319f94406efa8e2c12fa5199a60c20f0316bd9dc5551"
+ }
+}

@@ -1,0 +1,68 @@
+{
+  "feeds": {
+    "main": {
+      "url": "https://secdb.alpinelinux.org/v3.25/main.json",
+      "sha256": "c83ed1b8ba77929186192d7c95c5542ee2577af5c1aa2ee8da8531c0ec84a112",
+      "origins": 306
+    },
+    "community": {
+      "url": "https://secdb.alpinelinux.org/v3.25/community.json",
+      "sha256": "280340e2417a44b44f6bb9b4c5fed09243d0aa5d648e72844d3bb45c73deed5a",
+      "origins": 526
+    }
+  },
+  "images": {
+    "local": {
+      "image": "sha256:6f51f9eb3bab3e1bee221bf353d1fcc24545fffccae62b8e14ed42daff3e57be",
+      "source_packages": 28,
+      "packages_with_advisories": 24,
+      "comparisons": 237,
+      "zero_thresholds": 7,
+      "below_fix": [],
+      "no_records": [
+        ".python-rundeps",
+        "alpine-baselayout",
+        "alpine-baselayout-data",
+        "alpine-keys",
+        "alpine-release",
+        "ca-certificates",
+        "ca-certificates-bundle",
+        "gdbm",
+        "keyutils-libs",
+        "krb5-conf",
+        "libffi",
+        "libnsl",
+        "libverto",
+        "readline",
+        "scanelf",
+        "tzdata"
+      ]
+    },
+    "demo": {
+      "image": "sha256:d2db50de0c6c833414e3a9ab43fb7739a7ce12083d2bf362840c3b76fb9c24a5",
+      "source_packages": 28,
+      "packages_with_advisories": 24,
+      "comparisons": 237,
+      "zero_thresholds": 7,
+      "below_fix": [],
+      "no_records": [
+        ".python-rundeps",
+        "alpine-baselayout",
+        "alpine-baselayout-data",
+        "alpine-keys",
+        "alpine-release",
+        "ca-certificates",
+        "ca-certificates-bundle",
+        "gdbm",
+        "keyutils-libs",
+        "krb5-conf",
+        "libffi",
+        "libnsl",
+        "libverto",
+        "readline",
+        "scanelf",
+        "tzdata"
+      ]
+    }
+  }
+}

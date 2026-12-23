@@ -381,7 +381,7 @@ uv run --locked python -m ci.reproduce
 
 `ci.reproduce` runs both agents, replays the blocked one, checks that an edited copy is refused and compares every digest with the reviewed values.
 
-On the Windows 11 test computer the full Python suite gave 279 passed and 2 skipped, because both need permission to create symbolic links. Linux runs all 281.
+On the Windows 11 test computer the full Python suite gave 307 passed and 9 skipped. Seven skipped tests need OpenSSL and two need permission to create symbolic links. Linux runs all 316.
 
 Run these from `frontend/`, with Node.js 24.14.0. Keep ports 3210 and 8210 free for the browser tests.
 
@@ -402,8 +402,8 @@ These suites were run on this version on 23 December 2026, before it was merged 
 
 | Check | Result |
 | --- | --- |
-| Python tests on Linux | 281 passed |
-| The same Python tests on Windows 11 | 279 passed, 2 skipped |
+| Python tests on Linux | 316 passed |
+| The same Python tests on Windows 11 | 307 passed, 9 skipped |
 | Dashboard unit and component tests (Vitest) | 141 passed |
 | Browser tests, local product | 10 passed |
 | Browser tests, static files | 7 passed |
@@ -453,11 +453,11 @@ Original code and documentation are under the [Apache License 2.0](LICENSE). Thi
 | Resource | Contents |
 | --- | --- |
 | [Licences page](https://agentproof-demo.onrender.com/licences/) and [full notices](frontend/public/third-party-notices.txt) | Every component in the browser files, with complete licence texts |
-| [Compliance records](https://github.com/Ankit-builds1/agentproof-ai/tree/00abc55a98f568113d037ab4920e6fcc07732bfb/release/compliance) | Component register, operating system and Python notices for the container images, source records and open obligations. These are on a development branch and not on `main` |
+| [Compliance records](release/compliance) | Component register, operating system and Python notices for the container images, source records and open obligations |
 | [Licensing overview](docs/licensing.md) | How components are reviewed |
 
 > [!WARNING]
-> **Professional licensing review: MISSING.** No qualified reviewer has assessed this project. Nothing here is legal clearance, and not every distribution obligation is resolved. Container images, packages and a formal release are **not published** for this reason. The [open obligations](https://github.com/Ankit-builds1/agentproof-ai/blob/00abc55a98f568113d037ab4920e6fcc07732bfb/release/compliance/REDISTRIBUTION.md) and the [brief for a reviewer](https://github.com/Ankit-builds1/agentproof-ai/blob/00abc55a98f568113d037ab4920e6fcc07732bfb/docs/release/licensing-review-brief.md) are on a development branch.
+> **Professional licensing review: MISSING.** No qualified reviewer has assessed this project. Nothing here is legal clearance, and not every distribution obligation is resolved. Container images, packages and a formal release are **not published** for this reason. The [open obligations](release/compliance/REDISTRIBUTION.md) and the [brief for a reviewer](docs/release/licensing-review-brief.md) are in this repository.
 
 ## Limitations and roadmap
 
@@ -507,7 +507,7 @@ agentproof-ai/
 ├── migrations/           Alembic migrations
 ├── tests/                Python unit and integration tests, recorded failure
 ├── ci/                   Test wrapper, reproduction check, quality report
-├── release/              Container start-up and checks, static site tool
+├── release/              Container start-up and checks, static site tool, compliance records
 ├── docs/                 Requirements, design, guides, release reports
 ├── codex-evidence/       Codex evidence pack: dated records with screenshots
 ├── .github/workflows/    Quality, container and static demo checks
@@ -533,7 +533,7 @@ The live static site is served from the separate [`demo-site`](https://github.co
 
 ## Project status
 
-The local application and the public demo work as described here. Version 1.0.0 is a release **candidate**: there is no Git tag, GitHub Release, published package or container image. The reasons are in the [release readiness report](https://github.com/Ankit-builds1/agentproof-ai/blob/00abc55a98f568113d037ab4920e6fcc07732bfb/docs/release/release-readiness.md).
+The local application and the public demo work as described here. Version 1.0.0 is a release **candidate**: there is no Git tag, GitHub Release, published package or container image. The reasons are in the [release readiness report](docs/release/release-readiness.md).
 
 ## Credits
 
@@ -542,7 +542,7 @@ The local application and the public demo work as described here. Version 1.0.0 
 | Assistant | Work | Record |
 | --- | --- | --- |
 | OpenAI Codex | Planning, design and the product from AP-01 to AP-08, then launch preparation, the AP-09 and AP-10 investigations and the start of AP-11 | [Codex evidence pack](codex-evidence/README.md) |
-| Anthropic Claude (Opus 5.6) | Completion of AP-11, the Findings, Licences and comparison pages, the static demo, its live verification and this README | [AP-11 report](https://github.com/Ankit-builds1/agentproof-ai/blob/00abc55a98f568113d037ab4920e6fcc07732bfb/docs/ap-11-controlled-rebuild-compliance.md) · [Static demo](docs/release/static-demo.md) · [Live verification](docs/release/AGENTPROOF-LIVE-VERIFICATION.md) |
+| Anthropic Claude (Opus 5.6) | Completion of AP-11, the Findings, Licences and comparison pages, the static demo, its live verification and this README | [AP-11 report](docs/ap-11-controlled-rebuild-compliance.md) · [Static demo](docs/release/static-demo.md) · [Live verification](docs/release/AGENTPROOF-LIVE-VERIFICATION.md) |
 
 ## Links
 
