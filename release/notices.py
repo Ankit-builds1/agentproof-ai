@@ -14,7 +14,7 @@ OUTPUT = ROOT / ".artifacts/launch/AgentProof-1.0.0-notices.zip"
 GRANTS = {
     "OS-NOTICES.txt": "b1f45866742b13bc4a796e263b2e62ee7e747489522bb43894d5c4f3de1abb59",
     "PYTHON-NOTICES.txt": "e765ea7bddedae1d0be57afe06a694205756163f96e2cda6eca3e07b2c126f16",
-    "NODE-NOTICES.txt": "d7a25375f58034d8a625a6bbf4078419ca394e4d0787ab8e0173e13f033f04cd",
+    "NODE-NOTICES.txt": "3cf95148e9920eda48c53d8e0e0bfe82183ccbd8bc5553e7990405eb6d2aab9e",
 }
 # Trivy cannot see vendored inputs, overwritten layers or static dependencies.
 REVIEWED = {
