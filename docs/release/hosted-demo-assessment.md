@@ -101,7 +101,7 @@ One cosmetic point: a TRACE request writes an error to the log. It can add noise
 | Local test build | `sha256:5199c4aa32a44714546032a842d92330932b9da957dab439bea81e1de867d8d4`, from commit `b2fc847` |
 | Service | Render Blueprint, free plan, Singapore, automatic deploys and previews off |
 
-`render.yaml` no longer names `main`. Render then uses the Blueprint's own branch, so it cannot build `main`, whose image still includes sharp. Render builds its own image, so its digest will differ from the local one.
+`render.yaml` no longer names `main`. Render then uses the Blueprint's own branch, so it cannot build `main`, whose image still included sharp when this was written. Render builds its own image, so its digest will differ from the local one.
 
 The corrected build passed the browser flow, container checks and staged HTTPS checks, and was ready in 13.5 seconds at 0.1 CPU. Its scan lists 78 packages, with no known vulnerabilities or secrets. Only the notice file, Next.js build IDs and per-build files differ from rc4.
 

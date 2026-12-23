@@ -50,7 +50,7 @@ See the [launch evidence](../../codex-evidence/07-ship/launch.md) for actual out
 
 ## Dashboard actions after separate approval
 
-- Create the Blueprint from the approved branch with Auto Sync off. Do not use `main` until the [merge plan](../release/merge-plan.md) is complete, because its image still includes sharp.
+- Create the Blueprint from the approved branch with Auto Sync off. Do not use `main` until the [remaining work](../release/merge-plan.md#remaining-work) is merged, because its image lacks the operating system and Python notices.
 - Check the hours left this month. [All free services in a workspace share 750 hours](https://render.com/docs/free), and Render suspends them all when the hours run out.
 - Record the image digest that Render builds. It will differ from rc4, because Render builds from source.
 

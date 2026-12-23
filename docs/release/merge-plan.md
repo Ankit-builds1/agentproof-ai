@@ -1,33 +1,36 @@
 # Merge and release plan
 
-**Not authorized.** Every step below needs its own explicit approval from the owner. Nothing here has been carried out. Do not start before the [external requirements](release-readiness.md#remaining-external-requirements) for the chosen route are met.
+Updated on 23 December 2026, after the first merge. **Every open step below needs its own approval from the owner.**
 
-## Pull requests
+## Done
 
-| PR | Branch | Merges into | Content |
-| --- | --- | --- | --- |
-| [#13](https://github.com/Ankit-builds1/agentproof-ai/pull/13) | `codex/v1-launch-preparation` | `main` | Launch preparation. Its image build still includes sharp |
-| [#14](https://github.com/Ankit-builds1/agentproof-ai/pull/14) | `codex/v1-compliance-remediation` | #13's branch | Compliance evidence and gate. Its image build still includes sharp |
-| [#15](https://github.com/Ankit-builds1/agentproof-ai/pull/15) | `codex/ap-11-public` | #14's branch | sharp removed, AP-11 evidence, rc4 |
+[Pull request 18](https://github.com/Ankit-builds1/agentproof-ai/pull/18) was merged into `main` as `661df70` with the owner's approval. It brought the dashboard pages, the static demo source, the browser notices and the README. It published no image, package, tag or release. The images built from `main` no longer include sharp.
 
-## Order
+## Remaining work
 
-Merge from the inside out: **#15, then #14, then #13.** `main` then changes once, straight to the reviewed files. Merging #13 first would put two versions on `main` whose images contain sharp.
+The rest of the work from pull requests 13 to 17 is combined in one branch, `codex/main-compliance-records`. The branch is a normal merge of `main` and `codex/static-demo`, so it keeps all 33 original commits. It adds the compliance records, the container checks and the release documents.
 
-A rehearsal in a throwaway clone found no conflicts. The final files on `main` were identical to #15, every reviewed commit was kept, and one revert restored the current `main`.
+| Pull request | Branch | What is not on `main` yet |
+| --- | --- | --- |
+| [13](https://github.com/Ankit-builds1/agentproof-ai/pull/13) | `codex/v1-launch-preparation` | Image notices, component register, launch documents, stricter container start-up |
+| [14](https://github.com/Ankit-builds1/agentproof-ai/pull/14) | `codex/v1-compliance-remediation` | Source evidence and the publication gate |
+| [15](https://github.com/Ankit-builds1/agentproof-ai/pull/15) | `codex/ap-11-public` | AP-09 to AP-11 reports, rc4 records, staged HTTPS check |
+| [16](https://github.com/Ankit-builds1/agentproof-ai/pull/16) | `codex/hosted-demo` | Container demo assessment and readiness report |
+| [17](https://github.com/Ankit-builds1/agentproof-ai/pull/17) | `codex/static-demo` | Corrections to the documents above and the steadier HTTPS test |
 
-1. Record the approved head commit of #15 and confirm it equals the commit the reviewer assessed.
-2. Confirm that all seven checks pass on that commit and that `git diff --stat 7b9406b HEAD` lists no file from rc4's build context. The full list is in the private rc4 folder.
-3. Mark #15 ready and merge it with a **merge commit**. Squash or rebase would break the stack and the recorded commit IDs.
-4. Wait for all seven checks on #14, then merge it the same way.
-5. Wait for all seven checks on #13. The `main` ruleset requires five. Also require **Container build and security** and **Quality report**. Then merge.
-6. Check that `git rev-parse main^{tree}` equals the tree of the approved #15 commit, and that all seven checks pass on `main`.
+Do not merge 13 to 17 one by one. 13 conflicts with `main` in six files, and two of its tests fail even after those are resolved.
+
+1. Confirm that all eight checks pass on the combined pull request and that it still has no conflicts.
+2. Merge it with a **merge commit**. Squash or rebase would lose the original commits.
+3. Check `main` again. GitHub should then show 13 as merged, because its commits are in `main`. 14 to 17 target other branches and stay open. Close them only after confirming that nothing unique is left.
 
 Never force-push, bypass a check or push `codex/ap-11-controlled-rc`.
 
-**Undo.** Before a tag exists, revert the single merge of #13 through a new pull request.
+**Undo.** Revert the merge commit through a new pull request.
 
-## After the merge, with separate approvals
+## Release steps, with separate approvals
+
+None of these has been carried out. Do not start before the [external requirements](release-readiness.md#remaining-external-requirements) for the chosen route are met.
 
 | Step | Before it | Check after it |
 | --- | --- | --- |
@@ -37,5 +40,3 @@ Never force-push, bypass a check or push `codex/ap-11-controlled-rc`.
 | Container images | Reviewer cleared route C and the [source delivery](source-delivery-proposal.md). Source published first | Pulled digests equal the [rc4 manifest](rc4-manifest.json) |
 
 On the release day, rerun the container workflow first. It rebuilds from pinned Alpine package versions, which Alpine can remove from its mirrors, and scans with a current vulnerability database. If a pin has gone or a fix is listed, make a new candidate. Do not change rc4.
-
-The README says the tag is pending and binary redistribution is blocked. Update it in a separate change after the release, because it is part of the local image's build context.

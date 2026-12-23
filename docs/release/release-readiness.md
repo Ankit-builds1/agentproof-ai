@@ -4,7 +4,7 @@
 
 23 December 2026 · candidate **rc4** · [draft PR #15](https://github.com/Ankit-builds1/agentproof-ai/pull/15)
 
-Nothing has been merged, tagged, released or published as an image, and rc4 has not been deployed. This report claims no licensing clearance.
+The static demo source and README were merged into `main` on 23 December 2026 in [pull request 18](https://github.com/Ankit-builds1/agentproof-ai/pull/18). Nothing has been tagged, released or published as an image, and rc4 has not been deployed. This report claims no licensing clearance.
 
 **Hosted demo.** A [static demo](https://agentproof-demo.onrender.com) has been live since 23 December 2026. It is separate from rc4 and contains no container. See the [live verification report](AGENTPROOF-LIVE-VERIFICATION.md). The points below cover the container route, which has not been deployed. See the [container demo report](AGENTPROOF-PUBLIC-DEMO-READINESS.md). The [separate assessment](hosted-demo-assessment.md) replaces this report's statements about that route. It found missing notices in rc4's browser files and a corrected build. The same notices are missing from both rc4 images, so container images need them too.
 
@@ -28,7 +28,7 @@ Built from [7b9406b](https://github.com/Ankit-builds1/agentproof-ai/commit/7b940
 | 3. Source delivery | **Proposal ready.** [Location, retention and draft texts](source-delivery-proposal.md) for the reviewer. Not in effect |
 | 4. rc4 evidence | **Frozen.** Every blob, digest link and provenance subject checked. Reloading the archives gives the same digests |
 | 5. Render | **Ready to deploy after approval.** Staging passes. No Render service runs this container |
-| 6. Merge plan | **Rehearsed.** [Order and checks](merge-plan.md). No conflicts, and `main` ends with the reviewed files |
+| 6. Merge plan | **Partly done.** The static demo is on `main`. The [remaining work](merge-plan.md#remaining-work) is in one draft pull request |
 | 7. Historical images | **Separated.** [Register](image-register.json) of 11 images with sharp and 10 other old builds. Neither rc4 image has a sharp or libvips file in any layer |
 
 ## Checks on the exact rc4 digests
@@ -45,7 +45,7 @@ This section covers the container route. The live static demo does not use it.
 
 [render.yaml](../../render.yaml) now sets the Singapore region and turns preview deployments off. The region cannot be changed after the service is created, so confirm it before approval. The file is valid against Render's schema.
 
-- **Do not deploy from `main` today.** Its image build still includes sharp. Deploy only after the merge plan is complete.
+- **Do not deploy the container from `main` today.** Its images no longer include sharp, but they lack the operating system and Python notices until the [remaining work](merge-plan.md#remaining-work) is merged.
 - Render builds its own image from the approved commit. Its digest will not be rc4's.
 - [Free services in a workspace share 750 hours a month](https://render.com/docs/free) and all stop when the hours run out. This workspace already has three other web services, so check usage first.
 - Hosted TLS, routing, build limits and wake-up time are still untested.
