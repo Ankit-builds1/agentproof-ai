@@ -65,11 +65,11 @@ All checks below are pending. Use only the approved service's assigned HTTPS ori
 | Check | Action and expected result |
 | --- | --- |
 | 1. HTTPS | Verify a valid certificate, HTTP redirection to the same host and no mixed content. |
-| 2. Overview | Open the dashboard on desktop and mobile. Confirm **Read-only demo**, connected status and no **New run** control. Open **Third-party notices** and check that `/third-party-notices.txt` returns the reviewed plain text. |
+| 2. Overview | Open the dashboard on desktop and mobile. Confirm **Read-only demo**, connected status and no **New run** control. Open **Licences & Notices**, then **Third-party notices**, and check that `/third-party-notices.txt` returns the reviewed plain text. |
 | 3. Synthetic history | `GET /api/runs` must return exactly Reference and Faulty. Check that both `/api/runs/<id>/evidence` responses are sealed and match the pinned decision digests. |
-| 4. Comparison | Choose **Compare Runs** then **Reference vs Faulty**. Expect Reference to pass at 100% and Faulty to block at 79.41% with seven nonpassing checks out of 34. |
-| 5. Trace | Follow a **Tool activity** evidence link. Verify the matching event is selected and belongs to the synthetic run. |
-| 6. Sample | In **Reports**, check **Faulty sample report** and **Integrity verified**. Match `GET /api/sample` to the Faulty decision digest. No file picker or execution control should appear. |
+| 4. Comparison | Choose **Compare Runs**. It opens on Reference and Faulty. Expect Reference to pass at 100% and Faulty to block at 79.41% with seven nonpassing checks out of 34. |
+| 5. Trace and findings | Open **Findings & Evidence** and expect seven failed checks. Follow an evidence link. Verify the matching event is selected and belongs to the synthetic run. |
+| 6. Sample | In **Reports & Replay**, check **Faulty sample report** and **Integrity verified**. Match `GET /api/sample` to the Faulty decision digest. No file picker or execution control should appear. |
 | 7. Execution denial | POST an empty JSON object to `/api/runs` with same-origin headers and `X-AgentProof-Action: submit`. Expect 405. Recheck the two run IDs and digests. |
 | 8. Upload denial | POST an empty JSON object to `/api/reports/inspect` and `/api/reports/replay` with their respective action headers. Expect 405 for both. |
 | 9. Other operations | Expect 403 for `GET /api/runs/<id>/report` and for a foreign Origin on `/api/connection`. Expect 405 for PUT, PATCH and DELETE on `/api/runs`. Agent registration must be absent. Recheck the unchanged history. |

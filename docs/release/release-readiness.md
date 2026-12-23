@@ -6,7 +6,7 @@
 
 Nothing has been merged, tagged, released, published as an image or deployed. This report claims no licensing clearance.
 
-**Hosted demo.** The [separate assessment](hosted-demo-assessment.md) replaces this report's statements about that route. It found missing notices in rc4's browser files and a corrected build. The same notices are missing from both rc4 images, so container images need them too.
+**Hosted demo.** See the [demo readiness report](AGENTPROOF-PUBLIC-DEMO-READINESS.md). The [separate assessment](hosted-demo-assessment.md) replaces this report's statements about that route. It found missing notices in rc4's browser files and a corrected build. The same notices are missing from both rc4 images, so container images need them too.
 
 ## Release candidate
 
