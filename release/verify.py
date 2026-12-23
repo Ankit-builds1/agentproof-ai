@@ -10,6 +10,8 @@ from http.client import HTTPConnection
 from pathlib import Path
 
 from ci.controls import EXPECTED
+from ci.edge import edge
+from release.acceptance import Site, accept
 
 LOCAL = "ap08verify-agentproof-1"
 DEMO = "ap08demo"
@@ -31,8 +33,8 @@ def request(
         return response.read()
 
 
-def ready(port: int, attempts: int = 60) -> None:
-    for _ in range(attempts):
+def ready(port: int) -> None:
+    for _ in range(60):
         try:
             if json.loads(request(port, "/api/connection"))["status"] == "connected":
                 return
@@ -55,12 +57,11 @@ def records(port: int) -> dict[str, str]:
 
 
 def cold_start() -> None:
-    """Start the demo once with the CPU and memory of a free Render instance."""
+    """Check the demo over HTTPS with the CPU and memory of a free Render instance."""
     name, host = "ap08cold", "agentproof-demo.onrender.com"
     settings = ("AGENTPROOF_MODE=demo", "RENDER=true", "PORT=10000")
     flags = [arg for s in (*settings, "RENDER_EXTERNAL_HOSTNAME=" + host) for arg in ("-e", s)]
     limits = ("--cpus=0.1", "--memory=512m", "--read-only", "--tmpfs", "/tmp:rw,noexec")
-    begin = time.monotonic()
     docker(
         "run",
         "-d",
@@ -73,8 +74,11 @@ def cold_start() -> None:
         "ap08demo:verify",
     )
     try:
-        ready(3212, 240)
-        print(f"Cold start at 0.1 CPU ready in {time.monotonic() - begin:.0f} seconds")
+        with edge(host, 3212) as (address, trusted):
+            results = accept(Site(host, address, trusted), 240)
+        print("Staged acceptance at 0.1 CPU " + json.dumps(results))
+        assert not any(value is False for value in results.values())
+        assert docker("inspect", "-f", "{{.RestartCount}} {{.State.OOMKilled}}", name) == "0 false"
     finally:
         docker("rm", "-f", name)
 
