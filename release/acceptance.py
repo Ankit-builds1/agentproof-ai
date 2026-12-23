@@ -17,6 +17,7 @@ PRIVATE = re.compile(
     rb"(?i)bearer [a-z0-9_-]{20}|AGENTPROOF_(API_TOKEN|DATABASE_URL)|[a-z]:[\\/]+users"
     rb"|/home/[a-z]+/|Traceback \(most|gh[pousr]_[a-z0-9]{20}|-----BEGIN [A-Z ]*PRIVATE"
 )
+PAGES = ("/runs", "/trace", "/findings", "/compare", "/reports", "/connection", "/licences")
 WRITES = ("POST", "PUT", "PATCH", "DELETE")
 Reply = tuple[int, bytes]
 
@@ -84,7 +85,7 @@ def accept(site: Site, wait: int) -> dict[str, object]:
     page = site.read("/")
     assets = sorted(set(re.findall(rb'(?:src|href)="(/[^"#?]+\.(?:js|css|svg|woff2))', page)))
     bodies = [page, *(site.read(a.decode()) for a in assets)]
-    bodies += [site.read(p) for p in ("/runs", "/compare", "/reports", "/api/runs", "/api/sample")]
+    bodies += [site.read(path) for path in (*PAGES, "/api/runs", "/api/sample")]
     run = next(iter(before), "missing")
     denied = [
         site.call("/api/runs", "POST", "submit")[0],
