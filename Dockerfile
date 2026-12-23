@@ -24,7 +24,7 @@ WORKDIR /srv
 COPY --from=uv /uv /bin/uv
 # Ship bytecode. Without it every start recompiles all imports. Hash-based files stay reproducible.
 ENV UV_PYTHON_DOWNLOADS=never UV_NO_CACHE=1 UV_COMPILE_BYTECODE=1 \
-    PYC_INVALIDATION_MODE=unchecked-hash
+    PYC_INVALIDATION_MODE=UNCHECKED_HASH
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 
