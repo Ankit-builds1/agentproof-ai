@@ -1,5 +1,6 @@
 """Stand in for a hosting edge in tests. Ends TLS for one host name and forwards to a local port."""
 
+import select
 import socket
 import ssl
 import subprocess
@@ -18,13 +19,18 @@ def certificate(host: str, folder: Path) -> tuple[Path, Path]:
     return cert, key
 
 
-def copy(source: socket.socket, target: socket.socket) -> None:
-    with suppress(OSError):
-        while data := source.recv(65536):
-            target.sendall(data)
-    for end in (source, target):
-        with suppress(OSError):
-            end.shutdown(socket.SHUT_RDWR)
+def relay(outer: ssl.SSLSocket, inner: socket.socket) -> None:
+    """Move bytes both ways in one thread. Python 3.12 cannot share a TLS socket."""
+    other: dict[socket.socket, socket.socket] = {outer: inner, inner: outer}
+    while True:
+        ready = [outer] if outer.pending() else select.select([outer, inner], [], [], 60)[0]
+        if not ready:
+            return
+        for source in ready:
+            data = source.recv(65536)
+            if not data:
+                return
+            other[source].sendall(data)
 
 
 def serve(client: socket.socket, tls: ssl.SSLContext, port: int) -> None:
@@ -32,8 +38,7 @@ def serve(client: socket.socket, tls: ssl.SSLContext, port: int) -> None:
         outer = tls.wrap_socket(client, server_side=True)
         inner = socket.create_connection(("127.0.0.1", port), timeout=60)
         with outer, inner:
-            Thread(target=copy, args=(outer, inner), daemon=True).start()
-            copy(inner, outer)
+            relay(outer, inner)
 
 
 def listen(server: socket.socket, tls: ssl.SSLContext, port: int) -> None:
