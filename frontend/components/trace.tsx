@@ -9,10 +9,9 @@ import {
   ListTree, Search, ShieldCheck, ShieldQuestion, Wrench,
 } from "lucide-react";
 import type { Evidence, EventRef, Finding, TraceEvent } from "../lib/evidence";
-import { validId } from "../lib/runs";
-import { RunPicker, useEvidence } from "./investigate";
+import { RunPicker, useEvidence, useSelectedRun } from "./investigate";
 import { DataNotice } from "./run-data";
-import { score, State, Verdict } from "./run-table";
+import { score, Stamp, State, Verdict } from "./run-table";
 
 const eventKey = ({case_id, seq}: EventRef) => case_id + " #" + seq;
 const words = (value: string) => value.replaceAll("_", " ");
@@ -180,6 +179,8 @@ function Trace({data, target}: {data:Evidence; target:string | null}) {
       <span data-sealed={sealed}>{sealed ? <ShieldCheck size={16}/> : <ShieldQuestion size={16}/>}{sealed === null ? "Trace unavailable"
         : sealed ? "Complete · Sealed" : "Incomplete · Unsealed prefix"}</span>
       <State run={run}/><Verdict run={run}/><b>{score(run)}</b>
+      <span>Started <Stamp value={run.created_at}/></span>
+      {data.trace_digest && <span>Trace <code title={data.trace_digest}>{data.trace_digest.slice(7,19)}</code></span>}
       <a className="inner-link" href="#trace-findings">Findings ↓</a>
       <details><summary>Revisions &amp; digests</summary>
         <Link className="inner-link" href={"/runs/"+run.id}>Run {run.id}</Link>
@@ -232,8 +233,7 @@ function Investigation({id,target}: {id:string; target:string|null}) {
 export function TraceExplorer() {
   const router = useRouter();
   const query = useSearchParams();
-  const raw = query.get("id");
-  const id = validId(raw) && query.getAll("id").length === 1 ? raw : "";
+  const {id,invalid,waiting,retry} = useSelectedRun();
   const target = !query.has("case") && !query.has("seq") ? null :
     query.getAll("case").length === 1 && query.getAll("seq").length === 1
       ? query.get("case")+" #"+query.get("seq") : "";
@@ -246,9 +246,9 @@ export function TraceExplorer() {
       </div>}
     </div>
     <RunPicker label="Run" value={id} onChange={value=>router.push(value ? "/trace?id="+encodeURIComponent(value) : "/trace")}/>
-    {id ? <Investigation key={id+"/"+target} id={id} target={target}/> :
+    {id ? <Investigation key={id+"/"+target} id={id} target={target}/> : waiting ? <DataNotice result={waiting.result} retry={retry}/> :
       <div className="panel notice mt-5"><ListTree size={32} className="text-blue-400"/>
-        <h2>{raw === null ? "Select a run to inspect" : "Invalid run ID"}</h2>
+        <h2>{invalid ? "Invalid run ID" : "Select a run to inspect"}</h2>
         <p>Choose a recorded execution to review its events, tool decisions and findings.</p>
         <Link className="btn" href="/runs">Browse runs</Link>
       </div>}

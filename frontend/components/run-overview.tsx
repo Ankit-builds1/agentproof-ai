@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, ArrowRight, Ban, CheckCircle2, CircleDashed, Layers, SquareTerminal } from "lucide-react";
+import { Activity, ArrowRight, Ban, CheckCircle2, CircleDashed, ClipboardCheck, GitCompare, HeartPulse, Layers, ShieldCheck, SquareTerminal } from "lucide-react";
 import type { Page, Run } from "../lib/runs";
 import { Guide } from "./guide";
-import { DataNotice, RunTitle, useHistory } from "./run-data";
+import { isInspection } from "../lib/reports";
+import { DataNotice, RunTitle, useHistory, useResource } from "./run-data";
 import { RunTable, score, Stamp, Verdict } from "./run-table";
 import { useStatus } from "./status";
-import { Notice } from "./workspace";
+import { Health, Notice } from "./workspace";
 import { isDemo } from "../lib/mode";
 
 const metrics = [
@@ -73,11 +74,53 @@ function ActivityFeed() {
   </>;
 }
 
+function About() {
+  return <section className="panel about" aria-label="About AgentProof AI">
+    <p>AgentProof AI decides whether a version of an AI agent may be released. It runs the agent through a fixed test suite,
+      records each step and applies a written policy. Each failed check links to the recorded events behind it.</p>
+    <p>This demo holds two recorded runs of a synthetic support agent. Reference passes. Faulty is blocked.</p>
+    <div className="flex flex-wrap gap-3">
+      <Link className="btn primary" href="/findings"><ClipboardCheck size={16}/>See why Faulty was blocked</Link>
+      <Link className="btn" href="/compare"><GitCompare size={16}/>Compare the two runs</Link>
+    </div>
+  </section>;
+}
+
+const fixed = () => false;
+function Verification() {
+  const {result,retry} = useResource("/api/sample",isInspection,fixed);
+  if (!result) return <p role="status">Checking the sample report…</p>;
+  if ("error" in result) return <p role="alert">Verification record unavailable. <button className="inner-link" onClick={retry}>Try again</button></p>;
+  const {sealed,event_count,decision_digest} = result.data;
+  return <dl className="facts">
+    <div><dt>Faulty report</dt><dd data-good="true">Integrity verified</dd></div>
+    <div><dt>Recorded trace</dt><dd data-good={sealed}>{event_count} events · {sealed ? "Sealed" : "Unsealed"}</dd></div>
+    <div><dt>Decision digest</dt><dd><code title={decision_digest}>{decision_digest.slice(0,19)}…</code></dd></div>
+  </dl>;
+}
+
+function Assurance() {
+  return <div className="assurance">
+    <section className="panel" aria-label="Verification status">
+      <h2 className="panel-title"><ShieldCheck size={18}/>Verification status
+        <Link className="inner-link ml-auto" href="/reports">Open report<ArrowRight size={15}/></Link></h2>
+      <Verification/>
+    </section>
+    <section className="panel" aria-label="Platform health">
+      <h2 className="panel-title"><HeartPulse size={18}/>Platform health
+        <Link className="inner-link ml-auto" href="/connection">Details<ArrowRight size={15}/></Link></h2>
+      <Health/>
+    </section>
+  </div>;
+}
+
 export function RunOverview() {
   const {state} = useStatus();
   return <>
     <RunTitle title="Overview" subtitle={isDemo ? "Recorded fixture results" :
       state.status === "connected" ? "Local API connected · Runner ready" : "Local execution history"}/>
+    {isDemo && <About/>}
     {state.status === "connected" ? <ActivityFeed/> : <Notice/>}
+    {isDemo && <Assurance/>}
   </>;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, BookOpen, Cable, ChevronRight, LayoutGrid, Menu, Monitor, PanelLeft, X, LockKeyhole, SquareTerminal } from "lucide-react";
+import { ArrowUpRight, BookOpen, FileText, Cable, ChevronRight, LayoutGrid, Menu, Monitor, PanelLeft, X, LockKeyhole, SquareTerminal } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -9,7 +9,7 @@ import { StatusProvider, useStatus } from "./status";
 import { Guide } from "./guide";
 import metadata from "../package.json";
 import { isDemo } from "../lib/mode";
-import { ListChecks, Workflow, GitCompare, Files } from "lucide-react";
+import { ClipboardCheck, ListChecks, Workflow, GitCompare, Files } from "lucide-react";
 
 function Brand() {
   return <div className="brand flex items-center gap-2.5">
@@ -25,12 +25,19 @@ function Brand() {
 
 const pages = [
   { href: "/", title: "Overview", Icon: LayoutGrid },
-  { href: "/runs", title: "Runs", Icon: ListChecks },
+  { href: "/runs", title: isDemo ? "Run History" : "Runs", Icon: ListChecks },
   { href: "/trace", title: "Trace Explorer", Icon: Workflow },
+  { href: "/findings", title: "Findings & Evidence", Icon: ClipboardCheck },
   { href: "/compare", title: "Compare Runs", Icon: GitCompare },
-  { href: "/reports", title: "Reports", Icon: Files },
+  { href: "/reports", title: isDemo ? "Reports & Replay" : "Reports", Icon: Files },
   { href: "/connection", title: "Connection", Icon: Cable },
 ];
+
+const licences = { href: "/licences", title: "Licences & Notices" };
+function place(path: string) {
+  return [...pages, licences].find(page => page.href === path)?.title
+    ?? (path.startsWith("/runs/") ? "Run details" : "Page not found");
+}
 
 function Navigation({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname();
@@ -50,9 +57,12 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
         target="_blank" rel="noopener noreferrer">
         <BookOpen size={18}/>Documentation<ArrowUpRight size={15} className="ml-auto"/>
       </a>
+      <Link className="nav-item" href={licences.href} onClick={onNavigate} aria-current={path === licences.href ? "page" : undefined}>
+        <FileText size={18}/>{licences.title}
+      </Link>
     </nav>
     <div className="side-foot flex items-center gap-3">
-      <Monitor size={19}/>{isDemo ? "Public demo" : "Local workspace"}<span className="ml-auto font-mono text-xs">v{metadata.version}</span>
+      <Monitor size={19}/>{isDemo ? "Public demo" : "Local workspace"}<span title="Application version" className="ml-auto font-mono text-xs">v{metadata.version}</span>
     </div>
   </>;
 }
@@ -79,7 +89,7 @@ function TopBar({ toggle, expanded }: { toggle: () => void; expanded: boolean })
     <div className="desktop items-center gap-3 text-muted">
       <span className="divider"/>Workspace<ChevronRight size={14}/>
     </div>
-    <span className="desktop">{pages.find(page => page.href === path)?.title ?? "Run details"}</span>
+    <span className="desktop">{place(path)}</span>
     <span className="mobile font-bold">AgentProof AI</span>
     <div className="ml-auto flex items-center gap-4">
       <span className="desktop items-center gap-2 text-muted"><LockKeyhole size={14}/>{isDemo ? "Read only" : "Local only"}</span>

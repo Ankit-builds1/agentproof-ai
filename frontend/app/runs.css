@@ -105,3 +105,18 @@
   .run-table td:nth-child(6) { text-align:right; }
   .detail-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap:20px 12px; padding:16px; }
 }
+.about { display:grid; gap:12px; padding:20px 24px; margin-bottom:18px; }
+.about p { max-width:86ch; color:#c3d0e8; }
+.facts { padding:8px 24px; font-size:13px; }
+.facts > div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 16px; padding:10px 0; }
+.facts > div + div { border-top:1px solid var(--color-line); }
+.facts dt { color:var(--color-muted); }
+.facts dd { font-weight:650; }
+.facts dd[data-good=true] { color:#58dfb1; }
+.assurance { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:22px; }
+.assurance > section > p { padding:18px 24px; }
+@media(max-width:770px) {
+  .about { padding:16px; }
+  .facts { padding-inline:16px; }
+  .assurance { grid-template-columns:minmax(0,1fr); gap:14px; margin-top:16px; }
+}

@@ -10,7 +10,9 @@ const config: NextConfig = {
   output: container ? "standalone" : undefined,
   // Bake the non-secret view into both bundles. A runtime flag cannot unlock a demo.
   env: { AGENTPROOF_VIEW: demo ? "demo" : "local" },
-  images: { unoptimized: demo },
+  // No view uses next/image, so neither image ships sharp or its LGPL libvips library.
+  images: { unoptimized: true },
+  outputFileTracingExcludes: { "*": ["node_modules/sharp/**", "node_modules/@img/**"] },
   poweredByHeader: false,
   devIndicators: false,
   logging: false,

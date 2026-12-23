@@ -1,0 +1,2 @@
+# Keep third-party notices byte-exact, including original whitespace.
+frontend/public/third-party-notices.txt -text whitespace=-trailing-space,-space-before-tab
