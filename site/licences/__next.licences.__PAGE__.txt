@@ -1,0 +1,80 @@
+1:"$Sreact.fragment"
+2:"static/chunks/422-27e7306be01cc071.js"
+3:"static/chunks/811-27c5a186bc589887.js"
+4:"static/chunks/app/layout-d2c76a5519d89400.js"
+5:I[3863,["422","$2","811","$3","177","$4"],"Shell"]
+6:I[7121,[],""]
+7:"static/chunks/app/error-53879aeee4c698ce.js"
+8:I[7460,["39","$7"],"default"]
+9:I[4581,[],""]
+a:"static/chunks/app/not-found-fa2d3afe00563838.js"
+b:I[8500,["422","$2","345","$a"],""]
+c:"static/chunks/app/licences/page-82abdb74033b5e2d.js"
+d:I[209,["419","$c"],"default"]
+40:"ViewportBoundary"
+41:I[484,[],"$40"]
+42:"MetadataBoundary"
+43:I[484,[],"$42"]
+44:"$Sreact.suspense"
+45:I[6869,[],"IconMark"]
+:HL["/_next/static/css/15be0efc4513952f.css","style"]
+f:X
+12:X
+12:C
+13:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","div",null,{"className":"title","children":[["$","h1",null,{"children":"Licences and notices"}],["$","p",null,{"children":"The licence for AgentProof AI and the third-party work in the files your browser downloads."}]]}],["$","div",null,{"className":"rp-grid","children":[["$","section",null,{"className":"panel","children":[["$","h2",null,{"className":"panel-title","children":[["$","$Ld",null,{"icon":{"name":"scale","size":24,"node":[["path",{"d":"M12 3v18","key":"108xh3"}],["path",{"d":"m19 8 3 8a5 5 0 0 1-6 0zV7","key":"zcdpyk"}],["path",{"d":"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1","key":"1yorad"}],["path",{"d":"m5 8 3 8a5 5 0 0 1-6 0zV7","key":"eua70x"}],["path",{"d":"M7 21h10","key":"1b0cd5"}]]},"size":18}],"AgentProof AI"]}],["$","div",null,{"className":"rp-body","children":[["$","p",null,{"children":["Version ","1.0.0",". The original code and documentation are licensed under the Apache License 2.0. They come without warranties of any kind."]}],["$","div",null,{"className":"flex flex-wrap gap-x-5 gap-y-2","children":[["$","a",null,{"className":"inner-link","href":"https://github.com/Ankit-builds1/agentproof-ai/blob/main/LICENSE","target":"_blank","rel":"noopener noreferrer","children":["Project licence",["$","$Ld",null,{"icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"size":14}]]}],["$","a",null,{"className":"inner-link","href":"https://github.com/Ankit-builds1/agentproof-ai","target":"_blank","rel":"noopener noreferrer","children":["Source repository",["$","$Ld",null,{"icon":"$13:0:1:d:r:props:children:0:1:props:children:0:props:children:1:props:children:1:props:children:0:props:children:1:props:icon","size":14}]]}]]}]]}]]}],["$","section",null,{"className":"panel","children":[["$","h2",null,{"className":"panel-title","children":[["$","$Ld",null,{"icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"size":18}],"Full notices"]}],["$","div",null,{"className":"rp-body","children":[["$","p",null,{"children":"Copyright statements and complete licence texts for Node.js, the dashboard packages and the web fonts, as plain text."}],["$","a",null,{"className":"btn justify-self-start","href":"/third-party-notices.txt","target":"_blank","rel":"noopener noreferrer","children":["Third-party notices",["$","$Ld",null,{"icon":"$13:0:1:d:r:props:children:0:1:props:children:0:props:children:1:props:children:1:props:children:0:props:children:1:props:icon","size":15}]]}]]}]]}],["$","section",null,{"className":"panel inspection","children":[["$","h2",null,{"className":"panel-title","children":[["$","$Ld",null,{"icon":{"name":"package","size":24,"node":[["path",{"d":"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z","key":"1a0edw"}],["path",{"d":"M12 22V12","key":"d0xqtd"}],["polyline",{"points":"3.29 7 12 12 20.71 7","key":"ousv84"}],["path",{"d":"m7.5 4.27 9 5.15","key":"1c824w"}]]},"size":18}],"Sent to your browser",["$","span",null,{"className":"count","children":[44," components"]}]]}],["$","dl",null,{"className":"lc-groups","children":[["$","div","MIT",{"children":[["$","dt",null,{"children":["$","a",null,{"className":"inner-link","href":"https://spdx.org/licenses/MIT.html","target":"_blank","rel":"noopener noreferrer","children":["MIT",["$","$Ld",null,{"icon":"$13:0:1:d:r:props:children:0:1:props:children:0:props:children:1:props:children:1:props:children:0:props:children:1:props:icon","size":14}]]}]}],["$","dd",null,{"children":["$","ul",null,{"children":[["$","li","core-js",{"children":[["$","b",null,{"children":"core-js"}]," ",["$","span",null,{"children":"3.38.1"}]]}],["$","li","escape-string-regexp",{"children":[["$","b",null,{"children":"escape-string-regexp"}]," ",["$","span",null,{"children":"in Next.js 16.5.2"}]]}],"$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37"]}]}]]}],"$L38","$L39","$L3a","$L3b"]}]]}]]}]],["$L3c","$L3d"],"$L3e"]}],"p":"$@3f","v":null,"s":"$f"}}]]
+10:[["children",{"s":"licences","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$12","s":"$f"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/15be0efc4513952f.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L5",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","error":"$8","errorStyles":[],"errorScripts":null,"template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"panel notice","children":[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"This address does not match a page or a recorded run."}],["$","$Lb",null,{"className":"btn","href":"/","children":["Back to overview",["$","$Ld",null,{"icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]},"size":16}]]}]]}],[]]}]}]}]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L41",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L43",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$44",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Licences and notices · AgentProof AI"}],["$","link","1",{"rel":"icon","href":"/icon.svg?ea9d3794bd12580d","type":"image/svg+xml","sizes":"any"}],["$","$L45","2",{}]]}]}],null]}],null]}],"p":"$@46","v":null,"s":"$f"}},"u":"$@47","b":"static"}
+48:I[484,[],"OutletBoundary"]
+:HL["/_next/static/css/368dd163b52585a0.css","style"]
+:HL["/_next/static/css/8d8d8fc4fe0c9ce5.css","style"]
+14:["$","li","get-nonce",{"children":[["$","b",null,{"children":"get-nonce"}]," ",["$","span",null,{"children":"1.0.1"}]]}]
+15:["$","li","htmlescape",{"children":[["$","b",null,{"children":"htmlescape"}]," ",["$","span",null,{"children":"0527ca7"}]]}]
+16:["$","li","mitt",{"children":[["$","b",null,{"children":"mitt"}]," ",["$","span",null,{"children":"1.1.3"}]]}]
+17:["$","li","modern-normalize",{"children":[["$","b",null,{"children":"modern-normalize"}]," ",["$","span",null,{"children":"in Next.js 16.5.2"}]]}]
+18:["$","li","next",{"children":[["$","b",null,{"children":"next"}]," ",["$","span",null,{"children":"16.5.2"}]]}]
+19:["$","li","object-assign",{"children":[["$","b",null,{"children":"object-assign"}]," ",["$","span",null,{"children":"4.1.1"}]]}]
+1a:["$","li","path-to-regexp",{"children":[["$","b",null,{"children":"path-to-regexp"}]," ",["$","span",null,{"children":"6.3.0"}]]}]
+1b:["$","li","process",{"children":[["$","b",null,{"children":"process"}]," ",["$","span",null,{"children":"0.11.10"}]]}]
+1c:["$","li","@radix-ui/react-compose-refs",{"children":[["$","b",null,{"children":"@radix-ui/react-compose-refs"}]," ",["$","span",null,{"children":"1.1.7"}]]}]
+1d:["$","li","@radix-ui/react-context",{"children":[["$","b",null,{"children":"@radix-ui/react-context"}]," ",["$","span",null,{"children":"1.3.2"}]]}]
+1e:["$","li","@radix-ui/react-dialog",{"children":[["$","b",null,{"children":"@radix-ui/react-dialog"}]," ",["$","span",null,{"children":"1.3.4"}]]}]
+1f:["$","li","@radix-ui/react-dismissable-layer",{"children":[["$","b",null,{"children":"@radix-ui/react-dismissable-layer"}]," ",["$","span",null,{"children":"1.2.4"}]]}]
+20:["$","li","@radix-ui/react-focus-guards",{"children":[["$","b",null,{"children":"@radix-ui/react-focus-guards"}]," ",["$","span",null,{"children":"1.2.2"}]]}]
+21:["$","li","@radix-ui/react-focus-scope",{"children":[["$","b",null,{"children":"@radix-ui/react-focus-scope"}]," ",["$","span",null,{"children":"1.3.4"}]]}]
+22:["$","li","@radix-ui/react-id",{"children":[["$","b",null,{"children":"@radix-ui/react-id"}]," ",["$","span",null,{"children":"1.1.6"}]]}]
+23:["$","li","@radix-ui/react-portal",{"children":[["$","b",null,{"children":"@radix-ui/react-portal"}]," ",["$","span",null,{"children":"1.2.3"}]]}]
+24:["$","li","@radix-ui/react-presence",{"children":[["$","b",null,{"children":"@radix-ui/react-presence"}]," ",["$","span",null,{"children":"1.1.13"}]]}]
+25:["$","li","@radix-ui/react-primitive",{"children":[["$","b",null,{"children":"@radix-ui/react-primitive"}]," ",["$","span",null,{"children":"2.2.3"}]]}]
+26:["$","li","@radix-ui/react-slot",{"children":[["$","b",null,{"children":"@radix-ui/react-slot"}]," ",["$","span",null,{"children":"1.5.3"}]]}]
+27:["$","li","@radix-ui/react-use-callback-ref",{"children":[["$","b",null,{"children":"@radix-ui/react-use-callback-ref"}]," ",["$","span",null,{"children":"1.1.7"}]]}]
+28:["$","li","@radix-ui/react-use-controllable-state",{"children":[["$","b",null,{"children":"@radix-ui/react-use-controllable-state"}]," ",["$","span",null,{"children":"1.3.3"}]]}]
+29:["$","li","@radix-ui/react-use-effect-event",{"children":[["$","b",null,{"children":"@radix-ui/react-use-effect-event"}]," ",["$","span",null,{"children":"0.0.7"}]]}]
+2a:["$","li","@radix-ui/react-use-layout-effect",{"children":[["$","b",null,{"children":"@radix-ui/react-use-layout-effect"}]," ",["$","span",null,{"children":"1.1.6"}]]}]
+2b:["$","li","@radix-ui/utils",{"children":[["$","b",null,{"children":"@radix-ui/utils"}]," ",["$","span",null,{"children":"0.0.5"}]]}]
+2c:["$","li","react",{"children":[["$","b",null,{"children":"react"}]," ",["$","span",null,{"children":"19.3.1"}]]}]
+2d:["$","li","react (Next.js copy)",{"children":[["$","b",null,{"children":"react (Next.js copy)"}]," ",["$","span",null,{"children":"19.3.0-canary-89d7b2b4-20261123"}]]}]
+2e:["$","li","react-dom",{"children":[["$","b",null,{"children":"react-dom"}]," ",["$","span",null,{"children":"19.3.1"}]]}]
+2f:["$","li","react-remove-scroll",{"children":[["$","b",null,{"children":"react-remove-scroll"}]," ",["$","span",null,{"children":"2.7.2"}]]}]
+30:["$","li","react-remove-scroll-bar",{"children":[["$","b",null,{"children":"react-remove-scroll-bar"}]," ",["$","span",null,{"children":"2.3.9"}]]}]
+31:["$","li","react-server-dom-webpack",{"children":[["$","b",null,{"children":"react-server-dom-webpack"}]," ",["$","span",null,{"children":"in Next.js 16.5.2"}]]}]
+32:["$","li","react-style-singleton",{"children":[["$","b",null,{"children":"react-style-singleton"}]," ",["$","span",null,{"children":"2.2.3"}]]}]
+33:["$","li","scheduler",{"children":[["$","b",null,{"children":"scheduler"}]," ",["$","span",null,{"children":"0.28.0"}]]}]
+34:["$","li","tailwindcss",{"children":[["$","b",null,{"children":"tailwindcss"}]," ",["$","span",null,{"children":"4.3.5"}]]}]
+35:["$","li","use-callback-ref",{"children":[["$","b",null,{"children":"use-callback-ref"}]," ",["$","span",null,{"children":"1.3.3"}]]}]
+36:["$","li","use-sidecar",{"children":[["$","b",null,{"children":"use-sidecar"}]," ",["$","span",null,{"children":"1.1.3"}]]}]
+37:["$","li","whatwg-fetch",{"children":[["$","b",null,{"children":"whatwg-fetch"}]," ",["$","span",null,{"children":"3.0.0"}]]}]
+38:["$","div","OFL-1.1",{"children":[["$","dt",null,{"children":["$","a",null,{"className":"inner-link","href":"https://openfontlicense.org/open-font-license-official-text/","target":"_blank","rel":"noopener noreferrer","children":["OFL-1.1",["$","$Ld",null,{"icon":"$13:0:1:d:r:props:children:0:1:props:children:0:props:children:1:props:children:1:props:children:0:props:children:1:props:icon","size":14}]]}]}],["$","dd",null,{"children":["$","ul",null,{"children":[["$","li","@fontsource-variable/jetbrains-mono",{"children":[["$","b",null,{"children":"@fontsource-variable/jetbrains-mono"}]," ",["$","span",null,{"children":"5.3.1"}]]}],["$","li","@fontsource-variable/manrope",{"children":[["$","b",null,{"children":"@fontsource-variable/manrope"}]," ",["$","span",null,{"children":"5.3.2"}]]}]]}]}]]}]
+39:["$","div","Apache-2.0",{"children":[["$","dt",null,{"children":["$","a",null,{"className":"inner-link","href":"https://www.apache.org/licenses/LICENSE-2.0","target":"_blank","rel":"noopener noreferrer","children":["Apache-2.0",["$","$Ld",null,{"icon":"$13:0:1:d:r:props:children:0:1:props:children:0:props:children:1:props:children:1:props:children:0:props:children:1:props:icon","size":14}]]}]}],["$","dd",null,{"children":["$","ul",null,{"children":[["$","li","quicklink",{"children":[["$","b",null,{"children":"quicklink"}]," ",["$","span",null,{"children":"453a661"}]]}],["$","li","@swc/helpers",{"children":[["$","b",null,{"children":"@swc/helpers"}]," ",["$","span",null,{"children":"0.5.24"}]]}]]}]}]]}]
+3a:["$","div","ISC and MIT",{"children":[["$","dt",null,{"children":["$","a",null,{"className":"inner-link","href":"https://spdx.org/licenses/ISC.html","target":"_blank","rel":"noopener noreferrer","children":["ISC and MIT",["$","$Ld",null,{"icon":"$13:0:1:d:r:props:children:0:1:props:children:0:props:children:1:props:children:1:props:children:0:props:children:1:props:icon","size":14}]]}]}],["$","dd",null,{"children":["$","ul",null,{"children":[["$","li","lucide-react",{"children":[["$","b",null,{"children":"lucide-react"}]," ",["$","span",null,{"children":"1.93.0"}]]}]]}]}]]}]
+3b:["$","div","0BSD",{"children":[["$","dt",null,{"children":["$","a",null,{"className":"inner-link","href":"https://spdx.org/licenses/0BSD.html","target":"_blank","rel":"noopener noreferrer","children":["0BSD",["$","$Ld",null,{"icon":"$13:0:1:d:r:props:children:0:1:props:children:0:props:children:1:props:children:1:props:children:0:props:children:1:props:icon","size":14}]]}]}],["$","dd",null,{"children":["$","ul",null,{"children":[["$","li","tslib",{"children":[["$","b",null,{"children":"tslib"}]," ",["$","span",null,{"children":"2.9.1"}]]}]]}]}]]}]
+3c:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/368dd163b52585a0.css","precedence":"next"}]
+3d:["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/8d8d8fc4fe0c9ce5.css","precedence":"next"}]
+3e:["$","$L48",null,{"children":["$","$44",null,{"name":"Next.MetadataOutlet","children":"$@49"}]}]
+f:300
+49:null
+47:true
+f:C
+11:"$undefined"
+e:"$undefined"
+46:"$undefined"
+3f:"$undefined"
