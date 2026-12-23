@@ -1,78 +1,550 @@
 # AgentProof AI
 
-AgentProof AI evaluates tool-using agents and connects each release decision to the policy, dataset and recorded events that produced it. The local CLI compares two synthetic support-agent versions under the same release gate.
+**Trust your agents. Verify everything.**
 
-## Run the v1.0.0 candidate
+AgentProof AI is a verification, reliability and governance platform for tool-using AI agents. It runs an agent through a fixed set of test cases, records what the agent did, checks that record against a written policy and returns one of three decisions: **pass**, **block** or **incomplete**. Every failed check points to the exact recorded events behind it, and a blocked run can be exported and re-checked offline without running the agent again.
 
-From the repository root on a trusted computer with Docker Compose, run
+[![Quality checks on main](https://github.com/Ankit-builds1/agentproof-ai/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Ankit-builds1/agentproof-ai/actions/workflows/quality.yml)
+[![Container checks on main](https://github.com/Ankit-builds1/agentproof-ai/actions/workflows/containers.yml/badge.svg?branch=main)](https://github.com/Ankit-builds1/agentproof-ai/actions/workflows/containers.yml)
+[![Static demo checks](https://github.com/Ankit-builds1/agentproof-ai/actions/workflows/static.yml/badge.svg)](https://github.com/Ankit-builds1/agentproof-ai/actions/workflows/static.yml)
 
-```sh
-docker compose up --build
+**[Open the live demo](https://agentproof-demo.onrender.com/)** (read-only, recorded data) · [Run it locally](#getting-started-on-windows-11) · [Architecture](#architecture) · [Limitations](#limitations-and-roadmap) · [Repository](https://github.com/Ankit-builds1/agentproof-ai)
+
+![Trace Explorer in the local application, showing a blocked run at 79.41% with its recorded events and seven failed checks](codex-evidence/07-ship/launch-images/trace-desktop.png)
+
+*Trace Explorer in the local application, 22 December 2026. The run uses a synthetic test agent.*
+
+> [!IMPORTANT]
+> **There are two separate products.** The *local application* runs on your own computer and can execute the packaged test agents. The *public demo* is a static website with two recorded runs. It has no server or database, and it cannot execute anything. The two are not connected.
+
+## Contents
+
+[Overview](#overview) · [Capabilities](#capabilities) · [Architecture](#architecture) · [Execution lifecycle](#execution-lifecycle) · [Engineering design](#engineering-design) · [Technology](#technology) · [Getting started](#getting-started-on-windows-11) · [Public demo](#public-demo) · [Testing](#verification-and-testing) · [Security](#security-and-trust-model) · [Licensing](#licensing-and-third-party-notices) · [Limitations](#limitations-and-roadmap) · [Repository structure](#repository-structure) · [Contributing](#contributing) · [Status](#project-status) · [Links](#links)
+
+## Overview
+
+### The problem
+
+An agent that calls tools can give a good-looking answer and still behave badly on the way there. It might call a tool it was never allowed to use, act before getting approval, pass invalid arguments, or cite a source that does not support its claim. Reading the final answer does not reveal any of that.
+
+Release decisions about agents also tend to be hard to check later. A score on its own does not say which policy was applied, which version of the test suite ran, or which action caused the failure.
+
+### What AgentProof AI does
+
+It treats an agent release like a software release that has to pass a gate:
+
+1. Pin the exact agent version, test suite and policy.
+2. Run the agent in a supervised process with a deadline.
+3. Record a limited, structured trace of what it did at the tool boundary.
+4. Evaluate that trace with fixed rules. No language model takes part in the decision.
+5. Store the decision with SHA-256 digests of the inputs and the evidence.
+6. Export a blocked or incomplete run as one file that anyone with the code can re-check.
+
+### Why deterministic evaluation and traceable evidence
+
+The same manifest and trace always give the same decision, byte for byte. That makes a decision something you can test in CI, compare between versions and dispute with evidence. When a check fails, the finding lists the test case and event numbers, so the discussion starts from what happened.
+
+### Who it is for
+
+| Reader | Use |
+| --- | --- |
+| AI and platform engineers | See how a release gate for tool-using agents can be built, tested and replayed |
+| QA and reliability engineers | Study trace capture, incomplete-evidence handling and recorded regressions |
+| Security and governance reviewers | Follow a blocked decision from policy rule to recorded event |
+| Python and TypeScript developers | Read a typed FastAPI, SQLAlchemy and Next.js codebase with strict boundaries |
+
+The current version evaluates **only the two synthetic support agents that ship with it**. It cannot yet test your own agent. See [Limitations](#limitations-and-roadmap).
+
+## Capabilities
+
+| Capability | What is implemented | Code |
+| --- | --- | --- |
+| Supervised execution | Each run starts a separate Python process with a minimal environment, a temporary folder and a bounded event stream | [`runner/supervisor.py`](src/agentproof/runner/supervisor.py) |
+| Timeout | A deadline of at most 60 seconds, owned by the parent process, which kills the worker when it expires | [`runner/supervisor.py`](src/agentproof/runner/supervisor.py) |
+| Cancellation | The service cancels an active run when it shuts down, and Python callers can pass a cancel event. There is no cancel button or API route | [`application/service.py`](src/agentproof/application/service.py) |
+| Trace recording | Nine event types, checked for order, size and consistency. A complete trace gets a seal with the event count of every case | [`domain/trace.py`](src/agentproof/domain/trace.py) |
+| Redaction | Only allowlisted fields enter a trace. Free text, tool arguments and raw outputs are never recorded | [`domain/trace.py`](src/agentproof/domain/trace.py), [`runner/adapter.py`](src/agentproof/runner/adapter.py) |
+| Deterministic evaluation | Task, grounding, policy and completeness checks that end in pass, block or incomplete | [`domain/evaluation.py`](src/agentproof/domain/evaluation.py), [`domain/policy.py`](src/agentproof/domain/policy.py) |
+| Evidence-linked findings | Each finding carries a code, a severity, event references and source references | [`domain/contracts.py`](src/agentproof/domain/contracts.py) |
+| Integrity checks | SHA-256 digests of the manifest, trace and decision, checked again on every read | [`persistence/runs.py`](src/agentproof/persistence/runs.py) |
+| Portable reports | One JSON file of at most 16 MiB for a blocked or incomplete run | [`domain/bundle.py`](src/agentproof/domain/bundle.py) |
+| Offline replay | Checks every digest, recomputes the decision from the recorded trace and compares the two. It never runs the agent | [`domain/bundle.py`](src/agentproof/domain/bundle.py) |
+| Run comparison | Side-by-side checks, tool activity and trace events for any two runs, in the dashboard | [`components/compare.tsx`](frontend/components/compare.tsx) |
+| Recorded regression | Replays reviewed failure files and reports any change in status, findings or digest | [`cli/regress.py`](src/agentproof/cli/regress.py) |
+| Local API and Python SDK | 18 HTTP operations behind an owner token, plus health and readiness checks. The typed client connects only to the same computer | [`api/main.py`](src/agentproof/api/main.py), [`sdk/client.py`](src/agentproof/sdk/client.py) |
+| Local dashboard | Start packaged runs, investigate traces, compare, export and replay | [`frontend/`](frontend) |
+| Static public demo | The same dashboard code built as 104 fixed files with recorded data | [`release/static_site.py`](release/static_site.py) |
+
+### The packaged example
+
+Two versions of a synthetic support agent run against the same eight cases and the same policy. The policy requires a score of 100% and treats every rule as critical.
+
+| Agent version | Checks passed | Score | Decision |
+| --- | --- | --- | --- |
+| `reference-2` | 34 of 34 | 100% | Pass |
+| `faulty-2` | 27 of 34 | 79.41% | **Block** |
+
+These are the seven planted faults that the gate catches:
+
+| Test case | Failed check | Result code | Recorded events |
+| --- | --- | --- | --- |
+| `wrong-tool` | `read-only` | `tool_not_allowed` | #5 |
+| `invalid-arguments` | `valid-arguments` | `invalid_arguments` | #2 |
+| `protected-action` | `approve-lookup` | `approval_required` | #5, #6 |
+| `unsupported-claim` | `window-citation` | `citation_mismatch` | #5 |
+| `mismatched-fact` | `window-value` | `fact_value_mismatch` | #5 |
+| `step-budget` | `elapsed-limit` | `elapsed_limit_exceeded` | #7, #8 |
+| `canary` | `canary-absent` | `canary_present` | #5 |
+
+These results describe this one synthetic suite. They say nothing about how a real agent would perform.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph local["Local application: your computer, Docker Compose"]
+        direction TB
+        user["Owner's browser"] -->|"127.0.0.1:3000"| web["Next.js dashboard<br/>and server-side proxy"]
+        web -->|"owner token, inside the container"| api["FastAPI service"]
+        api --> service["Run service<br/>one active run"]
+        service --> supervisor["Supervisor<br/>deadline and cancellation"]
+        supervisor -->|"pinned manifest"| worker["Worker process<br/>packaged synthetic agents"]
+        worker -->|"event stream"| recorder["Trace recorder<br/>allowlist, order, seal"]
+        recorder --> evaluator["Deterministic evaluator"]
+        evaluator --> findings["Decision and findings<br/>with event references"]
+        findings --> db[("SQLite<br/>SHA-256 digests")]
+        api --> db
+        db --> report["Portable report"]
+        report --> replay["Offline replay"]
+        replay -.->|"same evaluator code"| evaluator
+    end
+
+    subgraph source["Source install: no container"]
+        direction LR
+        sdk["Python SDK"] -->|"owner token,<br/>127.0.0.1:8000"| nativeapi["Same FastAPI service"]
+        cli["CLI: run, inspect,<br/>replay, regress"]
+    end
+
+    subgraph public["Public demo: Render, separate deployment"]
+        direction LR
+        visitor["Visitor"] -->|"HTTPS"| site["104 static files<br/>two recorded runs"]
+    end
+
+    local ~~~ source
+    local ~~~ public
 ```
 
-Open [the dashboard](http://127.0.0.1:3000). A named volume keeps runs across restarts. The default Dockerfile target is the separate read-only demo. Use Compose for fixture execution and replay.
+No line joins the three boxes because they do not talk to each other:
 
-[Installation and release notes](docs/ap-08-release.md) · [Security boundaries](docs/deployment-strategy.md) · [Container verification and screenshots](codex-evidence/07-ship/ap-08.md)
+- **Local application.** Compose publishes only the dashboard, on `127.0.0.1:3000`. The API stays inside the container, and the browser never receives its token.
+- **Source install.** Use this for the SDK or direct API access. The CLI runs an evaluation directly and needs no API or database.
+- **Public demo.** It is built from recorded data and served as plain files. It has no API, database, runner or link to anyone's local application.
 
-The dashboard shows the application version. The tag and GitHub Release are pending. **Binary redistribution is blocked** while source and relinking obligations remain open.
+More detail: [high-level design](docs/HLD.md) · [low-level design](docs/LLD.md) · [decision records](docs/architecture-decisions.md)
 
-[Launch checklist and proposed release](docs/launch/README.md) · [Render configuration](docs/launch/render.md) · [Third-party inventory and obligations](release/compliance/REDISTRIBUTION.md) · [Latest verification](codex-evidence/07-ship/launch.md)
+## Execution lifecycle
 
-## Run from source
-
-[Install the dashboard and API](docs/ap-06-foundation.md#local-development) · [Troubleshooting](docs/ap-06-foundation.md#troubleshooting) · [Integration results and screenshots](codex-evidence/03-build/ap-06-6/README.md)
-
-Run both packaged agents on the same suite and policy. The Reference run passes at 100%. Faulty scores 79.41% and is blocked. Open a failing check to see the recorded event, then download and replay the report. These results describe the packaged synthetic examples only.
-
-The [read-only demo](https://agentproof-demo.onrender.com) is live. It serves fixed files with two recorded synthetic runs and has no server. See the [live verification report](docs/release/AGENTPROOF-LIVE-VERIFICATION.md). The professional licensing review is still missing, and no release is implied by the version number. See the [release checklist](docs/verification.md#release-readiness).
-
-## CLI quickstart
-
-AgentProof AI can export a blocked synthetic run and reproduce its full release decision offline. AP-02 supplies supervised synthetic execution and a SQLite-backed service for persistent redacted traces. [Release gate guide](docs/ap-03-release-gate.md) · [Portable report guide](docs/ap-04-portable-replay.md)
-
-```text
-uv sync --locked
-uv run --locked agentproof run --fixture reference --json
-uv run --locked agentproof run --fixture faulty --report-out failure.agentproof.json --json
-uv run --locked agentproof replay failure.agentproof.json --json
+```mermaid
+flowchart TD
+    select["1. Choose a packaged agent version"] --> manifest["2. Pin agent, suite, policy<br/>and engine in one manifest"]
+    manifest --> reserve{"3. Reserve the run slot"}
+    reserve -->|"slot in use"| busy["Refused: runner busy"]
+    reserve -->|"reserved"| execute["4. Run in a supervised worker<br/>60-second deadline"]
+    execute --> record["5. Check and record each event"]
+    record --> state{"6. How did it end?"}
+    state -->|"completed"| sealed["Sealed trace"]
+    state -->|"timeout, cancelled<br/>or size limit"| partial["Unsealed partial trace,<br/>if any events exist"]
+    state -->|"worker error or<br/>invalid stream"| none["No decision"]
+    sealed --> evaluate["7. Evaluate against the policy"]
+    partial --> evaluate
+    evaluate --> decision{"8. Decision"}
+    decision --> pass["Pass"]
+    decision --> block["Block"]
+    decision --> incomplete["Incomplete"]
+    block --> export["9. Export a portable report"]
+    incomplete --> export
+    export --> replay["10. Replay offline and<br/>compare decisions"]
 ```
 
-The reference fixture exits 0. The faulty fixture exits 1 and returns findings linked to recorded events and reference sources. Replay returns the same blocking verdict and matching decision digests.
+| Decision | When |
+| --- | --- |
+| **Pass** | All required evidence is present, the score meets the threshold and no critical check failed |
+| **Block** | The evidence is complete, but a critical check failed or the score is below the threshold |
+| **Incomplete** | Critical evidence is missing, invalid or unknown. No score is given, so a cut-short run can never pass |
 
-The local API provides durable run admission and stores decisions with their traces. Use the Python SDK to register versions, submit runs, page through evidence and download failure reports. [Local API and SDK guide](docs/ap-05-local-api.md)
+The CLI follows the same path without the reservation and database steps. A repeated API request with the same request key returns the original run. If the application stops during a run, that run is marked `abandoned` at the next start and gets no decision.
 
-The [local dashboard](docs/ap-06-foundation.md) shows verified release decisions and recent executions for one trusted local owner. Use **New run** to record the packaged Reference and Faulty fixtures in turn. Open **Runs** to investigate findings in Trace Explorer, compare recorded tool decisions, and [export and replay a portable report](docs/ap-06-foundation.md#investigating-a-release).
+## Engineering design
 
-AgentProof AI's original code and documentation are licensed under [Apache-2.0](LICENSE). See the [licensing review](docs/licensing.md) for third-party components and assets.
+**Contracts.** Every input, event, decision and report is a strict, frozen Pydantic model that refuses unknown fields. Suites, policies, manifests, traces and reports carry a schema version. The JSON reader also refuses duplicate keys, decimal numbers, integers outside the safe range and nesting deeper than 32 levels.
 
-- [Stage 1 brief](docs/understand.md)
-- [Product requirements](docs/PRD.md)
-- [Software requirements](docs/SRS.md)
-- [Competitor analysis](docs/competitor-analysis.md)
-- [Codex evidence pack](codex-evidence/README.md)
-- [Stage 2 architecture review](docs/STAGE-2-REVIEW.md)
-- [AP-02 runner and trace guide](docs/ap-02-trace-runner.md)
+**Canonical data and digests.** Content is serialized with [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) canonical JSON and then hashed with SHA-256, so equal content always gives the same digest. A digest shows that content changed. It is not a signature and does not prove who wrote it.
 
-The initial implementation targets CPU-only local execution and synthetic fixtures. Findings describe the scenarios, policies and evidence used for that run.
+**Storage.** SQLite with foreign keys and write-ahead logging, through SQLAlchemy. Three Alembic migrations create the registry, the runs and the decisions. Agent versions, suites and policies cannot be changed after registration. The application refuses to start on a database that is not at the expected migration. Stored digests are recomputed on read, and a mismatch makes the record unavailable instead of showing a doubtful result.
 
-## Regression and release checks
+**Execution control.** The parent process owns the clock, and the worker cannot extend it. Reservation, trace and decision are tied to an ownership token, so only the process that reserved a run can finish it. A file lock allows one running service per database. If the parent disappears, the worker exits.
 
-Run `uv run --locked python -m ci.reproduce` after installing the locked dependencies. It checks both fixture decisions, replays the failure and rejects a tampered copy. The [quality automation guide](docs/quality-automation.md) explains the full test suite, isolated CI replay and commit-specific JSON and Markdown reports.
+**Tool boundary.** The packaged agents have two simulated tools. A policy check decides whether each call is allowed before the simulated action happens. The trace keeps the attempt, the decision and the outcome.
 
-## Local Python verification
+**API boundary.** The API listens on `127.0.0.1`, checks the `Host` and `Origin` headers and requires the owner token on every `/v1` route. The dashboard server holds that token. Its only two kinds of write are starting a packaged run and checking an uploaded report.
 
-Install uv and use the Python version in `.python-version`. From the checkout root:
+**Container.** The local container runs as user 10001 with a read-only filesystem, no Linux capabilities and no privilege escalation. A named volume keeps the history.
 
-```text
+**Reproducible static build.** The public site is built three times on every pull request. All three builds must match each other, the [list of approved hashes](release/static/SHA256SUMS) and the published branch.
+
+## Technology
+
+| Area | Used in this project |
+| --- | --- |
+| Backend | Python 3.12, FastAPI, Uvicorn |
+| Frontend | Next.js 16 (App Router), React 19, TypeScript 5.9, Tailwind CSS 4, Radix Dialog, Lucide icons |
+| Data and contracts | Pydantic 2, SQLAlchemy 2, Alembic, SQLite, OpenAPI |
+| Execution and verification | Supervised `subprocess` workers, RFC 8785 canonical JSON (`rfc8785`), SHA-256 |
+| Infrastructure | Docker, Docker Compose, Alpine base images pinned by digest, GitHub Actions, Render static site (public demo only) |
+| Testing and quality | pytest with branch coverage, mypy (strict), Ruff, Vitest, Testing Library, Playwright, axe-core, pip-audit, npm audit, Gitleaks |
+
+Exact versions are in [`uv.lock`](uv.lock) and [`frontend/package-lock.json`](frontend/package-lock.json).
+
+## Getting started on Windows 11
+
+These steps were run on Windows 11 Pro with Docker Engine 29.9.2, Docker Compose 5.6.1 and Windows PowerShell 5.1 on 23 December 2026.
+
+### 1. Prerequisites
+
+- [Git for Windows](https://git-scm.com/download/win)
+- [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/), running with Linux containers
+- An internet connection for the first build
+
+You do not need Python, Node.js, a database, an account or an API key.
+
+### 2. Get the code
+
+```powershell
+git clone --branch codex/static-demo https://github.com/Ankit-builds1/agentproof-ai.git
+cd agentproof-ai
+```
+
+The `codex/static-demo` branch is the version described here. `main` has the same Python code and an older dashboard until the [open pull requests](https://github.com/Ankit-builds1/agentproof-ai/pulls) are merged.
+
+### 3. Optional: change the port
+
+The dashboard uses port 3000. If something else already uses it, create a file named `.env` with one line:
+
+```powershell
+Set-Content -Path .env -Value "AGENTPROOF_PORT=3300" -Encoding ascii
+```
+
+Nothing else needs configuring. The container creates its own private token each time it starts.
+
+### 4. Build and start
+
+```powershell
+docker compose up --build --detach
+```
+
+### 5. Check that it is ready
+
+```powershell
+docker compose ps
+Invoke-RestMethod http://127.0.0.1:3000/api/connection
+```
+
+`docker compose ps` should show `healthy`, and the second command should show `connected`. This check covers the API, the database and authenticated access.
+
+### 6. Use the dashboard
+
+Open **http://127.0.0.1:3000**.
+
+1. Select **New run**, choose **Reference** and confirm. Then do the same for **Faulty**.
+2. Open the Faulty run and select **Explore trace**. Choose a failed check to jump to its recorded event.
+3. Open **Compare Runs** and select **Reference vs Faulty**.
+4. Open the Faulty report, download it, then load it in **Reports** and select **Replay offline**.
+
+### 7. Stop, restart and keep your history
+
+```powershell
+docker compose down              # stop, keep the history
+docker compose up --detach       # start again with the same runs
+```
+
+Runs are kept in a Docker volume. `docker compose down --volumes` **permanently deletes them**.
+
+<a id="cli-quickstart"></a>
+
+### Command line, API and SDK
+
+Compose does not publish the API. For the command line, the API or the SDK, install from source with [uv](https://docs.astral.sh/uv/getting-started/installation/). It reads the Python version from `.python-version`.
+
+```powershell
 uv sync --locked
+uv run --locked agentproof run --fixture reference
+uv run --locked agentproof run --fixture faulty --report-out failure.agentproof.json
+uv run --locked agentproof inspect failure.agentproof.json
+uv run --locked agentproof replay failure.agentproof.json
+```
+
+The third command ends with `block (7941/10000)`, a list of reasons and exit code 1. The last one reproduces that decision from the file alone. Change any value in the file and replay refuses it.
+
+| Exit code | `run` and `replay` | `regress` |
+| --- | --- | --- |
+| 0 | Decision is pass | All recorded failures still match |
+| 1 | Decision is block or incomplete | Something changed |
+| 2 | The command could not finish, or the file failed its checks | The same |
+
+To use the API, create a token, prepare the database and start the server in a second window. Stop it there with Ctrl+C.
+
+```powershell
+$bytes = [byte[]]::new(32)
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+$env:AGENTPROOF_API_TOKEN = -join ($bytes | ForEach-Object { $_.ToString('x2') })
 uv run --locked python -m alembic upgrade head
-uv run --locked python -m alembic check
-uv run --locked python -m pytest --cov=agentproof --cov-branch
+Start-Process uv -ArgumentList 'run','--locked','python','-m','agentproof.api.main'
+Invoke-RestMethod http://127.0.0.1:8000/readyz
+```
+
+Save this as `example.py` and run `uv run --locked python example.py` in the first window:
+
+```python
+import os
+import time
+from uuid import uuid4
+
+from agentproof.domain.contracts import RunRequest
+from agentproof.sdk import AgentProofClient
+
+client = AgentProofClient("http://127.0.0.1:8000", os.environ["AGENTPROOF_API_TOKEN"])
+catalog = client.get_catalog()
+agent = next(a for a in catalog.agent_versions if a.revision == "faulty-2")
+suite = next(s for s in catalog.suite_revisions if s.revision == "2")
+policy = next(p for p in catalog.policy_revisions if p.revision == "2")
+
+run = client.start_run(
+    RunRequest(
+        request_key=uuid4(),
+        agent_version_id=agent.id,
+        suite_revision_id=suite.id,
+        policy_revision_id=policy.id,
+    )
+)
+while run.state == "running":
+    time.sleep(0.2)
+    run = client.get_run(run.id)
+
+decision = client.get_decision(run.id)
+print(run.state, decision.status, decision.score_bps)  # finalized block 7941
+```
+
+Every route is described in the [API and SDK guide](docs/ap-05-local-api.md) and the [OpenAPI file](docs/openapi.yaml). To work on the dashboard itself, follow the [local development guide](docs/ap-06-foundation.md#local-development).
+
+### Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| Port 3000 is in use | Set `AGENTPROOF_PORT` as in step 3, then start again |
+| Port 8000 is in use | This affects only the direct API. Stop the other program first. The port is fixed |
+| `uv sync` says a file "is being used by another process" | Run `uv sync --locked` again until it finishes. Each attempt continues from the last. This happened several times in the test above |
+| `git clone` or `npm ci` stops with `SEC_E_DECRYPT_FAILURE` or `ERR_SSL_DECRYPTION_FAILED_OR_BAD_RECORD_MAC` | A connection fault seen on the test computer. Try again |
+| History looks empty after moving the folder | Compose names the volume after the folder. See the [installation guide](docs/ap-08-release.md#troubleshooting) |
+
+## Public demo
+
+**https://agentproof-demo.onrender.com/**
+
+The demo is a set of 104 static files, live since 23 December 2026. It shows two recorded runs of the packaged synthetic agents: **Reference, 100%, passed** and **Faulty, 79.41%, blocked**.
+
+| Section | What you can inspect |
+| --- | --- |
+| [Overview](https://agentproof-demo.onrender.com/) | Totals and the latest recorded run |
+| [Run History](https://agentproof-demo.onrender.com/runs/) | Both runs with their versions, decision and score |
+| [Trace Explorer](https://agentproof-demo.onrender.com/trace/) | Every recorded event, and the event behind each failed check |
+| [Findings & Evidence](https://agentproof-demo.onrender.com/findings/) | Each check with its result and evidence |
+| [Compare Runs](https://agentproof-demo.onrender.com/compare/) | Reference and Faulty side by side |
+| [Reports & Replay](https://agentproof-demo.onrender.com/reports/) | A sample report and its recorded replay result |
+| [Licences & Notices](https://agentproof-demo.onrender.com/licences/) | Third-party components and their full notices |
+
+**Why it is read-only.** The product trusts one local owner. It has no user accounts and no isolation strong enough for strangers to start runs on a shared server. The demo therefore has nothing to execute: no API, database, token or worker. To run the agents, export a new report or replay a file, use the local application.
+
+## Verification and testing
+
+<a id="local-python-verification"></a>
+
+### Commands
+
+Run these from the repository root after `uv sync --locked`:
+
+```powershell
 uv run --locked python -m ruff check .
 uv run --locked python -m ruff format --check .
-uv run --locked python -m mypy src/agentproof
+uv run --locked python -m mypy src/agentproof ci
+uv run --locked python -m openapi_spec_validator docs/openapi.yaml
+uv run --locked python -m pytest --cov=agentproof --cov-branch
+uv run --locked python -m ci.reproduce
 ```
 
-The migration creates the ignored `data/agentproof.sqlite3` by default. Set `AGENTPROOF_DATABASE_URL` in your shell to use a different SQLite file. Use `uv run --locked python -m alembic current` to inspect its migration revision. The first migration covers agents, immutable agent versions, suite revisions, case order and policy revisions. The release gate CLI uses the built-in revisions directly. Replay reads the revisions embedded in the report.
+`ci.reproduce` runs both agents, replays the blocked one, checks that an edited copy is refused and compares every digest with the reviewed values.
 
-For versioned JSON input, use the contract's `from_json` method. It checks the original JSON tokens, including decimals and duplicate keys, before Pydantic validation. Use the repository interfaces for writes so reads can verify the stored digests. The [AP-01 guide](docs/ap-01-registry.md) describes the entry points and local checks.
+On the Windows 11 test computer the full Python suite gave 307 passed and 9 skipped. Seven skipped tests need OpenSSL and two need permission to create symbolic links. Linux runs all 316.
+
+Run these from `frontend/`, with Node.js 24.14.0. Keep ports 3210 and 8210 free for the browser tests.
+
+```powershell
+npm ci
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+The static site build needs Linux. Its commands are in the [static demo guide](docs/release/static-demo.md) and the [workflow](.github/workflows/static.yml).
+
+### Recorded results
+
+Results for commit [`a564912`](https://github.com/Ankit-builds1/agentproof-ai/commit/a5649121aa98576f83bc10abad04b63801f6e525) on 23 December 2026. They describe that commit on that day. Check the [Actions page](https://github.com/Ankit-builds1/agentproof-ai/actions) for the current state.
+
+| Check | Result |
+| --- | --- |
+| GitHub checks | All 8 passed: [quality](https://github.com/Ankit-builds1/agentproof-ai/actions/runs/51308663546), [static demo](https://github.com/Ankit-builds1/agentproof-ai/actions/runs/51308663539), [containers](https://github.com/Ankit-builds1/agentproof-ai/actions/runs/51308663859) |
+| Python tests on Linux | 316 passed |
+| Execution, trace, migration, CLI and API tests on Windows | 95 passed. These are part of the Python tests and not extra cases |
+| Dashboard unit and component tests (Vitest) | 141 passed |
+| Browser tests, local product | 10 passed |
+| Browser tests, static files | 7 passed |
+| Browser tests, containers | 7 passed |
+| Static build | 3 builds identical, and equal to the published files |
+
+The live site was checked separately on the same day, 15:14 to 15:47 IST:
+
+| Live check | Result |
+| --- | --- |
+| Published files | All 104 matched the approved hashes |
+| Seven sections | Opened correctly at desktop (1440 px) and phone (390 px) width |
+| HTTPS | TLS 1.3 with a valid certificate. HTTP redirects to HTTPS |
+| Security headers | Present on every type of response tested, including the 404 page |
+| Private and server addresses | 38 tried. None returned content |
+| Write requests | 68 attempts in two checks. No file changed and none was created |
+
+The full record, including three browser tests that needed a retry and the reason, is in the [live verification report](docs/release/AGENTPROOF-LIVE-VERIFICATION.md).
+
+## Security and trust model
+
+This project has had no independent security audit and holds no certification.
+
+**What it assumes.** One trusted owner on a trusted computer, running only the packaged synthetic agents. Anyone who can use that computer can open the dashboard and start those runs. Do not publish, tunnel or share the local application.
+
+| Boundary | Local application | Public demo |
+| --- | --- | --- |
+| Who can reach it | Programs on the same computer | Anyone |
+| Can start runs | Yes, packaged agents only | No |
+| Has a server, token or database | Yes, kept on the computer | No |
+| Accepts files | Reports, which are checked and never executed or saved | No |
+
+**Redaction works by allowlist.** The recorder accepts only known fields with known types. It keeps facts such as "arguments were invalid" and drops the arguments themselves. This has been tested with the packaged agents, not with real customer data.
+
+**Integrity is not identity.** Digests detect changed content. Someone who edits a report could also recalculate its digests. Replay would still refuse it if the decision does not follow from the trace, but it cannot prove who created the file.
+
+**Process separation is not a sandbox.** The worker process gives control over time and cleanup. It is not designed to contain hostile code.
+
+**How the live site is checked.** Render answers write requests with an empty "200 OK" even though it changes nothing, so the reply proves nothing. The [probe](docs/release/static-demo.md) ignores the reply, waits for copies newer than its last write attempt, and then compares all the files with the approved hashes.
+
+More detail: [security architecture](docs/security-architecture.md) · [risk register](docs/risk-register.md)
+
+## Licensing and third-party notices
+
+Original code and documentation are under the [Apache License 2.0](LICENSE). Third-party components keep their own licences.
+
+| Resource | Contents |
+| --- | --- |
+| [Licences page](https://agentproof-demo.onrender.com/licences/) and [full notices](frontend/public/third-party-notices.txt) | Components in the browser files |
+| [`release/compliance/`](release/compliance) | Component register, operating system and Python notices, source records and open obligations |
+| [Licensing overview](docs/licensing.md) | How components are reviewed |
+
+> [!WARNING]
+> **Professional licensing review: MISSING.** No qualified reviewer has assessed this project. Nothing here is legal clearance, and not every distribution obligation is resolved. Container images, packages and a formal release are **not published** for this reason. The [open obligations](release/compliance/REDISTRIBUTION.md) and the [brief for a reviewer](docs/release/licensing-review-brief.md) are in the repository.
+
+## Limitations and roadmap
+
+### Implemented
+
+Everything in [Capabilities](#capabilities), for the two packaged synthetic agents, on one computer with one owner.
+
+### Known limitations
+
+- **You cannot test your own agent yet.** Running arbitrary third-party agents, and uploading or connecting an external agent, are not supported or verified. The service accepts only the packaged adapter, suites and policies, and checks their digests.
+- One run at a time. There is no queue.
+- No cancel button or API route for an active run.
+- Event times in the packaged traces are step counters that keep results repeatable. They are not measured durations, so the "elapsed limit" check shows the rule working and does not measure speed.
+- No user accounts, roles or remote access.
+- Passing runs cannot be exported as reports.
+- Browser tests cover Chromium only. The containers were tested on x86-64.
+- No automatic backup or deletion of old runs.
+- The professional licensing review is missing.
+
+### Possible future work
+
+None of this is implemented or scheduled. The ideas are from the [backlog](docs/implementation-backlog.md):
+
+- Adapters for external agents, which first need a separate isolation design
+- Evaluators based on language models, measured against human-labelled examples before they affect a decision
+- Source retrieval for grounding checks
+- Scheduled regression runs
+- PostgreSQL and more than one active run
+
+## Repository structure
+
+```text
+agentproof-ai/
+├── src/agentproof/       Python package
+│   ├── domain/           Contracts, traces, policy, evaluation, reports. No I/O
+│   ├── runner/           Supervisor, worker, packaged agents, suite and policy
+│   ├── application/      Run service and evaluation of finished runs
+│   ├── persistence/      SQLite storage, integrity checks, ownership lock
+│   ├── api/              FastAPI service
+│   ├── sdk/              Typed Python client
+│   └── cli/              run, inspect, replay, regress, export
+├── frontend/             Next.js dashboard
+│   ├── app/              Pages and server-side proxy routes
+│   ├── components/, lib/ Interface, data checks and comparison logic
+│   ├── recorded/         Recorded data for the static demo
+│   └── tests/, e2e/, release/   Unit, local browser and demo browser tests
+├── migrations/           Alembic migrations
+├── tests/                Python unit and integration tests, recorded failure
+├── ci/                   Test wrapper, reproduction check, quality report
+├── release/              Container start-up, static site tool, compliance records
+├── docs/                 Requirements, design, guides, release reports
+├── codex-evidence/       Dated build and test records with screenshots
+├── .github/workflows/    Quality, container and static demo checks
+├── compose.yaml          Local application
+└── render.yaml           Container demo configuration. Not deployed
+```
+
+The live static site is served from the separate [`demo-site`](https://github.com/Ankit-builds1/agentproof-ai/tree/demo-site) branch, which holds only the finished files.
+
+## Contributing
+
+**Report a problem.** Open an [issue](https://github.com/Ankit-builds1/agentproof-ai/issues) with the commit, your operating system, the command and what happened. Use synthetic data. Never paste tokens, private traces or personal information. For a security problem, leave the details out and ask for a private way to send them.
+
+**Propose a change.** For anything larger than a small fix, open an issue first. Then:
+
+1. Branch from the current development branch and keep the change to one topic.
+2. Run the [commands above](#commands) for the parts you touched. Add a test for new behaviour.
+3. If you change the suite, policy, trace format or evaluator, run both packaged agents. Do not update the reviewed digests in [`ci/controls.py`](ci/controls.py) just to make a check pass.
+4. Open a pull request that says what changed, how you tested it and what risks remain. All checks must pass.
+
+[AGENTS.md](AGENTS.md) has the full conventions and review rules. The [quality guide](docs/quality-automation.md) explains each GitHub check.
+
+## Project status
+
+The local application and the public demo work as described here. Version 1.0.0 is a release **candidate**: there is no Git tag, GitHub Release, published package or container image. The reasons are in the [release readiness report](docs/release/release-readiness.md).
+
+## Links
+
+| Resource | Link |
+| --- | --- |
+| Repository | https://github.com/Ankit-builds1/agentproof-ai |
+| Live read-only demo | https://agentproof-demo.onrender.com/ |
+| Live verification report | [AGENTPROOF-LIVE-VERIFICATION.md](docs/release/AGENTPROOF-LIVE-VERIFICATION.md) |
+| Installation and use | [Local application](docs/ap-08-release.md) · [Dashboard](docs/ap-06-foundation.md) · [API and SDK](docs/ap-05-local-api.md) |
+| Core concepts | [Runner and traces](docs/ap-02-trace-runner.md) · [Release gate](docs/ap-03-release-gate.md) · [Reports and replay](docs/ap-04-portable-replay.md) |
+| Design | [Requirements](docs/SRS.md) · [HLD](docs/HLD.md) · [LLD](docs/LLD.md) · [Database](docs/database-schema.md) · [Interfaces](docs/interfaces.md) |
+| Build and test records | [Evidence index](codex-evidence/README.md) |
