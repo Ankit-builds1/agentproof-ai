@@ -1,0 +1,23 @@
+.fd { overflow-wrap:anywhere; }
+.fd p { font-size:13px; }
+.fd-reason { display:grid; gap:14px; padding:22px 24px; }
+.fd-reason h2 { font-size:18px; }
+.fd-reason > p { color:#c3d0e8; }
+.fd-reason .inner-link { display:inline; }
+.fd-reason dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; border-block:1px solid var(--color-line); padding:14px 0; }
+.fd-reason dt { font-size:12px; color:var(--color-muted); }
+.fd-reason dd { font-size:20px; font-weight:720; letter-spacing:-.03em; }
+.fd .tools [aria-pressed=true] { background:#19325f; color:#a7caff; border-color:#3962a5; }
+.fd-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1.1fr); gap:10px 24px; padding:17px 24px; font-size:13px; }
+.fd-row + .fd-row { border-top:1px solid var(--color-line); }
+.fd-row h3 { font:600 14px var(--font-mono); margin:3px 0; }
+.fd-row small { color:var(--color-muted); font-size:12px; }
+.fd-state { color:#f9be67; font-size:11px; letter-spacing:.05em; text-transform:uppercase; }
+.fd-state[data-outcome=pass] { color:#65deb8; }
+.fd-state[data-outcome=fail] { color:#ff92a3; }
+@media (max-width:760px) {
+  .fd-reason { padding:16px; }
+  .fd-reason dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fd-row { grid-template-columns:minmax(0,1fr); padding:15px 16px; }
+  .fd .tools .btn { flex:1; padding-inline:6px; font-size:12px; white-space:nowrap; }
+}

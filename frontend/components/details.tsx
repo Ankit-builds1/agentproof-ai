@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Workflow, GitCompare, Files } from "lucide-react";
+import { ArrowLeft, Workflow, GitCompare, Files, ClipboardCheck } from "lucide-react";
 import Link from "next/link";
 import { DataNotice, useRun } from "./run-data";
 import { isDemo } from "../lib/mode";
@@ -29,6 +29,7 @@ export function Details({id}:{id:string}) {
       </dl>
       <div className="flex flex-wrap gap-3 px-6 pb-6">
         <Link className="btn primary" href={"/trace?id="+id}><Workflow size={16}/>Explore trace</Link>
+        {run.decision_status && <Link className="btn" href={"/findings?id="+id}><ClipboardCheck size={16}/>Findings</Link>}
         <Link className="btn" href={"/compare?left="+id}><GitCompare size={16}/>Compare runs</Link>
         {!isDemo && <Link className="btn" href={"/reports?id="+id}><Files size={16}/>Portable report</Link>}
         {isDemo && run.decision_status === "block" && <Link className="btn" href="/reports"><Files size={16}/>Sample report</Link>}

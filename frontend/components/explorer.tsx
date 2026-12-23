@@ -5,6 +5,7 @@ import { useState } from "react";
 import { DataNotice, RunTitle, useHistory } from "./run-data";
 import { RunTable, states } from "./run-table";
 import { useStatus } from "./status";
+import { isDemo } from "../lib/mode";
 import { Notice } from "./workspace";
 
 function Results() {
@@ -58,7 +59,7 @@ function Results() {
 export function Explorer() {
   const {state} = useStatus();
   return <>
-    <RunTitle title="Runs explorer" subtitle="Search, filters and sorting apply to the current page only."/>
+    <RunTitle title={isDemo ? "Run history" : "Runs explorer"} subtitle="Search, filters and sorting apply to the current page only."/>
     {state.status === "connected" ? <Results/> : <Notice/>}
   </>;
 }
