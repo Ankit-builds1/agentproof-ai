@@ -34,18 +34,19 @@ jobs:
         run: |
           uv sync --locked
           npm --prefix frontend ci --no-audit
-      - name: Build twice and compare every file with the manifest
+      - name: Build three times and compare every file with the manifest
         run: |
-          for name in first second; do
+          for name in first second third; do
             uv run --locked python -m release.static_site build "../$name"
             uv run --locked python -m release.static_site check "../$name"
           done
-          diff --recursive ../first ../second
+          diff --recursive --brief ../first ../second
+          diff --recursive --brief ../first ../third
       - name: Compare with the published files-only branch
         run: |
           uv run --locked python -m release.static_site publish ../first ../expected
           git clone --quiet --depth 1 --branch demo-site "https://github.com/$GITHUB_REPOSITORY" ../demo-site
-          diff --recursive --exclude=.git ../expected ../demo-site
+          diff --recursive --brief --exclude=.git ../expected ../demo-site
       - name: Test all seven sections on the finished files
         working-directory: frontend
         run: |
